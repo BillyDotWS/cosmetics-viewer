@@ -128,9 +128,33 @@ app.get("/api/cosmetics/:id/owners", async (c) => {
   return c.json({ page, perPage, total: data.totalEntries, entries });
 });
 
+// Skin texture hashes from Mojang's public profile service, for drawing the player on their vault.
+// Bedrock players and lookups that fail simply get no skin; the page draws the default one.
+const skinHashes = new Memo<string | null>(6 * 3600_000, 2000);
+function skinHash(uuid: string): Promise<string | null> {
+  return skinHashes.get(uuid, async () => {
+    try {
+      const res = await fetch(`https://sessionserver.mojang.com/session/minecraft/profile/${uuid.replace(/-/g, "")}`, {
+        signal: AbortSignal.timeout(4000),
+      });
+      if (!res.ok) return null;
+      const profile = (await res.json()) as { properties?: { name: string; value: string }[] };
+      const textures = profile.properties?.find((p) => p.name === "textures")?.value;
+      if (!textures) return null;
+      const url: string | undefined = JSON.parse(Buffer.from(textures, "base64").toString("utf8")).textures?.SKIN?.url;
+      return url?.split("/").pop() ?? null;
+    } catch {
+      return null;
+    }
+  });
+}
+
 app.get("/api/players/:name", async (c) => {
   const meta = await player(c.req.param("name"));
-  const owned = await inventoryMemo.get(meta.identifier, () => api.inventory(meta.identifier));
+  const [owned, skin] = await Promise.all([
+    inventoryMemo.get(meta.identifier, () => api.inventory(meta.identifier)),
+    meta.platform === "BEDROCK" ? Promise.resolve(null) : skinHash(meta.identifier),
+  ]);
   const visible = owned.filter((o) => known.has(o.identifier));
   return c.json({
     uuid: meta.identifier,
@@ -139,6 +163,7 @@ app.get("/api/players/:name", async (c) => {
     platform: meta.platform ?? null,
     firstLogin: meta.firstLogin ?? null,
     lastSeen: meta.lastLogout ?? null,
+    skin,
     owned: visible.map((o) => ({
       id: o.identifier,
       at: o.timeFirstEarned,

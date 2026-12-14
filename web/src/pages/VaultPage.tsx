@@ -4,7 +4,7 @@ import { Album, groupByCategory } from "../components/Album";
 import { applyFilters, Filters, initialFilters } from "../components/Filters";
 import { PlayerSearch } from "../components/PlayerSearch";
 import { Still } from "../components/Still";
-import { ago, api, date, dateTime, fmt, NotFound, RARITY, type Catalog, type ChestPage, type Player } from "../catalog";
+import { ago, api, date, dateTime, fmt, NotFound, RARITY, RECORDS_BEGIN, type Catalog, type ChestPage, type Player } from "../catalog";
 import { setMe, useMe } from "../me";
 
 const CHEST_NAMES: Record<string, string> = {
@@ -82,10 +82,19 @@ export function VaultPage({ catalog }: { catalog: Catalog }) {
     <main className="sheet">
       <header className="vault-head">
         <div className="vault-id">
-          <h1>{player.name}</h1>
+          <div className="vault-name">
+            <span className="mount portrait">
+              <Still item={portrait(player)} />
+            </span>
+            <h1>{player.name}</h1>
+          </div>
           <p className="vault-facts">
             {player.rank && <span className="rank">{player.rank}</span>}
-            {player.firstLogin && <span>First joined {date(player.firstLogin)}</span>}
+            {player.firstLogin && (
+              <span>
+                {player.firstLogin.slice(0, 10) <= RECORDS_BEGIN ? "On record since" : "First joined"} {date(player.firstLogin)}
+              </span>
+            )}
             {player.lastSeen && <span>Last seen {ago(player.lastSeen)}</span>}
           </p>
           <p className="vault-total">
@@ -95,12 +104,12 @@ export function VaultPage({ catalog }: { catalog: Catalog }) {
           <div className="progress" aria-hidden="true">
             <span style={{ width: `${(player.owned.length / total) * 100}%` }} />
           </div>
-          <div className="me-row">
-            <button type="button" className="quiet" onClick={() => setMe(isMe ? null : player.name)}>
-              {isMe ? "Forget this vault" : "Save as my vault"}
-            </button>
-            <span className="hint">{isMe ? "It has a link in the header." : "Adds a My vault link to the header."}</span>
-          </div>
+          {player.owned.some((o) => o.at.slice(0, 10) === RECORDS_BEGIN) && (
+            <p className="records-note">Mineplex's records start on {date(`${RECORDS_BEGIN}T12:00:00Z`)}. Anything owned before then shows that date.</p>
+          )}
+          <button type="button" className="quiet" onClick={() => setMe(isMe ? null : player.name)}>
+            {isMe ? "Forget this vault" : "Pin as my vault"}
+          </button>
           {latest.length > 0 && (
             <section className="latest" aria-labelledby="latest-h">
               <h2 id="latest-h">Latest additions</h2>
@@ -174,6 +183,26 @@ export function VaultPage({ catalog }: { catalog: Catalog }) {
   );
 }
 
+/** A stand-in cosmetic so the still renderer can draw the player in their own skin. */
+function portrait(player: Player): Catalog["cosmetics"][number] {
+  return {
+    id: `player:${player.uuid}`,
+    name: player.name,
+    category: "GADGET_MORPH",
+    rarity: "COMMON",
+    consumable: false,
+    source: null,
+    defaultUnlocked: false,
+    visual: player.skin ? { skin: player.skin } : {},
+  };
+}
+
+function summary(rewards: Array<{ duplicate: boolean }>): string {
+  const fresh = rewards.filter((r) => !r.duplicate).length;
+  const dupes = rewards.length - fresh;
+  return [fresh && `${fresh} new`, dupes && `${dupes} ${dupes === 1 ? "duplicate" : "duplicates"}`].filter(Boolean).join(", ");
+}
+
 function Chests({ name, byId }: { name: string; byId: Map<string, Catalog["cosmetics"][number]> }) {
   // Keyed by page number so a repeated request (React's dev double effect) can't list a page twice.
   const [pages, setPages] = useState<Record<number, ChestPage>>({});
@@ -200,6 +229,11 @@ function Chests({ name, byId }: { name: string; byId: Map<string, Catalog["cosme
   const entries = loaded.flatMap((n) => pages[n].entries);
   return (
     <section className="chests" aria-label="Chest openings">
+      {entries.length > 0 && (
+        <p className="chests-count">
+          {state === "end" ? `${entries.length} ${entries.length === 1 ? "opening" : "openings"}` : `Latest ${entries.length} openings`}, newest first
+        </p>
+      )}
       {entries.length === 0 && state === "end" && <p className="empty">{name} hasn't opened any treasure chests yet.</p>}
       <ol>
         {entries.map((e) => (
@@ -207,6 +241,7 @@ function Chests({ name, byId }: { name: string; byId: Map<string, Catalog["cosme
             <div className="chest-when">
               <strong>{chestName(e.type)}</strong>
               <span>{dateTime(e.at)}</span>
+              <span>{summary(e.rewards)}</span>
             </div>
             <ul className="chest-rewards">
               {e.rewards.map((r, j) => {
@@ -219,7 +254,10 @@ function Chests({ name, byId }: { name: string; byId: Map<string, Catalog["cosme
                         <Still item={item} />
                       </span>
                       <span className="space-name">{item.name}</span>
-                      <span className={r.duplicate ? "space-meta" : "space-meta fresh"}>{r.duplicate ? "Duplicate" : "New to the vault"}</span>
+                      <span className="space-meta">
+                        <span className="rarity">{RARITY[item.rarity]?.label}</span>{" "}
+                        {r.duplicate ? <span>duplicate</span> : <span className="fresh">New</span>}
+                      </span>
                     </Link>
                   </li>
                 );

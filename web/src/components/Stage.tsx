@@ -11,6 +11,9 @@ const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)"
 export function Stage({ item }: { item: Cosmetic }) {
   const host = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
+  const [paused, setPaused] = useState(reducedMotion());
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
 
   useEffect(() => {
     const el = host.current!;
@@ -56,8 +59,16 @@ export function Stage({ item }: { item: Cosmetic }) {
       })
       .catch(() => !disposed && setState("failed"));
 
-    const stopSpin = () => (controls.autoRotate = false);
+    const stopSpin = () => {
+      controls.autoRotate = false;
+      controls.enableZoom = true;
+    };
     renderer.domElement.addEventListener("pointerdown", stopSpin);
+    // The wheel scrolls the page unless Ctrl (or a trackpad pinch, which sends ctrlKey) is held.
+    const onWheel = (e: WheelEvent) => {
+      controls.enableZoom = e.ctrlKey || e.metaKey;
+    };
+    el.addEventListener("wheel", onWheel, { capture: true, passive: true });
     // One-finger vertical drags scroll the page; sideways drags turn the model.
     renderer.domElement.style.touchAction = "pan-y";
 
@@ -93,7 +104,10 @@ export function Stage({ item }: { item: Cosmetic }) {
     renderer.setAnimationLoop(() => {
       const dt = Math.min(clock.getDelta(), 0.1);
       t += dt;
-      update(t, dt);
+      if (!pausedRef.current) {
+        update(t, dt);
+      }
+      controls.autoRotate = controls.autoRotate && !pausedRef.current;
       controls.update();
       renderer.render(scene, camera);
     });
@@ -102,6 +116,7 @@ export function Stage({ item }: { item: Cosmetic }) {
       disposed = true;
       observer.disconnect();
       el.removeEventListener("keydown", onKey);
+      el.removeEventListener("wheel", onWheel, { capture: true });
       renderer.setAnimationLoop(null);
       controls.dispose();
       renderer.dispose();
@@ -114,10 +129,16 @@ export function Stage({ item }: { item: Cosmetic }) {
       className="stage"
       ref={host}
       data-state={state}
-      role="img"
+      role="application"
+      aria-roledescription="3D viewer"
       tabIndex={0}
-      aria-label={`3D model of ${item.name}. Use the arrow keys to turn it, plus and minus to zoom.`}
+      aria-label={`${item.name}. Arrow keys turn it, plus and minus zoom, 0 resets.`}
     >
+      {state === "ready" && (
+        <button type="button" className="stage-pause" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
+          {paused ? "Play" : "Pause"}
+        </button>
+      )}
       {state === "failed" && <p className="stage-note">The 3D view could not load on this device.</p>}
     </div>
   );

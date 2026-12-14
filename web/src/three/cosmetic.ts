@@ -307,6 +307,8 @@ async function withParticles(base: THREE.Object3D, item: Cosmetic, visual: Visua
 /** Builds the 3D scene for one cosmetic. Always resolves; unknown visuals fall back to a tag. */
 export async function buildCosmetic(item: Cosmetic): Promise<Built> {
   const visual: Visual = item.visual ?? {};
+  // A player's own portrait for their vault: their skin, or Steve when there isn't one.
+  if (item.id.startsWith("player:")) return still(await mannequin(visual.skin));
   try {
     switch (item.category) {
       case "GADGET_MORPH":

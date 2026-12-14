@@ -64,8 +64,7 @@ export function CosmeticPage({ catalog }: { catalog: Catalog }) {
               <Stage item={item} />
             </div>
             <figcaption>
-              Drag or use the arrow keys to turn it. Scroll, pinch or press +
-              and - to zoom.
+              Drag to turn it. Pinch, or hold Ctrl and scroll, to zoom.
             </figcaption>
           </figure>
           <Neighbours catalog={catalog} item={item} />
@@ -131,7 +130,7 @@ function Neighbours({
   const set = catalog.cosmetics.filter((c) => c.category === item.category);
   if (set.length < 2) return null;
   const at = set.findIndex((c) => c.id === item.id);
-  const count = Math.min(8, set.length - 1);
+  const count = Math.min(12, set.length - 1);
   const picks = Array.from(
     { length: count },
     (_, k) => set[(at + 1 + k) % set.length],
@@ -143,9 +142,7 @@ function Neighbours({
     <section className="neighbours" aria-labelledby="neighbours-h">
       <h2 id="neighbours-h">
         More {label.toLowerCase()}{" "}
-        <span>
-          {fmt(at + 1)} of {fmt(set.length)} in the set
-        </span>
+        <Link to={`/#${item.category.toLowerCase()}`}>All {fmt(set.length)}</Link>
       </h2>
       <ul>
         {picks.map((c) => (
@@ -270,14 +267,14 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
         {first && first.acquiredAt.slice(0, 10) === RECORDS_BEGIN && (
           <>
             {" "}
-            Mineplex's records start on {date(first.acquiredAt)}, so anyone who
-            had it before then is listed from that evening.
+            Records start on {date(first.acquiredAt)}, so owners from before
+            then are listed from that evening.
           </>
         )}
       </p>
       {first && page === 1 && (
         <p className="first-owner">
-          <span>First owner</span>
+          <span>First on record</span>
           {first.name ? (
             <Link to={`/p/${first.name}`}>{first.name}</Link>
           ) : (
@@ -321,6 +318,7 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
             <nav className="pager" aria-label="Owner pages">
               <button
                 type="button"
+                className="quiet"
                 onClick={() => go(page - 1)}
                 disabled={page <= 1}
               >
@@ -331,6 +329,7 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
               </span>
               <button
                 type="button"
+                className="quiet"
                 onClick={() => go(page + 1)}
                 disabled={page >= pages}
               >

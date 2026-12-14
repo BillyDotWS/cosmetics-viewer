@@ -50,6 +50,8 @@ export interface Player {
   platform: string | null;
   firstLogin: string | null;
   lastSeen: string | null;
+  /** Texture hash of the player's Java skin, when Mojang has one. */
+  skin: string | null;
   owned: OwnedEntry[];
 }
 

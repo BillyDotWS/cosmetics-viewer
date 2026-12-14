@@ -32,7 +32,7 @@ export function PlayerSearch({ id, initial = "", autoFocus, className = "player-
         aria-label="Player name"
         value={name}
         onChange={(e) => setName(e.target.value)}
-        placeholder="Player name"
+        placeholder={initial ? "Player name" : "Look up a player"}
         autoComplete="off"
         spellCheck={false}
         autoFocus={autoFocus}
