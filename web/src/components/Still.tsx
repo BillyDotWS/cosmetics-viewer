@@ -14,7 +14,7 @@ function TitleStill({ text, colors }: { text: string; colors: string[] }) {
     <div className="still title-still" aria-hidden="true">
       <span>
         {chars.map((ch, i) => (
-          <span key={i} style={{ color: hexes[Math.floor((i / chars.length) * hexes.length)] ?? "#fff" }}>
+          <span key={`${i}${ch}`} style={{ color: hexes[Math.floor((i / chars.length) * hexes.length)] ?? "#fff" }}>
             {ch}
           </span>
         ))}

@@ -66,7 +66,7 @@ export function Filters({ value, onChange, shown, total, children }: FiltersProp
       <label className="field sort">
         <span>Sort</span>
         <select aria-label="Sort" value={value.sort} onChange={(e) => onChange({ ...value, sort: e.target.value as FilterState["sort"] })}>
-          <option value="album">Album order</option>
+          <option value="album">Default order</option>
           <option value="most">Most owners</option>
           <option value="fewest">Fewest owners</option>
           <option value="name">Name</option>
@@ -74,7 +74,7 @@ export function Filters({ value, onChange, shown, total, children }: FiltersProp
       </label>
       {children}
       <p className="filter-count" aria-live="polite">
-        {shown === total ? `All ${total}` : `${shown} of ${total}`}
+        {shown === total ? `Showing all ${total}` : `Showing ${shown} of ${total}`}
       </p>
     </div>
   );

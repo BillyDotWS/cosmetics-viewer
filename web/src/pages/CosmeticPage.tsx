@@ -32,7 +32,7 @@ export function CosmeticPage({ catalog }: { catalog: Catalog }) {
     return (
       <main className="sheet notice">
         <h1>That cosmetic isn't in the catalogue</h1>
-        <p>It may be unreleased, seasonal, or hidden from the public API.</p>
+        <p>It may be unreleased, seasonal, or not shown by Mineplex.</p>
         <p>
           <Link to="/">Back to the catalogue</Link>
         </p>
@@ -272,16 +272,6 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
           </>
         )}
       </p>
-      {first && page === 1 && (
-        <p className="first-owner">
-          <span>First on record</span>
-          {first.name ? (
-            <Link to={`/p/${first.name}`}>{first.name}</Link>
-          ) : (
-            "Unknown player"
-          )}
-        </p>
-      )}
       {failed && (
         <p className="empty">
           The owner list didn't load. The Mineplex API may be busy; reload to

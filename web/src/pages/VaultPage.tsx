@@ -107,8 +107,13 @@ export function VaultPage({ catalog }: { catalog: Catalog }) {
           {player.owned.some((o) => o.at.slice(0, 10) === RECORDS_BEGIN) && (
             <p className="records-note">Mineplex's records start on {date(`${RECORDS_BEGIN}T12:00:00Z`)}. Anything owned before then shows that date.</p>
           )}
-          <button type="button" className="quiet" onClick={() => setMe(isMe ? null : player.name)}>
-            {isMe ? "Forget this vault" : "Pin as my vault"}
+          <button
+            type="button"
+            className="quiet"
+            title={isMe ? "Remove the My vault link from the header" : "Adds a My vault link to the header"}
+            onClick={() => setMe(isMe ? null : player.name)}
+          >
+            {isMe ? "This isn't me" : "This is me"}
           </button>
           {latest.length > 0 && (
             <section className="latest" aria-labelledby="latest-h">

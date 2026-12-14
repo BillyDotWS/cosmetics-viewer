@@ -156,13 +156,6 @@ button:hover:not(:disabled) {
   background: #2c3433;
 }
 
-button:disabled {
-  background: transparent;
-  color: #8a948f;
-  border-color: var(--rule);
-  cursor: default;
-}
-
 button.quiet {
   background: transparent;
   color: var(--ink);
@@ -171,6 +164,14 @@ button.quiet {
 
 button.quiet:hover:not(:disabled) {
   background: #eceeea;
+}
+
+button:disabled,
+button.quiet:disabled {
+  background: transparent;
+  color: #8a948f;
+  border-color: var(--rule);
+  cursor: default;
 }
 
 input,
@@ -591,8 +592,12 @@ input::placeholder {
 }
 
 .space.blank .still img {
-  filter: grayscale(1) brightness(1.1);
-  opacity: 0.3;
+  filter: grayscale(1) brightness(1.25);
+  opacity: 0.55;
+}
+
+.space.blank .rarity {
+  opacity: 0.6;
 }
 
 .space-link:hover .mount {
@@ -700,7 +705,8 @@ input::placeholder {
 .neighbours h2 a {
   font-size: var(--step-0);
   font-weight: 500;
-  margin-left: 8px;
+  margin-left: 12px;
+  padding: 8px 0;
 }
 
 .neighbours ul {
@@ -709,7 +715,7 @@ input::placeholder {
   gap: 20px 16px;
 }
 
-.neighbours a {
+.neighbours ul a {
   display: grid;
   gap: 6px;
   text-decoration: none;
@@ -879,30 +885,6 @@ input::placeholder {
 .ledger {
   margin-top: 48px;
   scroll-margin-top: 24px;
-}
-
-.first-owner {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin: 0 0 20px;
-  padding: 12px 0;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
-}
-
-.first-owner span {
-  color: var(--ink-soft);
-}
-
-.first-owner a {
-  font-size: var(--step-2);
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.first-owner a:hover {
-  text-decoration: underline;
 }
 
 td a {
@@ -1338,6 +1320,10 @@ th:last-child {
     padding: 32px 16px 72px;
   }
 
+  .colophon {
+    padding: 24px 16px 40px;
+  }
+
   button,
   input,
   select,
@@ -1346,7 +1332,7 @@ th:last-child {
   }
 
   .intro h1 {
-    font-size: 1.75rem;
+    font-size: var(--step-3);
   }
 
   .intro p {
@@ -1372,17 +1358,10 @@ th:last-child {
   .rarities {
     grid-column: 1 / -1;
     grid-row: 2;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
     min-inline-size: 0;
-    margin: 0 -16px;
-    padding: 0 16px;
-    scrollbar-width: none;
-  }
-
-  .chip {
-    flex: none;
   }
 
   .field.sort {
@@ -1391,13 +1370,6 @@ th:last-child {
 
   .field.sort > span {
     display: none;
-  }
-
-  .rarities {
-    flex-wrap: wrap;
-    overflow: visible;
-    margin: 0;
-    padding: 0;
   }
 
   /* Still announced to screen readers; the album headings carry the count on screen. */
@@ -1423,17 +1395,11 @@ th:last-child {
   }
 
   .jump ol {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    gap: 16px;
-    margin: 0 -16px;
-    padding: 0 16px;
-    scrollbar-width: none;
-    white-space: nowrap;
+    gap: 0 18px;
   }
 
   .jump a {
-    padding: 12px 0;
+    padding: 10px 0;
   }
 
   .mount.portrait {
@@ -1468,14 +1434,17 @@ th:last-child {
     column-gap: 24px;
   }
 
-  @media (max-width: 480px) {
-    .contents ol {
-      columns: 1;
-    }
+  .contents {
+    padding: 12px 16px;
+  }
 
-    .contents li a {
-      padding: 8px 0;
-    }
+  .contents .dots {
+    display: none;
+  }
+
+  .contents li a {
+    justify-content: space-between;
+    padding: 6px 0;
   }
 
   .contents li {
