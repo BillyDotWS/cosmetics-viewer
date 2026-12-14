@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Stage } from "../components/Stage";
 import { Still } from "../components/Still";
@@ -6,7 +6,7 @@ import {
   api,
   CATEGORY_SINGULAR,
   date,
-  dateTime,
+  time,
   fmt,
   NotFound,
   ordinal,
@@ -303,12 +303,18 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
               <tr>
                 <th scope="col">#</th>
                 <th scope="col">Player</th>
-                <th scope="col">Got it</th>
+                <th scope="col">Time</th>
               </tr>
             </thead>
             <tbody>
-              {data.entries.map((e) => (
-                <tr key={e.rank}>
+              {data.entries.map((e, i) => (
+                <Fragment key={e.rank}>
+                {date(e.acquiredAt) !== (i > 0 ? date(data.entries[i - 1].acquiredAt) : "") && (
+                  <tr className="day">
+                    <th scope="colgroup" colSpan={3}>{date(e.acquiredAt)}</th>
+                  </tr>
+                )}
+                <tr>
                   <td className="num">{fmt(e.rank)}</td>
                   <td>
                     {e.name ? (
@@ -317,8 +323,9 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
                       <span className="muted">Unknown player</span>
                     )}
                   </td>
-                  <td className="when">{dateTime(e.acquiredAt)}</td>
+                  <td className="when">{time(e.acquiredAt)}</td>
                 </tr>
+                </Fragment>
               ))}
             </tbody>
           </table>
@@ -330,7 +337,7 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
                 onClick={() => go(page - 1)}
                 disabled={page <= 1}
               >
-                Earlier
+                Older
               </button>
               <span>
                 Page {fmt(page)} of {fmt(pages)}
@@ -341,7 +348,7 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
                 onClick={() => go(page + 1)}
                 disabled={page >= pages}
               >
-                Later
+                Newer
               </button>
               <button
                 type="button"
@@ -349,7 +356,7 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
                 disabled={page >= pages}
                 className="quiet"
               >
-                Most recent
+                Newest
               </button>
             </nav>
           )}

@@ -8,6 +8,8 @@ import { ago, fmt, RARITY, type Catalog } from "../catalog";
 export function CataloguePage({ catalog }: { catalog: Catalog }) {
   const [filters, setFilters] = useState(initialFilters);
   const items = useMemo(() => applyFilters(catalog, filters), [catalog, filters]);
+  // While searching or filtering, the results come first.
+  const searching = filters.query.trim() !== "" || filters.rarities.size > 0;
   const sets = useMemo(() => groupByCategory(catalog, catalog.cosmetics), [catalog]);
 
   // The least-owned morph drawn from a player skin: a full figure makes the best showpiece.
@@ -18,11 +20,12 @@ export function CataloguePage({ catalog }: { catalog: Catalog }) {
 
   return (
     <main className="sheet">
+      {!searching && (
       <div className="hero">
         <div className="intro">
-          <h1>{fmt(catalog.cosmetics.length)} cosmetics, and who owns them</h1>
+          <h1>The cosmetics catalogue</h1>
           <p>
-            Every Mineplex cosmetic in 3D, with its owners in the order they got it
+            All {fmt(catalog.cosmetics.length)} Mineplex cosmetics in 3D, with their owners in the order they got them
             <span className="wide-only">. Look up a player to see their collection</span>.
             {catalog.countsUpdatedAt && <> Owner counts from {ago(catalog.countsUpdatedAt)}.</>}
           </p>
@@ -45,6 +48,8 @@ export function CataloguePage({ catalog }: { catalog: Catalog }) {
           </Link>
         )}
       </div>
+      )}
+      {!searching && (
       <nav className="jump" aria-label="Sets in the album">
         <ol>
           {sets.map((g) => (
@@ -56,6 +61,7 @@ export function CataloguePage({ catalog }: { catalog: Catalog }) {
           ))}
         </ol>
       </nav>
+      )}
       <Filters value={filters} onChange={setFilters} shown={items.length} total={catalog.cosmetics.length} />
       <Album catalog={catalog} items={items} />
     </main>

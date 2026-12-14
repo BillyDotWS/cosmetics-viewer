@@ -116,13 +116,13 @@ export function ordinal(n: number): string {
 const df = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
 const dtf = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 export const date = (iso: string) => df.format(new Date(iso));
-/**
- * The day Mineplex's acquisition records begin. Every cosmetic's earliest owners land on this
- * evening, because ownership from before it was imported with that timestamp.
- */
+/** The day Mineplex's acquisition records begin: nothing in the API is dated earlier. */
 export const RECORDS_BEGIN = "2026-06-12";
 
 export const dateTime = (iso: string) => dtf.format(new Date(iso)).replace(", ", " at ");
+
+const tf = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" });
+export const time = (iso: string) => tf.format(new Date(iso));
 
 export function ago(iso: string): string {
   const s = (Date.now() - Date.parse(iso)) / 1000;

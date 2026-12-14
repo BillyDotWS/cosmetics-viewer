@@ -920,12 +920,27 @@ a.plain:hover {
 td a {
   display: block;
   padding: 2px 0;
-  text-decoration-color: var(--outline);
+  text-decoration: none;
   text-underline-offset: 3px;
 }
 
 td a:hover {
-  text-decoration-color: currentColor;
+  text-decoration: underline;
+}
+
+/* One heading per day, so each row only needs the time. */
+tr.day th {
+  padding: 16px 0 6px;
+  text-align: left;
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule);
+}
+
+.sheet.notice .neighbours {
+  max-width: none;
+  margin-bottom: 24px;
 }
 
 td.when {
@@ -1370,7 +1385,7 @@ th:last-child {
     display: none;
   }
 
-  /* Search and sort share a row; the rarity chips scroll sideways on one line below. */
+  /* Search and sort share a row; the rarity chips wrap below. */
   .filters {
     position: static;
     display: grid;
@@ -1386,12 +1401,18 @@ th:last-child {
     grid-column: 1 / -1;
     grid-row: 2;
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 8px;
     min-inline-size: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-    mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
+  }
+
+  .pager {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .pager span {
+    white-space: nowrap;
   }
 
   .field.sort {
