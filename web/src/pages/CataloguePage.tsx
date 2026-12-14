@@ -13,11 +13,11 @@ export function CataloguePage({ catalog }: { catalog: Catalog }) {
         <h1>Every cosmetic on Mineplex, and how many players own it.</h1>
         <p>
           {fmt(catalog.cosmetics.length)} cosmetics you can earn today. Open one to turn it around in 3D and see who had it
-          first, or look up a player to see their collection.
+          first<span className="wide-only">, or look up a player to see their collection</span>.
           {catalog.countsUpdatedAt && <> Owner counts from {ago(catalog.countsUpdatedAt)}.</>}
         </p>
       </div>
-      <Filters value={filters} onChange={setFilters} />
+      <Filters value={filters} onChange={setFilters} shown={items.length} total={catalog.cosmetics.length} />
       <Album catalog={catalog} items={items} />
     </main>
   );

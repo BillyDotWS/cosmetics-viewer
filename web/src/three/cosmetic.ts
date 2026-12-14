@@ -11,6 +11,8 @@ export interface Built {
   animated: boolean;
   /** Look from behind: wings, capes and tails are on the player's back. */
   fromBehind?: boolean;
+  /** For particle cosmetics: the wearer, which album thumbnails dim so the effect reads. */
+  wearer?: THREE.Object3D;
 }
 
 export const CHAT_COLORS: Record<string, string> = {
@@ -299,7 +301,7 @@ async function withParticles(base: THREE.Object3D, item: Cosmetic, visual: Visua
     }
   }
   const onBack = !!visual.image || shape === "wings" || /cape|tail|jetpack/.test(visual.shape ?? "");
-  return { object: group, animated: true, update: effect.update, fromBehind: onBack };
+  return { object: group, animated: true, update: effect.update, fromBehind: onBack, wearer: base };
 }
 
 /** Builds the 3D scene for one cosmetic. Always resolves; unknown visuals fall back to a tag. */

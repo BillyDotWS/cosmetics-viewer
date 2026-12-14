@@ -58,6 +58,35 @@ export function Stage({ item }: { item: Cosmetic }) {
 
     const stopSpin = () => (controls.autoRotate = false);
     renderer.domElement.addEventListener("pointerdown", stopSpin);
+    // One-finger vertical drags scroll the page; sideways drags turn the model.
+    renderer.domElement.style.touchAction = "pan-y";
+
+    // Arrow keys turn and tilt, + and - zoom, 0 resets.
+    const home = { set: false, pos: new THREE.Vector3() };
+    const onKey = (e: KeyboardEvent) => {
+      if (!home.set) {
+        home.pos.copy(camera.position);
+        home.set = true;
+      }
+      const offset = camera.position.clone().sub(controls.target);
+      const sph = new THREE.Spherical().setFromVector3(offset);
+      const step = Math.PI / 12;
+      if (e.key === "ArrowLeft") sph.theta -= step;
+      else if (e.key === "ArrowRight") sph.theta += step;
+      else if (e.key === "ArrowUp") sph.phi = Math.max(0.2, sph.phi - step);
+      else if (e.key === "ArrowDown") sph.phi = Math.min(Math.PI - 0.2, sph.phi + step);
+      else if (e.key === "+" || e.key === "=") sph.radius = Math.max(controls.minDistance, sph.radius * 0.85);
+      else if (e.key === "-") sph.radius = Math.min(controls.maxDistance, sph.radius / 0.85);
+      else if (e.key === "0") {
+        camera.position.copy(home.pos);
+        e.preventDefault();
+        return;
+      } else return;
+      e.preventDefault();
+      controls.autoRotate = false;
+      camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(sph));
+    };
+    el.addEventListener("keydown", onKey);
 
     const clock = new THREE.Clock();
     let t = 0;
@@ -72,6 +101,7 @@ export function Stage({ item }: { item: Cosmetic }) {
     return () => {
       disposed = true;
       observer.disconnect();
+      el.removeEventListener("keydown", onKey);
       renderer.setAnimationLoop(null);
       controls.dispose();
       renderer.dispose();
@@ -80,7 +110,14 @@ export function Stage({ item }: { item: Cosmetic }) {
   }, [item]);
 
   return (
-    <div className="stage" ref={host} data-state={state}>
+    <div
+      className="stage"
+      ref={host}
+      data-state={state}
+      role="img"
+      tabIndex={0}
+      aria-label={`3D model of ${item.name}. Use the arrow keys to turn it, plus and minus to zoom.`}
+    >
       {state === "failed" && <p className="stage-note">The 3D view could not load on this device.</p>}
     </div>
   );

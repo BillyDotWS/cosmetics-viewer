@@ -97,6 +97,10 @@ SEASONS = {
 }
 
 
+# In-game category names that read wrong beside the others in a contents list.
+LABEL_FIXES = {"Divine Symbol": "Divine Symbols"}
+
+
 def unlock_source(expr: str | None) -> str | None:
     """None means the default route: treasure chests and the regular shop."""
     if not expr:
@@ -155,7 +159,7 @@ def main() -> None:
 
     out = {
         "categories": [
-            {"key": k, "label": v["label"]} for k, v in categories.items() if not v["hidden"]
+            {"key": k, "label": LABEL_FIXES.get(v["label"], v["label"])} for k, v in categories.items() if not v["hidden"]
         ],
         "rarities": rarities,
         "cosmetics": cosmetics,

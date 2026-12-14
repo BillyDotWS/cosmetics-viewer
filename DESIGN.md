@@ -34,7 +34,7 @@ Colour
 - `--outline` #B9C2BF, printed empty space
 
 Rarity (the game's own chat colours, tuned for paper contrast)
-- Common #6B7471 · Uncommon #0E8C8C · Rare #A43FB0 · Legendary #B87A00 · Special #8A7A00 · Tracks #6B7471
+- Common #5F6A66, Uncommon #087274, Rare #A13CAE, Legendary #A64800, Special #6E6400, Tracks #5F6A66 (each at least 5:1 on paper)
 
 Type
 - Schibsted Grotesk, one family, 400/500/700/800. Tabular figures for every count and date.

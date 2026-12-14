@@ -94,10 +94,10 @@ export const api = {
 export const RARITY: Record<string, { label: string; ink: string; game: string }> = {
   TRACKS: { label: "Tracks", ink: "#5f6a66", game: "#ffffff" },
   COMMON: { label: "Common", ink: "#5f6a66", game: "#ffffff" },
-  UNCOMMON: { label: "Uncommon", ink: "#0b7f80", game: "#55ffff" },
+  UNCOMMON: { label: "Uncommon", ink: "#087274", game: "#55ffff" },
   RARE: { label: "Rare", ink: "#a13cae", game: "#ff55ff" },
-  LEGENDARY: { label: "Legendary", ink: "#a86d00", game: "#ffaa00" },
-  SPECIAL: { label: "Special", ink: "#7c6f00", game: "#ffff55" },
+  LEGENDARY: { label: "Legendary", ink: "#a64800", game: "#ffaa00" },
+  SPECIAL: { label: "Special", ink: "#6e6400", game: "#ffff55" },
 };
 
 export const RARITY_ORDER = ["COMMON", "UNCOMMON", "RARE", "LEGENDARY", "SPECIAL", "TRACKS"];
@@ -114,7 +114,13 @@ export function ordinal(n: number): string {
 const df = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
 const dtf = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 export const date = (iso: string) => df.format(new Date(iso));
-export const dateTime = (iso: string) => dtf.format(new Date(iso));
+/**
+ * The day Mineplex's acquisition records begin. Every cosmetic's earliest owners land on this
+ * evening, because ownership from before it was imported with that timestamp.
+ */
+export const RECORDS_BEGIN = "2026-06-12";
+
+export const dateTime = (iso: string) => dtf.format(new Date(iso)).replace(", ", " at ");
 
 export function ago(iso: string): string {
   const s = (Date.now() - Date.parse(iso)) / 1000;

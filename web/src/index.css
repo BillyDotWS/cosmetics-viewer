@@ -6,7 +6,8 @@
   --mount: #15191a;
   --outline: #b9c2bf;
   --rule: #cdd4d1;
-  --focus: #1c5bd8;
+  --focus: #1c2321;
+  --mount-empty: #262c2d;
   --cell: 24px;
   --radius: 4px;
 
@@ -35,6 +36,8 @@
 body {
   margin: 0;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background-color: var(--paper);
   background-image:
     linear-gradient(var(--grid) 1px, transparent 1px),
@@ -119,7 +122,7 @@ img {
 
 /* Tabular figures only where numbers line up in columns: this face widens its punctuation too. */
 .num,
-td,
+td.num,
 .contents .num {
   font-variant-numeric: tabular-nums;
 }
@@ -150,7 +153,10 @@ button:hover:not(:disabled) {
 }
 
 button:disabled {
-  opacity: 0.4;
+  background: transparent;
+  color: var(--ink-soft);
+  border-color: var(--rule);
+  opacity: 0.6;
   cursor: default;
 }
 
@@ -173,8 +179,21 @@ select {
   background: #fff;
 }
 
+select {
+  appearance: none;
+  padding-right: 36px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231c2321' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center;
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--ink);
+  width: 18px;
+  height: 18px;
+}
+
 input::placeholder {
-  color: #78837f;
+  color: #626d69;
 }
 
 /* Masthead */
@@ -233,13 +252,40 @@ input::placeholder {
   padding: 48px 24px 96px;
 }
 
-.sheet.narrow {
-  max-width: 720px;
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.sheet.narrow h1 {
-  font-size: var(--step-3);
-  margin-bottom: 12px;
+#main {
+  flex: 1;
+}
+
+.sheet.notice > * {
+  max-width: 34rem;
+}
+
+.sheet.notice h1 {
+  font-size: var(--step-4);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+
+.sheet.notice p {
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+}
+
+.player-search.retry {
+  margin: 24px 0 28px;
+}
+
+.player-search.retry input {
+  flex: 1;
 }
 
 .intro {
@@ -286,6 +332,12 @@ input::placeholder {
 
 .filters input[type="search"] {
   width: 240px;
+}
+
+.filter-count {
+  font-size: var(--step-0);
+  color: var(--ink-soft);
+  white-space: nowrap;
 }
 
 .rarities {
@@ -388,6 +440,7 @@ input::placeholder {
 .space-link {
   display: grid;
   gap: 4px;
+  min-width: 0;
   text-decoration: none;
 }
 
@@ -421,17 +474,16 @@ input::placeholder {
   image-rendering: auto;
 }
 
+/* A space the player hasn't filled: the same mount, the cosmetic printed faint and grey. */
 .space.blank .mount {
-  background: transparent;
-  box-shadow: none;
+  background: var(--mount-empty);
+  outline: 1px dashed var(--outline);
+  outline-offset: -1px;
 }
 
-.outline {
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--outline);
-  border-radius: 2px;
-  background: rgb(247 248 245 / 0.6);
+.space.blank .still img {
+  filter: grayscale(1) brightness(1.1);
+  opacity: 0.3;
 }
 
 .space-link:hover .mount {
@@ -446,6 +498,7 @@ input::placeholder {
 }
 
 .space-name {
+  overflow-wrap: anywhere;
   font-size: var(--step-0);
   font-weight: 600;
   line-height: 1.3;
@@ -457,9 +510,8 @@ input::placeholder {
 }
 
 .space-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 8px;
+  display: grid;
+  gap: 0;
   font-size: var(--step--1);
   color: var(--ink-soft);
 }
@@ -523,6 +575,45 @@ input::placeholder {
   align-items: start;
 }
 
+.entry-main {
+  display: grid;
+  gap: 48px;
+}
+
+.neighbours h2 {
+  font-size: var(--step-2);
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.neighbours h2 span {
+  font-size: var(--step-0);
+  font-weight: 400;
+  color: var(--ink-soft);
+  margin-left: 8px;
+}
+
+.neighbours ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 16px;
+}
+
+.neighbours a {
+  display: grid;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.neighbours a:hover .space-name {
+  text-decoration: underline;
+}
+
+.neighbours a:hover .mount {
+  outline: 2px solid var(--rarity);
+  outline-offset: 0;
+}
+
 .mount.large {
   margin: 0;
   border-radius: 2px;
@@ -532,7 +623,11 @@ input::placeholder {
   position: absolute;
   inset: 0;
   cursor: grab;
-  touch-action: none;
+}
+
+.stage:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: -6px;
 }
 
 .stage:active {
@@ -652,9 +747,47 @@ input::placeholder {
 /* Ledger */
 
 .ledger {
-  margin-top: 72px;
-  max-width: 760px;
+  margin-top: 56px;
   scroll-margin-top: 24px;
+}
+
+.first-owner {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.first-owner span {
+  color: var(--ink-soft);
+}
+
+.first-owner a {
+  font-size: var(--step-2);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.first-owner a:hover {
+  text-decoration: underline;
+}
+
+td a {
+  display: block;
+  padding: 2px 0;
+  text-decoration: none;
+}
+
+td a:hover {
+  text-decoration: underline;
+}
+
+td.when {
+  white-space: nowrap;
+  color: var(--ink-soft);
 }
 
 .ledger h2 {
@@ -690,7 +823,7 @@ td {
 
 th:first-child,
 td:first-child {
-  width: 6rem;
+  width: 4rem;
   text-align: right;
   padding-right: 24px;
 }
@@ -732,7 +865,7 @@ th:last-child {
   grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
   gap: 48px;
   align-items: start;
-  margin-bottom: 48px;
+  margin-bottom: 32px;
 }
 
 .vault-head.skeleton {
@@ -760,11 +893,44 @@ th:last-child {
   text-transform: capitalize;
   font-weight: 600;
   color: var(--ink);
+  padding: 0 8px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
 }
 
 .vault-total {
   font-size: var(--step-2);
-  margin-bottom: 20px;
+  margin-bottom: 8px;
+}
+
+.vault-total .pct {
+  color: var(--ink-soft);
+  margin-left: 8px;
+}
+
+.progress {
+  max-width: 420px;
+  height: 6px;
+  background: var(--rule);
+  margin-bottom: 24px;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+}
+
+.me-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.me-row .hint {
+  font-size: var(--step-0);
+  color: var(--ink-soft);
 }
 
 .vault-total strong {
@@ -799,7 +965,7 @@ th:last-child {
 }
 
 .latest {
-  margin-top: 48px;
+  margin-top: 40px;
 }
 
 .latest h2 {
@@ -835,23 +1001,24 @@ th:last-child {
   margin-bottom: 0;
 }
 
-.tabs button {
-  height: 44px;
-  background: transparent;
+.tabs a {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 16px;
   color: var(--ink-soft);
-  border: 0;
-  border-radius: 0;
+  text-decoration: none;
   border-bottom: 3px solid transparent;
   margin-bottom: -1px;
   font-size: var(--step-1);
+  font-weight: 600;
 }
 
-.tabs button:hover:not(:disabled) {
-  background: transparent;
+.tabs a:hover {
   color: var(--ink);
 }
 
-.tabs button[aria-selected="true"] {
+.tabs a[aria-current="page"] {
   color: var(--ink);
   border-bottom-color: var(--ink);
 }
@@ -906,6 +1073,11 @@ th:last-child {
   text-decoration: none;
 }
 
+.space-meta.fresh {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .chest-rewards .mount {
   grid-row: span 2;
 }
@@ -951,6 +1123,19 @@ th:last-child {
     grid-template-columns: 1fr;
     gap: 12px;
   }
+
+  .ledger {
+    margin-top: 40px;
+  }
+
+  /* On one column the owner list comes before the rest of the set. */
+  .entry-main {
+    display: contents;
+  }
+
+  .neighbours {
+    order: 2;
+  }
 }
 
 @media (max-width: 720px) {
@@ -979,16 +1164,117 @@ th:last-child {
     padding: 32px 16px 72px;
   }
 
+  button,
+  input,
+  select,
+  .chip {
+    min-height: 44px;
+  }
+
+  .intro h1 {
+    font-size: 1.75rem;
+  }
+
+  .intro p {
+    font-size: var(--step-0);
+  }
+
+  .wide-only {
+    display: none;
+  }
+
+  /* Search and sort share a row; the rarity chips scroll sideways on one line. */
   .filters {
     position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
   }
 
   .filters input[type="search"] {
     width: 100%;
   }
 
+  .rarities {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    min-width: 0;
+    min-inline-size: 0;
+    margin: 0 -16px;
+    padding: 0 16px;
+    scrollbar-width: none;
+  }
+
+  .chip {
+    flex: none;
+  }
+
   .field.sort {
     margin-left: 0;
+  }
+
+  .field.sort > span {
+    display: none;
+  }
+
+  .filter-count,
+  .toggle {
+    grid-column: 1 / -1;
+  }
+
+  .crumbs a {
+    padding: 12px 0;
+  }
+
+  /* Vault: the contents come straight after the total, the latest additions become a strip. */
+  .vault-id {
+    display: contents;
+  }
+
+  .vault-head {
+    gap: 0;
+  }
+
+  .vault-head .contents {
+    order: 1;
+    margin-top: 24px;
+  }
+
+  .vault-head .latest {
+    order: 2;
+    margin-top: 32px;
+  }
+
+  .contents ol {
+    columns: 2;
+    column-gap: 20px;
+  }
+
+  .contents li {
+    break-inside: avoid;
+  }
+
+  .latest ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+
+  .latest a {
+    display: grid;
+    gap: 6px;
+    align-items: start;
+  }
+
+  .neighbours ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .latest .mount.small {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
   }
 
   .page {
@@ -996,8 +1282,8 @@ th:last-child {
   }
 
   .spaces {
-    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-    gap: 24px 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 12px;
   }
 
   .facts > div {

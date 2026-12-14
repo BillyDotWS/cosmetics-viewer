@@ -20,7 +20,16 @@ export function applyFilters(catalog: Catalog, f: FilterState): Cosmetic[] {
   return list;
 }
 
-export function Filters({ value, onChange, children }: { value: FilterState; onChange: (f: FilterState) => void; children?: React.ReactNode }) {
+interface FiltersProps {
+  value: FilterState;
+  onChange: (f: FilterState) => void;
+  /** How many cosmetics the current filters leave, out of how many. */
+  shown: number;
+  total: number;
+  children?: React.ReactNode;
+}
+
+export function Filters({ value, onChange, shown, total, children }: FiltersProps) {
   const toggle = (key: string) => {
     const next = new Set(value.rarities);
     if (next.has(key)) next.delete(key);
@@ -56,7 +65,7 @@ export function Filters({ value, onChange, children }: { value: FilterState; onC
       </fieldset>
       <label className="field sort">
         <span>Sort</span>
-        <select value={value.sort} onChange={(e) => onChange({ ...value, sort: e.target.value as FilterState["sort"] })}>
+        <select aria-label="Sort" value={value.sort} onChange={(e) => onChange({ ...value, sort: e.target.value as FilterState["sort"] })}>
           <option value="album">Album order</option>
           <option value="most">Most owners</option>
           <option value="fewest">Fewest owners</option>
@@ -64,6 +73,9 @@ export function Filters({ value, onChange, children }: { value: FilterState; onC
         </select>
       </label>
       {children}
+      <p className="filter-count" aria-live="polite">
+        {shown === total ? `All ${total}` : `${shown} of ${total}`}
+      </p>
     </div>
   );
 }

@@ -65,8 +65,9 @@ async function renderStill(item: Cosmetic): Promise<string> {
   scene.userData.camera = camera;
   if (built.animated) for (let i = 0; i < 50; i++) built.update(1 + i / 30, 1 / 30);
   const target = new THREE.Vector3();
-  frame(camera, built.object, target, 1, built.fromBehind);
+  frame(camera, built.object, target, built.wearer ? 0.92 : 1, built.fromBehind);
   built.update(2.6, 0);
+  if (built.wearer) emphasiseEffect(built);
   const r = getRenderer();
   r.setClearColor(0x000000, 0);
   r.render(scene, camera);
@@ -76,6 +77,31 @@ async function renderStill(item: Cosmetic): Promise<string> {
     mesh.geometry?.dispose();
   });
   return url;
+}
+
+/**
+ * At thumbnail size a particle is a pixel or two next to a full-size player. Dim the wearer and
+ * draw the particles larger so the effect, which is the cosmetic, is what the eye lands on.
+ */
+function emphasiseEffect(built: Built) {
+  built.wearer!.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const mats = (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).map((m) => {
+      const c = (m as THREE.MeshStandardMaterial).clone();
+      c.color?.multiplyScalar(0.42);
+      return c;
+    });
+    mesh.material = Array.isArray(mesh.material) ? mats : mats[0];
+  });
+  built.object.traverse((o) => {
+    const pts = o as THREE.Points;
+    if (pts.isPoints) {
+      const m = (pts.material as THREE.PointsMaterial).clone();
+      m.size *= 2.2;
+      pts.material = m;
+    }
+  });
 }
 
 /** A transparent PNG data URL of the cosmetic, rendered once per session. */

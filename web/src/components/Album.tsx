@@ -65,7 +65,7 @@ function Space({ item, index, count, entry, vault }: SpaceProps) {
     <li className={filled ? "space filled" : "space blank"} style={{ "--rarity": rarity.ink, "--i": index } as React.CSSProperties}>
       <Link to={`/c/${item.id}`} className="space-link">
         <span className="mount">
-          {filled ? <Still item={item} /> : <span className="outline" aria-hidden="true" />}
+          <Still item={item} />
           {entry?.equipped && <span className="equipped">Equipped</span>}
         </span>
         <span className="space-name">{item.name}</span>
@@ -74,7 +74,7 @@ function Space({ item, index, count, entry, vault }: SpaceProps) {
           {vault ? (
             entry ? <span>{date(entry.at)}</span> : <span>Not yet</span>
           ) : (
-            count !== undefined && <span>{fmt(count)} {count === 1 ? "owner" : "owners"}</span>
+            count !== undefined && <span>{count === 0 ? "Nobody yet" : `${fmt(count)} ${count === 1 ? "owner" : "owners"}`}</span>
           )}
         </span>
       </Link>

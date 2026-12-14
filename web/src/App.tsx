@@ -1,41 +1,11 @@
 import { useEffect, useState } from "react";
-import { BrowserRouter, Link, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
 import { api, type Catalog } from "./catalog";
+import { PlayerSearch } from "./components/PlayerSearch";
 import { useMe } from "./me";
 import { CataloguePage } from "./pages/CataloguePage";
 import { CosmeticPage } from "./pages/CosmeticPage";
 import { VaultPage } from "./pages/VaultPage";
-
-function PlayerSearch() {
-  const [name, setName] = useState("");
-  const navigate = useNavigate();
-  return (
-    <form
-      className="player-search"
-      role="search"
-      onSubmit={(e) => {
-        e.preventDefault();
-        const n = name.trim();
-        if (n) navigate(`/p/${encodeURIComponent(n)}`);
-        setName("");
-      }}
-    >
-      <label htmlFor="player-search" className="visually-hidden">
-        Look up a player
-      </label>
-      <input
-        id="player-search"
-        aria-label="Look up a player"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        placeholder="Look up a player"
-        autoComplete="off"
-        spellCheck={false}
-      />
-      <button type="submit">Open vault</button>
-    </form>
-  );
-}
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -75,7 +45,7 @@ function Shell({ catalog }: { catalog: Catalog | null }) {
             </Link>
           )}
         </nav>
-        <PlayerSearch />
+        <PlayerSearch id="player-search" />
       </header>
       <div id="main">
         {catalog ? (
@@ -86,8 +56,8 @@ function Shell({ catalog }: { catalog: Catalog | null }) {
             <Route
               path="*"
               element={
-                <main className="sheet narrow">
-                  <h1>Nothing here</h1>
+                <main className="sheet notice">
+                  <h1>Nothing at this address</h1>
                   <p>
                     <Link to="/">Go to the catalogue</Link>
                   </p>

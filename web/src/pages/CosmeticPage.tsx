@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Stage } from "../components/Stage";
+import { Still } from "../components/Still";
 import {
   api,
   CATEGORY_SINGULAR,
@@ -10,6 +11,7 @@ import {
   NotFound,
   ordinal,
   RARITY,
+  RECORDS_BEGIN,
   type Catalog,
   type OwnersPage,
   type Position,
@@ -21,15 +23,18 @@ export function CosmeticPage({ catalog }: { catalog: Catalog }) {
   const item = catalog.cosmetics.find((c) => c.id === id);
 
   useEffect(() => {
-    document.title = item ? `${item.name} · Mineplex cosmetics` : "Not found · Mineplex cosmetics";
+    document.title = item
+      ? `${item.name}, Mineplex cosmetics`
+      : "Not found, Mineplex cosmetics";
   }, [item]);
 
   if (!item) {
     return (
-      <main className="sheet narrow">
+      <main className="sheet notice">
         <h1>That cosmetic isn't in the catalogue</h1>
+        <p>It may be unreleased, seasonal, or hidden from the public API.</p>
         <p>
-          It may be unreleased or hidden from the public API. <Link to="/">Back to the catalogue</Link>
+          <Link to="/">Back to the catalogue</Link>
         </p>
       </main>
     );
@@ -40,24 +45,36 @@ export function CosmeticPage({ catalog }: { catalog: Catalog }) {
   const description = item.visual?.description?.filter((l) => l.trim()) ?? [];
 
   return (
-    <main className="sheet entry" style={{ "--rarity": rarity.ink } as React.CSSProperties}>
+    <main
+      className="sheet entry"
+      style={{ "--rarity": rarity.ink } as React.CSSProperties}
+    >
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link to="/">Catalogue</Link>
         <span aria-hidden="true">/</span>
-        <Link to={`/#${item.category.toLowerCase()}`}>{catalog.categories.find((c) => c.key === item.category)?.label}</Link>
+        <Link to={`/#${item.category.toLowerCase()}`}>
+          {catalog.categories.find((c) => c.key === item.category)?.label}
+        </Link>
       </nav>
 
       <div className="entry-grid">
-        <figure className="entry-figure">
-          <div className="mount large">
-            <Stage item={item} />
-          </div>
-          <figcaption>Drag to turn it around. Scroll or pinch to zoom.</figcaption>
-        </figure>
+        <div className="entry-main">
+          <figure className="entry-figure">
+            <div className="mount large">
+              <Stage item={item} />
+            </div>
+            <figcaption>
+              Drag or use the arrow keys to turn it. Scroll, pinch or press +
+              and - to zoom.
+            </figcaption>
+          </figure>
+          <Neighbours catalog={catalog} item={item} />
+        </div>
 
         <div className="entry-text">
           <p className="entry-kind">
-            <span className="rarity">{rarity.label}</span> {CATEGORY_SINGULAR[item.category]?.toLowerCase() ?? ""}
+            <span className="rarity">{rarity.label}</span>{" "}
+            {CATEGORY_SINGULAR[item.category]?.toLowerCase() ?? ""}
           </p>
           <h1>{item.name}</h1>
           {description.length > 0 && (
@@ -72,12 +89,20 @@ export function CosmeticPage({ catalog }: { catalog: Catalog }) {
             <div>
               <dt>Owners</dt>
               <dd>
-                {owners === undefined ? "Counting…" : <a href="#owners">{fmt(owners)}</a>}
+                {owners === undefined ? (
+                  "Counting…"
+                ) : (
+                  <a href="#owners">{fmt(owners)}</a>
+                )}
               </dd>
             </div>
             <div>
               <dt>How to get it</dt>
-              <dd>{item.defaultUnlocked ? "Everyone has it" : item.source ?? "Treasure chests"}</dd>
+              <dd>
+                {item.defaultUnlocked
+                  ? "Everyone has it"
+                  : (item.source ?? "Treasure chests")}
+              </dd>
             </div>
             {item.consumable && (
               <div>
@@ -88,11 +113,60 @@ export function CosmeticPage({ catalog }: { catalog: Catalog }) {
           </dl>
 
           <RankLookup id={item.id} />
+          <OwnersLedger id={item.id} total={owners} />
         </div>
       </div>
-
-      <OwnersLedger id={item.id} total={owners} />
     </main>
+  );
+}
+
+/** The cosmetics either side of this one in its set, so browsing doesn't mean going back. */
+function Neighbours({
+  catalog,
+  item,
+}: {
+  catalog: Catalog;
+  item: Catalog["cosmetics"][number];
+}) {
+  const set = catalog.cosmetics.filter((c) => c.category === item.category);
+  if (set.length < 2) return null;
+  const at = set.findIndex((c) => c.id === item.id);
+  const count = Math.min(8, set.length - 1);
+  const picks = Array.from(
+    { length: count },
+    (_, k) => set[(at + 1 + k) % set.length],
+  );
+  const label =
+    catalog.categories.find((c) => c.key === item.category)?.label ??
+    "this set";
+  return (
+    <section className="neighbours" aria-labelledby="neighbours-h">
+      <h2 id="neighbours-h">
+        More {label.toLowerCase()}{" "}
+        <span>
+          {fmt(at + 1)} of {fmt(set.length)} in the set
+        </span>
+      </h2>
+      <ul>
+        {picks.map((c) => (
+          <li
+            key={c.id}
+            style={
+              {
+                "--rarity": (RARITY[c.rarity] ?? RARITY.COMMON).ink,
+              } as React.CSSProperties
+            }
+          >
+            <Link to={`/c/${c.id}`}>
+              <span className="mount">
+                <Still item={c} />
+              </span>
+              <span className="space-name">{c.name}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -100,7 +174,9 @@ function RankLookup({ id }: { id: string }) {
   const me = useMe();
   const [name, setName] = useState(me ?? "");
   const [asked, setAsked] = useState<string | null>(me);
-  const [result, setResult] = useState<Position | "missing" | "error" | null>(null);
+  const [result, setResult] = useState<Position | "missing" | "error" | null>(
+    null,
+  );
 
   useEffect(() => {
     if (!asked) return;
@@ -109,7 +185,9 @@ function RankLookup({ id }: { id: string }) {
     api
       .position(asked, id)
       .then((r) => live && setResult(r))
-      .catch((e) => live && setResult(e instanceof NotFound ? "missing" : "error"));
+      .catch(
+        (e) => live && setResult(e instanceof NotFound ? "missing" : "error"),
+      );
     return () => {
       live = false;
     };
@@ -125,17 +203,30 @@ function RankLookup({ id }: { id: string }) {
     >
       <label htmlFor="rank-name">When did a player get it?</label>
       <div className="lookup-row">
-        <input id="rank-name" aria-label="Player name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Player name" autoComplete="off" spellCheck={false} />
+        <input
+          id="rank-name"
+          aria-label="Player name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Player name"
+          autoComplete="off"
+          spellCheck={false}
+        />
         <button type="submit">Check</button>
       </div>
       <p className="lookup-result" aria-live="polite">
         {asked && result === null && "Checking…"}
         {result === "missing" && `There's no player called ${asked}.`}
-        {result === "error" && "The Mineplex API didn't answer. Try again in a minute."}
-        {result && typeof result === "object" && !result.owned && `${asked} doesn't own this yet.`}
+        {result === "error" &&
+          "The Mineplex API didn't answer. Try again in a minute."}
+        {result &&
+          typeof result === "object" &&
+          !result.owned &&
+          `${asked} doesn't own this yet.`}
         {result && typeof result === "object" && result.owned && (
           <>
-            <Link to={`/p/${asked}`}>{asked}</Link> was the <strong>{ordinal(result.rank!)}</strong> player to get it, on{" "}
+            <Link to={`/p/${asked}`}>{asked}</Link> was the{" "}
+            <strong>{ordinal(result.rank!)}</strong> player to get it, on{" "}
             {date(result.at!)}.
           </>
         )}
@@ -163,6 +254,7 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
   }, [id, page]);
 
   const pages = data ? Math.max(1, Math.ceil(data.total / data.perPage)) : 1;
+  const first = data && page === 1 ? data.entries[0] : undefined;
   const go = (p: number) => {
     setParams(p === 1 ? {} : { page: String(p) }, { replace: true });
     document.getElementById("owners")?.scrollIntoView({ block: "start" });
@@ -172,9 +264,33 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
     <section className="ledger" id="owners" aria-labelledby="owners-h">
       <h2 id="owners-h">Who got it first</h2>
       <p className="ledger-sub">
-        {total === 0 ? "Nobody owns this yet." : "Every owner, in the order they got it."}
+        {total === 0
+          ? "Nobody owns this yet."
+          : "Every owner, in the order they got it."}
+        {first && first.acquiredAt.slice(0, 10) === RECORDS_BEGIN && (
+          <>
+            {" "}
+            Mineplex's records start on {date(first.acquiredAt)}, so anyone who
+            had it before then is listed from that evening.
+          </>
+        )}
       </p>
-      {failed && <p className="empty">The owner list didn't load. The Mineplex API may be busy; reload to try again.</p>}
+      {first && page === 1 && (
+        <p className="first-owner">
+          <span>First owner</span>
+          {first.name ? (
+            <Link to={`/p/${first.name}`}>{first.name}</Link>
+          ) : (
+            "Unknown player"
+          )}
+        </p>
+      )}
+      {failed && (
+        <p className="empty">
+          The owner list didn't load. The Mineplex API may be busy; reload to
+          try again.
+        </p>
+      )}
       {data && data.entries.length > 0 && (
         <>
           <table>
@@ -189,31 +305,52 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
               {data.entries.map((e) => (
                 <tr key={e.rank}>
                   <td className="num">{fmt(e.rank)}</td>
-                  <td>{e.name ? <Link to={`/p/${e.name}`}>{e.name}</Link> : <span className="muted">Unknown player</span>}</td>
-                  <td className="num">{dateTime(e.acquiredAt)}</td>
+                  <td>
+                    {e.name ? (
+                      <Link to={`/p/${e.name}`}>{e.name}</Link>
+                    ) : (
+                      <span className="muted">Unknown player</span>
+                    )}
+                  </td>
+                  <td className="when">{dateTime(e.acquiredAt)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
           {pages > 1 && (
             <nav className="pager" aria-label="Owner pages">
-              <button type="button" onClick={() => go(page - 1)} disabled={page <= 1}>
+              <button
+                type="button"
+                onClick={() => go(page - 1)}
+                disabled={page <= 1}
+              >
                 Earlier
               </button>
               <span>
                 Page {fmt(page)} of {fmt(pages)}
               </span>
-              <button type="button" onClick={() => go(page + 1)} disabled={page >= pages}>
+              <button
+                type="button"
+                onClick={() => go(page + 1)}
+                disabled={page >= pages}
+              >
                 Later
               </button>
-              <button type="button" onClick={() => go(pages)} disabled={page >= pages} className="quiet">
+              <button
+                type="button"
+                onClick={() => go(pages)}
+                disabled={page >= pages}
+                className="quiet"
+              >
                 Most recent
               </button>
             </nav>
           )}
         </>
       )}
-      {!data && !failed && <div className="ledger-skeleton" aria-hidden="true" />}
+      {!data && !failed && (
+        <div className="ledger-skeleton" aria-hidden="true" />
+      )}
     </section>
   );
 }

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Album, groupByCategory } from "../components/Album";
 import { applyFilters, Filters, initialFilters } from "../components/Filters";
+import { PlayerSearch } from "../components/PlayerSearch";
 import { Still } from "../components/Still";
 import { ago, api, date, dateTime, fmt, NotFound, RARITY, type Catalog, type ChestPage, type Player } from "../catalog";
 import { setMe, useMe } from "../me";
@@ -23,7 +24,8 @@ export function VaultPage({ catalog }: { catalog: Catalog }) {
   const [error, setError] = useState<"missing" | "failed" | null>(null);
   const [filters, setFilters] = useState(initialFilters);
   const [ownedOnly, setOwnedOnly] = useState(false);
-  const [tab, setTab] = useState<"album" | "chests">("album");
+  const [params] = useSearchParams();
+  const tab = params.get("view") === "chests" ? "chests" : "album";
 
   useEffect(() => {
     let live = true;
@@ -48,12 +50,16 @@ export function VaultPage({ catalog }: { catalog: Catalog }) {
 
   if (error) {
     return (
-      <main className="sheet narrow">
+      <main className="sheet notice">
         <h1>{error === "missing" ? `No player called ${name}` : "This vault didn't load"}</h1>
         <p>
           {error === "missing"
             ? "Check the spelling. Names are matched exactly, and players who changed their name show up under the new one."
             : "The Mineplex API didn't answer in time. Reload the page to try again."}
+        </p>
+        {error === "missing" && <PlayerSearch key={name} id="retry-search" initial={name} autoFocus className="player-search retry" />}
+        <p>
+          <Link to="/">Browse the catalogue instead</Link>
         </p>
       </main>
     );
@@ -79,15 +85,22 @@ export function VaultPage({ catalog }: { catalog: Catalog }) {
           <h1>{player.name}</h1>
           <p className="vault-facts">
             {player.rank && <span className="rank">{player.rank}</span>}
-            {player.firstLogin && <span>Playing since {date(player.firstLogin)}</span>}
+            {player.firstLogin && <span>First joined {date(player.firstLogin)}</span>}
             {player.lastSeen && <span>Last seen {ago(player.lastSeen)}</span>}
           </p>
           <p className="vault-total">
-            <strong>{fmt(player.owned.length)}</strong> of {fmt(total)} cosmetics
+            <strong>{fmt(player.owned.length)}</strong> of {fmt(total)} cosmetics{" "}
+            <span className="pct">{Math.round((player.owned.length / total) * 100)}%</span>
           </p>
-          <button type="button" className={isMe ? "quiet" : ""} onClick={() => setMe(isMe ? null : player.name)}>
-            {isMe ? "Forget this vault" : "This is my vault"}
-          </button>
+          <div className="progress" aria-hidden="true">
+            <span style={{ width: `${(player.owned.length / total) * 100}%` }} />
+          </div>
+          <div className="me-row">
+            <button type="button" className="quiet" onClick={() => setMe(isMe ? null : player.name)}>
+              {isMe ? "Forget this vault" : "Save as my vault"}
+            </button>
+            <span className="hint">{isMe ? "It has a link in the header." : "Adds a My vault link to the header."}</span>
+          </div>
           {latest.length > 0 && (
             <section className="latest" aria-labelledby="latest-h">
               <h2 id="latest-h">Latest additions</h2>
@@ -121,13 +134,13 @@ export function VaultPage({ catalog }: { catalog: Catalog }) {
               const have = g.items.filter((i) => owned.has(i.id)).length;
               return (
                 <li key={g.key}>
-                  <a href={`#${g.key.toLowerCase()}`}>
+                  <Link to={`/p/${encodeURIComponent(player.name)}#${g.key.toLowerCase()}`}>
                     <span>{g.label}</span>
                     <span className="dots" aria-hidden="true" />
                     <span className="num">
                       {have}/{g.items.length}
                     </span>
-                  </a>
+                  </Link>
                 </li>
               );
             })}
@@ -135,18 +148,18 @@ export function VaultPage({ catalog }: { catalog: Catalog }) {
         </nav>
       </header>
 
-      <div className="tabs" role="tablist" aria-label="Vault views">
-        <button role="tab" aria-selected={tab === "album"} onClick={() => setTab("album")}>
+      <nav className="tabs" aria-label="Vault views">
+        <Link to={`/p/${encodeURIComponent(player.name)}`} replace aria-current={tab === "album" ? "page" : undefined}>
           Album
-        </button>
-        <button role="tab" aria-selected={tab === "chests"} onClick={() => setTab("chests")}>
+        </Link>
+        <Link to={`/p/${encodeURIComponent(player.name)}?view=chests`} replace aria-current={tab === "chests" ? "page" : undefined}>
           Chest openings
-        </button>
-      </div>
+        </Link>
+      </nav>
 
       {tab === "album" ? (
         <>
-          <Filters value={filters} onChange={setFilters}>
+          <Filters value={filters} onChange={setFilters} shown={ownedOnly && owned ? items.filter((i) => owned.has(i.id)).length : items.length} total={catalog.cosmetics.length}>
             <label className="toggle">
               <input type="checkbox" checked={ownedOnly} onChange={(e) => setOwnedOnly(e.target.checked)} />
               <span>Only what {isMe ? "I own" : `${player.name} owns`}</span>
@@ -162,7 +175,8 @@ export function VaultPage({ catalog }: { catalog: Catalog }) {
 }
 
 function Chests({ name, byId }: { name: string; byId: Map<string, Catalog["cosmetics"][number]> }) {
-  const [pages, setPages] = useState<ChestPage[]>([]);
+  // Keyed by page number so a repeated request (React's dev double effect) can't list a page twice.
+  const [pages, setPages] = useState<Record<number, ChestPage>>({});
   const [state, setState] = useState<"loading" | "idle" | "end" | "failed">("loading");
 
   const load = (page: number) => {
@@ -170,19 +184,20 @@ function Chests({ name, byId }: { name: string; byId: Map<string, Catalog["cosme
     api
       .chests(name, page)
       .then((p) => {
-        setPages((prev) => [...prev, p]);
+        setPages((prev) => ({ ...prev, [page]: p }));
         setState(p.entries.length < 20 ? "end" : "idle");
       })
       .catch(() => setState("failed"));
   };
 
   useEffect(() => {
-    setPages([]);
+    setPages({});
     load(1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [name]);
 
-  const entries = pages.flatMap((p) => p.entries);
+  const loaded = Object.keys(pages).map(Number).sort((a, b) => a - b);
+  const entries = loaded.flatMap((n) => pages[n].entries);
   return (
     <section className="chests" aria-label="Chest openings">
       {entries.length === 0 && state === "end" && <p className="empty">{name} hasn't opened any treasure chests yet.</p>}
@@ -204,7 +219,7 @@ function Chests({ name, byId }: { name: string; byId: Map<string, Catalog["cosme
                         <Still item={item} />
                       </span>
                       <span className="space-name">{item.name}</span>
-                      <span className="space-meta">{r.duplicate ? "Duplicate" : "New"}</span>
+                      <span className={r.duplicate ? "space-meta" : "space-meta fresh"}>{r.duplicate ? "Duplicate" : "New to the vault"}</span>
                     </Link>
                   </li>
                 );
@@ -214,7 +229,7 @@ function Chests({ name, byId }: { name: string; byId: Map<string, Catalog["cosme
         ))}
       </ol>
       {state === "idle" && (
-        <button type="button" onClick={() => load(pages.length + 1)}>
+        <button type="button" onClick={() => load(loaded.length + 1)}>
           Show older openings
         </button>
       )}
