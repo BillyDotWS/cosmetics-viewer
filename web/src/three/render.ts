@@ -13,8 +13,8 @@ export function lights(scene: THREE.Scene) {
 }
 
 /** Points the camera at an object's bounding box from a three-quarter front view. */
-export function frame(camera: THREE.PerspectiveCamera, object: THREE.Object3D, target: THREE.Vector3, distanceScale = 1, fromBehind = false) {
-  const box = new THREE.Box3().setFromObject(object);
+export function frame(camera: THREE.PerspectiveCamera, object: THREE.Object3D | THREE.Box3, target: THREE.Vector3, distanceScale = 1, fromBehind = false) {
+  const box = object instanceof THREE.Box3 ? object.clone() : new THREE.Box3().setFromObject(object);
   if (box.isEmpty()) box.set(new THREE.Vector3(-1, 0, -1), new THREE.Vector3(1, 2, 1));
   const size = box.getSize(new THREE.Vector3());
   box.getCenter(target);
@@ -65,7 +65,10 @@ async function renderStill(item: Cosmetic): Promise<string> {
   scene.userData.camera = camera;
   if (built.animated) for (let i = 0; i < 50; i++) built.update(1 + i / 30, 1 / 30);
   const target = new THREE.Vector3();
-  frame(camera, built.object, target, built.wearer ? 0.92 : 1, built.fromBehind);
+  // Effects are framed on the wearer plus a margin, so every particle tile shows the player at
+  // the same size; the particles' own bounds swing widely between effects and frames.
+  const subject = built.wearer ? new THREE.Box3().setFromObject(built.wearer).expandByVector(new THREE.Vector3(0.45, 0.3, 0.45)) : built.object;
+  frame(camera, subject, target, 1, built.fromBehind);
   built.update(2.6, 0);
   if (built.wearer) emphasiseEffect(built);
   const r = getRenderer();

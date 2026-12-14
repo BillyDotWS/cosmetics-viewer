@@ -263,6 +263,7 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
   const page = Math.max(1, Number(params.get("page")) || 1);
   const [data, setData] = useState<OwnersPage | null>(null);
   const [failed, setFailed] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     let live = true;
@@ -298,7 +299,7 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
       )}
       {data && data.entries.length > 0 && (
         <>
-          <table>
+          <table className={expanded ? undefined : "clipped"}>
             <thead>
               <tr>
                 <th scope="col">#</th>
@@ -314,7 +315,7 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
                     <th scope="colgroup" colSpan={3}>{date(e.acquiredAt)}</th>
                   </tr>
                 )}
-                <tr>
+                <tr className={i >= 10 ? "extra" : undefined}>
                   <td className="num">{fmt(e.rank)}</td>
                   <td>
                     {e.name ? (
@@ -329,6 +330,11 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
               ))}
             </tbody>
           </table>
+          {!expanded && data.entries.length > 10 && (
+            <button type="button" className="quiet ledger-more" onClick={() => setExpanded(true)}>
+              Show all {data.entries.length} on this page
+            </button>
+          )}
           {pages > 1 && (
             <nav className="pager" aria-label="Owner pages">
               <button

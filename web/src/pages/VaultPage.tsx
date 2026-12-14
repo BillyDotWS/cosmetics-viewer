@@ -148,7 +148,9 @@ export function VaultPage({ catalog }: { catalog: Catalog }) {
                 <li key={g.key}>
                   <Link to={`/p/${encodeURIComponent(player.name)}#${g.key.toLowerCase()}`}>
                     <span>{g.label}</span>
-                    <span className="dots" aria-hidden="true" />
+                    <span className="bar" aria-hidden="true">
+                      <span style={{ width: `${(have / g.items.length) * 100}%` }} />
+                    </span>
                     <span className="num">
                       {have}/{g.items.length}
                     </span>
