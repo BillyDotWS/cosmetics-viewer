@@ -111,6 +111,30 @@ app.get("/api/catalog", (c) => {
   return c.json({ ...catalog, ownerCounts: counts.counts, countsUpdatedAt: counts.updatedAt });
 });
 
+// How many owners are dated on the first day of records, found by binary search over the
+// acquisition order (one entry per request). It never changes, so it is kept for a day.
+const RECORDS_NEXT_DAY = "2026-06-13";
+const firstDayMemo = new Memo<number>(24 * 3600_000, 1000);
+const firstDayDone = new Map<string, number>();
+function firstDay(id: string, total: number): number | null {
+  if (firstDayDone.has(id)) return firstDayDone.get(id)!;
+  void firstDayMemo
+    .get(id, async () => {
+      let lo = 0;
+      let hi = total;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        const at = (await api.acquisitions(id, mid + 1, 1)).entries[0]?.acquiredAt ?? "9999";
+        if (at < RECORDS_NEXT_DAY) lo = mid + 1;
+        else hi = mid;
+      }
+      return lo;
+    })
+    .then((n) => firstDayDone.set(id, n))
+    .catch(() => {});
+  return null;
+}
+
 app.get("/api/cosmetics/:id/owners", async (c) => {
   const id = c.req.param("id");
   if (!known.has(id)) return c.json({ error: "not_found" }, 404);
@@ -125,7 +149,7 @@ app.get("/api/cosmetics/:id/owners", async (c) => {
       name: await nameOf(e.playerIdentifier),
     })),
   );
-  return c.json({ page, perPage, total: data.totalEntries, entries });
+  return c.json({ page, perPage, total: data.totalEntries, firstDay: firstDay(id, data.totalEntries), entries });
 });
 
 // Skin texture hashes from Mojang's public profile service, for drawing the player on their vault.

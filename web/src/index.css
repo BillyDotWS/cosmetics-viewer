@@ -9,6 +9,7 @@
   --focus: #1c2321;
   --mount-empty: #262c2d;
   --slot: #8b8b8b;
+  --xp: #3f7d14;
   --slot-dark: #373737;
   --slot-light: #ffffff;
   --display: "Pixelify Sans", "Schibsted Grotesk Variable", monospace;
@@ -510,7 +511,7 @@ input::placeholder {
 
 /* A set: its name and how many, then the spaces. */
 .page {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 150px;
 }
 
 .page-head {
@@ -639,8 +640,6 @@ a.plain:hover {
 }
 
 .space-name {
-  /* Named in the rarity's colour, as item names are in game. */
-  color: var(--rarity, var(--ink));
   overflow-wrap: anywhere;
   font-size: var(--step-0);
   font-weight: 600;
@@ -1094,7 +1093,7 @@ th:last-child {
 .progress span {
   display: block;
   height: 100%;
-  background: var(--ink);
+  background: var(--xp);
 }
 
 .me-row {
@@ -1115,10 +1114,6 @@ th:last-child {
 }
 
 /* The album's contents: each set with a filled bar, like the experience bar in game. */
-.contents {
-  --xp: #3f7d14;
-}
-
 .contents li a {
   display: grid;
   grid-template-columns: 9rem minmax(0, 1fr) 3.5rem;
@@ -1513,9 +1508,24 @@ th:last-child {
     margin-top: 32px;
   }
 
+  /* Two columns of sets, each with its count and a thin bar beneath. */
+  .contents ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 20px;
+  }
+
   .contents li a {
-    grid-template-columns: 8rem minmax(0, 1fr) 3rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 8px;
     padding: 6px 0;
+    font-size: var(--step--1);
+  }
+
+  .contents .bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 3px;
   }
 
   .contents li {

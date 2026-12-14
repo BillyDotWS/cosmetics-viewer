@@ -59,6 +59,8 @@ export interface OwnersPage {
   page: number;
   perPage: number;
   total: number;
+  /** Owners dated on the first day of records; null while the server is still counting. */
+  firstDay: number | null;
   entries: Array<{ rank: number; acquiredAt: string; uuid: string; name: string | null }>;
 }
 
@@ -95,7 +97,7 @@ export const api = {
 // The game's rarity chat colours, darkened where needed to read on white paper.
 export const RARITY: Record<string, { label: string; ink: string; game: string }> = {
   TRACKS: { label: "Tracks", ink: "#5f6a66", game: "#ffffff" },
-  COMMON: { label: "Common", ink: "#5f6a66", game: "#ffffff" },
+  COMMON: { label: "Common", ink: "#4b5551", game: "#ffffff" },
   UNCOMMON: { label: "Uncommon", ink: "#087274", game: "#55ffff" },
   RARE: { label: "Rare", ink: "#a13cae", game: "#ff55ff" },
   LEGENDARY: { label: "Legendary", ink: "#a64800", game: "#ffaa00" },

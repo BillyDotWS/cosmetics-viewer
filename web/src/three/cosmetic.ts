@@ -81,10 +81,17 @@ async function entityObject(entity: string, variant?: string): Promise<THREE.Obj
   const v = (variant ?? "").toLowerCase();
   if (entities.has(v)) name = v;
   if (!entities.has(name)) return null;
-  const model = await entityModel(name);
+  // Cats name their coat ("cat type black"); the Java texture of that name fits the same model.
+  const coat = name === "cat" ? /cat type (\w+)/.exec(v)?.[1] : undefined;
+  const { java } = await assetIndex();
+  const texture = coat && java.has(`entity/cat/cat_${coat}`) ? `/mc/java/entity/cat/cat_${coat}.png` : undefined;
+  const model = await entityModel(name, texture);
   if (v.includes("baby")) model.scale.setScalar(0.6);
   return model;
 }
+
+/** Pets that are one mob riding another in game; the catalogue only names the mount. */
+const RIDERS: Record<string, string> = { pet_rabbit: "zombie" };
 
 export async function mannequin(skin?: string): Promise<THREE.Group> {
   return entityModel("player", skin ? skinUrl(skin) : "/mc/java/entity/player/wide/steve.png");
@@ -332,6 +339,14 @@ export async function buildCosmetic(item: Cosmetic): Promise<Built> {
         }
         if (visual.entity) {
           const mob = await entityObject(visual.entity, visual.variant);
+          const rider = RIDERS[item.id] ? await entityObject(RIDERS[item.id], "baby") : null;
+          if (mob && rider) {
+            const height = new THREE.Box3().setFromObject(mob).max.y;
+            rider.position.y = height * 0.62;
+            const pair = new THREE.Group();
+            pair.add(mob, rider);
+            return still(fit(pair, 2));
+          }
           if (mob) return still(fit(mob, 2));
         }
         if (visual.block) {

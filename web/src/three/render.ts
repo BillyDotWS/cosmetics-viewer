@@ -67,7 +67,7 @@ async function renderStill(item: Cosmetic): Promise<string> {
   const target = new THREE.Vector3();
   // Effects are framed on the wearer plus a margin, so every particle tile shows the player at
   // the same size; the particles' own bounds swing widely between effects and frames.
-  const subject = built.wearer ? new THREE.Box3().setFromObject(built.wearer).expandByVector(new THREE.Vector3(0.45, 0.3, 0.45)) : built.object;
+  const subject = built.wearer ? new THREE.Box3().setFromObject(built.wearer).expandByVector(new THREE.Vector3(0.25, 0.15, 0.25)) : built.object;
   frame(camera, subject, target, 1, built.fromBehind);
   built.update(2.6, 0);
   if (built.wearer) emphasiseEffect(built);

@@ -289,7 +289,9 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
       <p className="ledger-sub">
         {total === 0
           ? "Nobody owns this yet."
-          : `Records begin ${date(`${RECORDS_BEGIN}T12:00:00Z`)}.`}
+          : data?.firstDay
+            ? `Records begin ${date(`${RECORDS_BEGIN}T12:00:00Z`)}, and ${fmt(data.firstDay)} of ${fmt(data.total)} owners had it by the end of that first day.`
+            : `Records begin ${date(`${RECORDS_BEGIN}T12:00:00Z`)}.`}
       </p>
       {failed && (
         <p className="empty">
