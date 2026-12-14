@@ -23,7 +23,7 @@ export function VaultPage({ catalog }: { catalog: Catalog }) {
   const [player, setPlayer] = useState<Player | null>(null);
   const [error, setError] = useState<"missing" | "failed" | null>(null);
   const [filters, setFilters] = useState(initialFilters);
-  const [ownedOnly, setOwnedOnly] = useState(false);
+  const [ownedChoice, setOwnedOnly] = useState<boolean | null>(null);
   const [params] = useSearchParams();
   const tab = params.get("view") === "chests" ? "chests" : "album";
 
@@ -45,6 +45,8 @@ export function VaultPage({ catalog }: { catalog: Catalog }) {
   }, [player, name]);
 
   const owned = useMemo(() => new Map((player?.owned ?? []).map((o) => [o.id, o])), [player]);
+  // Start on what the player owns, unless they own nothing yet.
+  const ownedOnly = ownedChoice ?? owned.size > 0;
   const items = useMemo(() => applyFilters(catalog, filters), [catalog, filters]);
   const byId = useMemo(() => new Map(catalog.cosmetics.map((c) => [c.id, c])), [catalog]);
 
@@ -105,7 +107,7 @@ export function VaultPage({ catalog }: { catalog: Catalog }) {
             <span style={{ width: `${(player.owned.length / total) * 100}%` }} />
           </div>
           {player.owned.some((o) => o.at.slice(0, 10) === RECORDS_BEGIN) && (
-            <p className="records-note">Mineplex's records start on {date(`${RECORDS_BEGIN}T12:00:00Z`)}. Anything owned before then shows that date.</p>
+            <p className="records-note">Mineplex's records begin on {date(`${RECORDS_BEGIN}T12:00:00Z`)}.</p>
           )}
           <button
             type="button"
@@ -173,7 +175,7 @@ export function VaultPage({ catalog }: { catalog: Catalog }) {
 
       {tab === "album" ? (
         <>
-          <Filters value={filters} onChange={setFilters} shown={ownedOnly && owned ? items.filter((i) => owned.has(i.id)).length : items.length} total={catalog.cosmetics.length}>
+          <Filters value={filters} onChange={setFilters} shown={ownedOnly ? items.filter((i) => owned.has(i.id)).length : items.length} total={catalog.cosmetics.length}>
             <label className="toggle">
               <input type="checkbox" checked={ownedOnly} onChange={(e) => setOwnedOnly(e.target.checked)} />
               <span>Only what {isMe ? "I own" : `${player.name} owns`}</span>

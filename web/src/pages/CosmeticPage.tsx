@@ -267,8 +267,7 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
         {first && first.acquiredAt.slice(0, 10) === RECORDS_BEGIN && (
           <>
             {" "}
-            Records start on {date(first.acquiredAt)}, so owners from before
-            then are listed from that evening.
+            Mineplex's records begin on {date(first.acquiredAt)}.
           </>
         )}
       </p>
