@@ -165,7 +165,9 @@ export function buildGeo(model: GeoModel, material: THREE.Material): THREE.Group
 
     if (HIDDEN_BONES.test(bone.name) || bone.neverRender) continue;
     for (const cube of bone.cubes ?? []) {
-      const cubePivot = cube.rotation ? toPivot(cube.pivot ?? bone.pivot) : pivot;
+      // A rotated cube without its own pivot turns about its centre.
+      const centre: Vec3 = [0, 1, 2].map((i) => cube.origin[i] + cube.size[i] / 2) as Vec3;
+      const cubePivot = cube.rotation ? toPivot(cube.pivot ?? centre) : pivot;
       const mesh = new THREE.Mesh(cubeGeometry(cube, bone, model, cubePivot), material);
       if (cube.rotation) {
         const wrap = new THREE.Group();

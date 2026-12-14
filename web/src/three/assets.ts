@@ -144,7 +144,12 @@ export async function entityModel(name: string, textureUrl?: string): Promise<TH
     geoCache.set(name, model);
   }
   const [geo, img] = await Promise.all([model, loadImage(textureUrl ?? `${MC}/entities/${name}.png`)]);
-  return buildGeo(geo, material(pixelTexture(img)));
+  const mob = buildGeo(geo, material(pixelTexture(img)));
+  // Bedrock models face -Z; turn them to face the camera, which looks from +Z.
+  mob.rotation.y = Math.PI;
+  const wrap = new THREE.Group();
+  wrap.add(mob);
+  return wrap;
 }
 
 /** Player skins and skull textures go through our server: textures.minecraft.net sends no CORS headers. */
@@ -172,5 +177,6 @@ export async function skullMesh(textureUrl: string): Promise<THREE.Object3D> {
   };
   const group = buildGeo(model, material(pixelTexture(img)));
   group.position.y = -0.25;
+  group.rotation.y = Math.PI;
   return group;
 }

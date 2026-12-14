@@ -1,0 +1,6447 @@
+{
+ "item_ethereal_pearl": {
+  "icon": "minecraft:ender_pearl",
+  "description": [
+   "These Pearls are stolen from",
+   "sleeping Endermen!"
+  ]
+ },
+ "item_fireworks": {
+  "icon": "minecraft:firework_rocket",
+  "description": [
+   "Need to celebrate? These",
+   "fireworks should do the trick!"
+  ]
+ },
+ "item_tnt": {
+  "icon": "minecraft:tnt",
+  "description": [
+   "Throwing TNT at Mineplex Staff",
+   "is highly encouraged."
+  ]
+ },
+ "item_melon_launcher": {
+  "icon": "minecraft:melon",
+  "description": [
+   "Because who doesn't want to",
+   "shoot watermelons at people?!"
+  ]
+ },
+ "item_flesh_hook": {
+  "icon": "minecraft:tripwire_hook",
+  "description": [
+   "Make new friends by throwing a",
+   "hook into their face and",
+   "pulling them towards you!"
+  ]
+ },
+ "item_paintball_gun": {
+  "icon": "minecraft:golden_horse_armor",
+  "description": [
+   "PEW PEW PEW!"
+  ]
+ },
+ "item_bat_blaster": {
+  "icon": "minecraft:iron_horse_armor",
+  "description": [
+   "Unleash waves of terrifying",
+   "bats at people you don't like!"
+  ]
+ },
+ "item_snowball_fight": {
+  "icon": "minecraft:snowball",
+  "description": [
+   "Start a snowball fight! Throw a",
+   "volley of snowballs and score a",
+   "point for every player you hit."
+  ]
+ },
+ "item_starlight_wand": {
+  "icon": "minecraft:nether_star",
+  "description": [
+   "Wave a wand that fires three",
+   "homing stars. Anyone they hit",
+   "floats up for a moment.",
+   "Keep waving it to play a song!",
+   " ",
+   "Unlocked by completing",
+   "Christmas Chaos as Daydreamer."
+  ]
+ },
+ "item_snowball_roll": {
+  "icon": "minecraft:snow_golem_spawn_egg",
+  "description": [
+   "Curl up into a giant snowball",
+   "and roll around the lobby,",
+   "bowling over everyone you hit.",
+   "Steer with your left and right keys.",
+   " ",
+   "Unlocked by completing",
+   "Christmas Chaos as Snowman."
+  ]
+ },
+ "item_jingle_bell": {
+  "icon": "minecraft:bell",
+  "description": [
+   "Hang a golden jingle bell where",
+   "you look and zip to it with a",
+   "ribbon. Hit it to ring it and",
+   "bounce up! Sneak to stay put.",
+   " ",
+   "Unlocked by completing",
+   "Christmas Chaos as Jingler."
+  ]
+ },
+ "item_tic_tac_toe": {
+  "icon": "minecraft:red_carpet",
+  "description": [
+   "Play Tic Tac Toe",
+   "with other players!",
+   " ",
+   "Left click the block",
+   "to claim it.",
+   "First person to get 3",
+   "in a row wins!"
+  ]
+ },
+ "item_mob_bomb": {
+  "icon": "minecraft:diamond_horse_armor",
+  "description": [
+   "Tick.. tick.. tick..",
+   "",
+   "Left click to cycle through",
+   "different mobs.",
+   "Right click to launch the",
+   "Mob Bomb!"
+  ]
+ },
+ "item_play_catch": {
+  "icon": "minecraft:red_wool",
+  "description": [
+   "Play Catch",
+   "with other players!",
+   " ",
+   "Left Click to hit the ball.",
+   "You cannot hit the ball twice",
+   "in a row.",
+   "Try and keep it in the air",
+   "for as long as you can!"
+  ]
+ },
+ "item_trampoline": {
+  "icon": "minecraft:slime_block",
+  "description": [
+   "Create a trampoline for all",
+   "of your bouncing needs!",
+   " ",
+   "Sneak to go higher!"
+  ]
+ },
+ "item_connect_4": {
+  "icon": "minecraft:yellow_terracotta",
+  "description": [
+   "Play Connect 4",
+   "with other players!",
+   " ",
+   "Left click the quartz block",
+   "to place a counter in that",
+   "column.",
+   "First person to get 4",
+   "in a row wins!"
+  ]
+ },
+ "item_clacker_boomerang": {
+  "icon": "minecraft:purple_terracotta",
+  "description": [
+   "An ancient fighting style involving",
+   "a pair of Clackers. It's said that a true",
+   "master of the art can turn them",
+   "into boomerangs."
+  ]
+ },
+ "item_gate_of_babylon": {
+  "icon": "minecraft:bone",
+  "description": [
+   "A relic of ancient times,",
+   "said to contain every weapon that has",
+   "ever existed."
+  ]
+ },
+ "item_grappling_hook": {
+  "icon": "minecraft:iron_horse_armor",
+  "description": [
+   "Fly through the skies like",
+   "a kite!"
+  ]
+ },
+ "item_portal_gun": {
+  "icon": "minecraft:diamond_hoe",
+  "description": [
+   "Allows you to create dual portal",
+   "teleportation system.",
+   " ",
+   "Left Click to change portal.",
+   "Right Click to fire!"
+  ]
+ },
+ "item_snow_gun": {
+  "icon": "minecraft:iron_shovel",
+  "description": [
+   "Winter-fy everything!"
+  ]
+ },
+ "item_chocolate_gun": {
+  "icon": "minecraft:wooden_hoe",
+  "description": [
+   "Ever wanted to be covered in",
+   "chocolate? Me neither, so shoot",
+   "others instead!"
+  ]
+ },
+ "item_jetpack": {
+  "icon": "minecraft:blaze_powder",
+  "description": [
+   "Look! Up in the sky!",
+   "It's a bird!",
+   "It's a plane!",
+   "It's a Mineplex player!"
+  ]
+ },
+ "item_stormbreaker": {
+  "icon": "minecraft:iron_axe",
+  "description": [
+   "Forged from the light of a",
+   "dying star.",
+   "",
+   "Right Click to use Lightning",
+   "Strike: throw your hammer to",
+   "summon lightning from above.",
+   "",
+   "Sneak + Right Click to use",
+   "Ground Slam: whack your foes",
+   "back with a menacing attack."
+  ]
+ },
+ "item_bakers_delight": {
+  "icon": "minecraft:bread",
+  "description": [
+   "Let's get this bread, gamers!"
+  ]
+ },
+ "item_air_spout": {
+  "icon": "minecraft:feather",
+  "description": [
+   "Harness your power as an",
+   "airbender to levitate from the",
+   "ground on a spout of rotating",
+   "wind.",
+   "",
+   "Double Jump while holding Air",
+   "Spout to toggle flight."
+  ]
+ },
+ "item_slime_shooter": {
+  "icon": "minecraft:slime_ball",
+  "description": [
+   "Shoot a group of bouncy",
+   "slimes across the hub!"
+  ]
+ },
+ "item_world_painter": {
+  "icon": "minecraft:arrow",
+  "description": [
+   "Show off your artistic talents",
+   "to all your Mineplex friends!",
+   "",
+   "Left Click to change color.",
+   "Right Click to paint!"
+  ]
+ },
+ "item_stone_paper_sword": {
+  "icon": "minecraft:stone",
+  "description": [
+   "Settle disputes the old",
+   "fashioned way!"
+  ]
+ },
+ "item_rocket_punch": {
+  "icon": "minecraft:firework_rocket",
+  "description": [
+   "Punch another player to send",
+   "them flying into the air!"
+  ]
+ },
+ "item_fire_staff": {
+  "icon": "minecraft:blaze_rod",
+  "description": [
+   "An ancient staff used to",
+   "control the element of fire.",
+   "",
+   "Follow the heat to unlock the",
+   "power of this magical feat...",
+   "",
+   "Left Click to use Fire Blast."
+  ]
+ },
+ "item_kangaroo_jump": {
+  "icon": "minecraft:rabbit_foot",
+  "description": [
+   "Create a giant tower",
+   "for everyone to jump up",
+   "and around in!"
+  ]
+ },
+ "item_element_sphere": {
+  "icon": "minecraft:diamond",
+  "description": [
+   "Avatar State, yip yip!",
+   "",
+   "Double Jump while holding",
+   "Element Sphere to toggle",
+   "flight."
+  ]
+ },
+ "item_snowball_duel": {
+  "icon": "minecraft:snow_block",
+  "description": [
+   "Join your friends in an epic",
+   "snowball fight throughout the lobby!",
+   " ",
+   "First person to get 10 hits wins."
+  ]
+ },
+ "item_jump_rope_gadget": {
+  "icon": "minecraft:lead",
+  "description": [
+   "I bet you cant jump more than",
+   "me!",
+   "",
+   "Watch Out for the particles",
+   "and Don't Forget to Jump."
+  ]
+ },
+ "item_magic_8_ball_gadget": {
+  "icon": "minecraft:ender_eye",
+  "description": [
+   "Ah yes! The one and only",
+   "all-knowing Magic 8 Ball. What",
+   "questions can this thing",
+   "answer?",
+   "",
+   "Ask again later.",
+   "",
+   "Left Click to toggle Magic 8",
+   "Ball on and start asking away",
+   "in chat."
+  ]
+ },
+ "item_hot_potato_game": {
+  "icon": "minecraft:baked_potato",
+  "description": [
+   "Ouch! That's hot! Someone take this from me...",
+   "Don't get stuck with the hot potato.",
+   " ",
+   "Click your opponent to pass it on..."
+  ]
+ },
+ "morph_villager": {
+  "icon": "minecraft:emerald",
+  "description": [
+   "HURRRR! MURR HURRR!",
+   "",
+   "Left Click to use Gem Throw.",
+   "",
+   "WARNING: Gem Throw uses 20 Gems."
+  ],
+  "entity": "minecraft:villager"
+ },
+ "morph_cow": {
+  "icon": "minecraft:leather",
+  "description": [
+   "How now brown cow?",
+   "",
+   "Left Click to use Moo."
+  ],
+  "entity": "minecraft:cow"
+ },
+ "morph_chicken": {
+  "icon": "minecraft:feather",
+  "description": [
+   "Soar through the air like a",
+   "fat Chicken!",
+   "",
+   "Left Click to use Egg Shot.",
+   "Double Jump to use Flap."
+  ],
+  "entity": "minecraft:chicken"
+ },
+ "morph_block": {
+  "icon": "minecraft:emerald_block",
+  "description": [
+   "The blockiest block that ever",
+   "blocked.",
+   "",
+   "Left Click to use Change Block.",
+   "Stay Still to use Solidify."
+  ],
+  "block": "minecraft:emerald_block"
+ },
+ "morph_enderman": {
+  "icon": "minecraft:ender_pearl",
+  "description": [
+   "Using this morph is the ultimate",
+   "diet! Guaranteed instant results!",
+   "",
+   "Double Jump to use Blink."
+  ],
+  "entity": "minecraft:enderman"
+ },
+ "morph_bat": {
+  "icon": "minecraft:wither_skeleton_skull",
+  "description": [
+   "Flap around and annoy people",
+   "by screeching loudly into their",
+   "ears!",
+   "",
+   "Left Click to use Screech.",
+   "Double Jump to use Flap.",
+   "Sneak to use Poop."
+  ],
+  "entity": "minecraft:bat"
+ },
+ "morph_pig": {
+  "icon": "minecraft:porkchop",
+  "description": [
+   "Oink. Oink. Oink.... Oink?",
+   "",
+   "Left Click to use Oink.",
+   "Collide to use Pig Bounce."
+  ],
+  "entity": "minecraft:pig"
+ },
+ "morph_creeper": {
+  "icon": "minecraft:creeper_head",
+  "description": [
+   "Become the creepiest of",
+   "Creepers that ever creeped!",
+   "",
+   "Crouch to use Detonate."
+  ],
+  "entity": "minecraft:creeper"
+ },
+ "morph_blaze": {
+  "icon": "minecraft:blaze_powder",
+  "description": [
+   "Transform into a fiery Blaze,",
+   "straight from the Nether!",
+   "",
+   "Crouch to use Firefly."
+  ],
+  "entity": "minecraft:blaze"
+ },
+ "morph_wither": {
+  "icon": "minecraft:wither_skeleton_skull",
+  "description": [
+   "Legends have foretold the",
+   "coming of a powerful Wither...",
+   "",
+   "Left Click to use Wither Skull."
+  ],
+  "entity": "minecraft:wither"
+ },
+ "morph_big_larry": {
+  "icon": "minecraft:slime_ball",
+  "description": [
+   "Have you ever looked at Big",
+   "Larry and thought, 'I really",
+   "want to be that guy'!? Well,",
+   "today is your lucky day!",
+   "",
+   "Left Click to use Bounce.",
+   "",
+   "+1 Size per 10 Mineplex Levels."
+  ],
+  "entity": "minecraft:slime"
+ },
+ "morph_elder_guardian": {
+  "icon": "minecraft:prismarine_crystals",
+  "description": [
+   "From the depths of the sea,",
+   "the Elder Guardian possesses",
+   "powers more amazing than any",
+   "seen before!",
+   "",
+   "Left Click to use Guardian's Laser."
+  ],
+  "entity": "minecraft:elder_guardian"
+ },
+ "morph_squid": {
+  "icon": "minecraft:ink_sac",
+  "description": [
+   "It's more fun to be a squid",
+   "than to eat one. They're really",
+   "rubbery.",
+   "",
+   "Swim to enable Fast Swimming.",
+   "Sneak to shoot a fish above",
+   "you."
+  ],
+  "entity": "minecraft:squid"
+ },
+ "morph_metal_man": {
+  "icon": "minecraft:iron_ingot",
+  "description": [
+   "This powerful suit forged of",
+   "metal makes the wearer strong",
+   "enough to even battle the",
+   "gods.",
+   " ",
+   "Left Click to shoot a laser beam.",
+   "Sneak to hover."
+  ],
+  "skin": "http://textures.minecraft.net/texture/8d7e8d72b4327223fb5f299eb7cb55a1589380f11a6d23befe459ac787af6a7"
+ },
+ "morph_over_easy": {
+  "icon": "minecraft:egg",
+  "description": [
+   "This morph lets you walk",
+   "around on your head. But be",
+   "careful, all the blood might go",
+   "to your head!"
+  ]
+ },
+ "morph_wascally_wabbit": {
+  "icon": "minecraft:skeleton_skull",
+  "description": [
+   "Be absolutely silent my friends",
+   "we are searching for rabbits",
+   "currently!"
+  ],
+  "skin": "http://textures.minecraft.net/texture/82e224d0bddbf64b8232e15da4dd7cc7cba633cb89211ab5c44a854f3548eedb"
+ },
+ "morph_bob_ross": {
+  "icon": "minecraft:painting",
+  "description": [
+   "Become the creator of your",
+   "own world!",
+   "Leave a trail of paint behind",
+   "you as you walk.",
+   " ",
+   "Hold your paintbrush (stick)",
+   "to paint.",
+   " ",
+   "Left and Right Click on your",
+   "paintbrush and paints (dyes)",
+   "to change paint colors.",
+   " ",
+   "Crouch to say a Bob Ross",
+   "quote."
+  ],
+  "skin": "http://textures.minecraft.net/texture/5a76a7ce36eddbbfa5c32bafeabe26d7ebe5de90d762c2f5f7945e45851956d6"
+ },
+ "morph_melonhead": {
+  "icon": "minecraft:melon_slice",
+  "description": [
+   "Transform yourself into a",
+   "melon.",
+   "Tag other players to build",
+   "your melon army!",
+   " ",
+   "Left Click players to turn",
+   "their heads to fruit."
+  ],
+  "skin": "http://textures.minecraft.net/texture/3b440b795f7dccdcb86730cc32c140d87366dc456afaf08ced6159129eb0"
+ },
+ "morph_ghast": {
+  "icon": "minecraft:player_head",
+  "description": [
+   "A never-before-seen morph,",
+   "the very spooky Ghast!",
+   " ",
+   "Left Click to shoot a fireball."
+  ],
+  "skull": "http://textures.minecraft.net/texture/504843421c218d0634455fdb1a6c5f7ae5b85098a50b12b9ed9d9310c84dc61b",
+  "entity": "minecraft:ghast"
+ },
+ "morph_skeleton": {
+  "icon": "minecraft:skeleton_skull",
+  "description": [
+   "I have a bone to pick with you.",
+   " ",
+   "Shoot your Bow to fire",
+   "Arrow Storm."
+  ],
+  "entity": "minecraft:skeleton"
+ },
+ "morph_ocelot": {
+  "icon": "minecraft:ocelot_spawn_egg",
+  "description": [
+   "Meeeeeeeeeeoooooooowwwwww!",
+   "Crouch to meow."
+  ],
+  "entity": "minecraft:ocelot"
+ },
+ "morph_wolf": {
+  "icon": "minecraft:bone",
+  "description": [
+   "Arf!",
+   " ",
+   "Click your Bone to Pounce."
+  ],
+  "entity": "minecraft:wolf"
+ },
+ "morph_pigman": {
+  "icon": "minecraft:rotten_flesh",
+  "description": [
+   "Bring a little piece of the",
+   "Nether into the overworld.",
+   " ",
+   "Crouch to summon a Pigman",
+   "companion."
+  ],
+  "entity": "minecraft:zombified_piglin"
+ },
+ "morph_craig_the_kangaroo": {
+  "icon": "minecraft:rabbit_hide",
+  "description": [
+   "Hop around like an Australian",
+   "kangaroo!"
+  ],
+  "skin": "http://textures.minecraft.net/texture/ca61b46c3265120665c1128858281fa9eccbe39f8d3267bb1761efb1dd2feb9f"
+ },
+ "morph_martin_the_mooshroom": {
+  "icon": "minecraft:red_mushroom",
+  "description": [
+   "Help protect your cousin's",
+   "garden!"
+  ],
+  "entity": "minecraft:mooshroom"
+ },
+ "morph_krampus": {
+  "icon": "minecraft:coal_block",
+  "description": [
+   "Santa's dark companion comes",
+   "for the naughty. Click to rattle",
+   "your chains and leave them coal."
+  ],
+  "entity": "minecraft:wither_skeleton",
+  "variant": "custom model krampus"
+ },
+ "morph_marley": {
+  "icon": "minecraft:iron_chain",
+  "description": [
+   "Become Marley, the chained ghost.",
+   "Click to smash your chains",
+   "down and knock back everyone nearby!",
+   " ",
+   "Unlocked by completing",
+   "Christmas Chaos in Challenger Mode."
+  ],
+  "entity": "minecraft:stray",
+  "variant": "custom model marley"
+ },
+ "morph_grinch": {
+  "icon": "minecraft:player_head",
+  "description": [
+   "Become the Grinch himself.",
+   "Click to cackle and snatch",
+   "every present nearby."
+  ],
+  "skull": "http://textures.minecraft.net/texture/88ede927d439ef39b31ac1dc2a8394fe79ace843270cbe1286dc7517f31a96",
+  "entity": "minecraft:zombie",
+  "variant": "custom model grinch"
+ },
+ "morph_firelord_ozai": {
+  "icon": "minecraft:player_head",
+  "description": [
+   "You are right. I do have the",
+   "power. I have all the power in",
+   "the *world*.",
+   " ",
+   "Hold Shift to charge up your",
+   "Lightning Bolt to",
+   "shoot lightning at your foes."
+  ],
+  "skull": "http://textures.minecraft.net/texture/b80df1984e804bb6280a3a964bf2509ac6869d303f86c905e0f5019a70c86927",
+  "skin": "http://textures.minecraft.net/texture/b80df1984e804bb6280a3a964bf2509ac6869d303f86c905e0f5019a70c86927"
+ },
+ "morph_bolin": {
+  "icon": "minecraft:player_head",
+  "description": [
+   "No way! That guy is",
+   "lavabending! That's awesome...ly",
+   "not good for us.",
+   " ",
+   "Left Click to launch a Lava",
+   "Blast at your foes."
+  ],
+  "skull": "http://textures.minecraft.net/texture/ba322982fce4744bc1a9b591cf054bfda1fe8d0068b58322d9ea02b9cdbfc549",
+  "skin": "http://textures.minecraft.net/texture/ba322982fce4744bc1a9b591cf054bfda1fe8d0068b58322d9ea02b9cdbfc549"
+ },
+ "morph_cactus": {
+  "icon": "minecraft:cactus",
+  "description": [
+   "Ow! Well aren't you looking",
+   "sharp.",
+   "",
+   "Stay Still to Solidify in your",
+   "natural habitat."
+  ],
+  "block": "minecraft:cactus"
+ },
+ "particle_necrotic_aura": {
+  "icon": "minecraft:rotten_flesh",
+  "description": [
+   "Sickly green souls circle you",
+   "and rot follows your steps.",
+   "",
+   "Earned on the Undead level track",
+   "in Castle Siege."
+  ],
+  "particles": [
+   "dust",
+   "smoke",
+   "entity_effect"
+  ],
+  "shape": "aura",
+  "dust": [
+   "#28461e",
+   "#50c83c"
+  ]
+ },
+ "particle_royal_aura": {
+  "icon": "minecraft:gold_ingot",
+  "description": [
+   "A ring of blue and gold, fit",
+   "for whoever holds the throne.",
+   "",
+   "Earned on the Defender level track",
+   "in Castle Siege."
+  ],
+  "particles": [
+   "dust",
+   "firework"
+  ],
+  "shape": "aura",
+  "dust": [
+   "#2846c8",
+   "#ffc800"
+  ]
+ },
+ "particle_shadow_walk": {
+  "icon": "minecraft:leather_boots",
+  "description": [
+   "In a world where footprints do",
+   "not exist, leaving your shadow",
+   "behind is the next best thing!"
+  ],
+  "particles": [
+   "dust",
+   "large_smoke"
+  ],
+  "shape": "footprints",
+  "dust": [
+   "#282828"
+  ]
+ },
+ "particle_emerald_twirl": {
+  "icon": "minecraft:emerald",
+  "description": [
+   "With these sparkles, you can",
+   "sparkle like an emerald in the",
+   "sky!"
+  ],
+  "particles": [
+   "happy_villager"
+  ],
+  "shape": "helix"
+ },
+ "particle_rain_cloud": {
+  "icon": "minecraft:lapis_lazuli",
+  "description": [
+   "Bring your sadness wherever",
+   "you go, with your very own",
+   "portable rain cloud!"
+  ],
+  "particles": [
+   "splash",
+   "poof",
+   "cloud",
+   "dripping_water"
+  ],
+  "shape": "cloud above head"
+ },
+ "particle_blood_helix": {
+  "icon": "minecraft:redstone",
+  "description": [
+   "Blood magic is very dangerous...",
+   "but also very cool!"
+  ],
+  "particles": [
+   "dust"
+  ],
+  "shape": "helix",
+  "dust": [
+   "#ff0000"
+  ]
+ },
+ "particle_enchanted": {
+  "icon": "minecraft:book",
+  "description": [
+   "The wisdom of the universe",
+   "suddenly finds you extremely",
+   "attractive, and wants to",
+   "'enchant' you."
+  ],
+  "particles": [
+   "enchant"
+  ]
+ },
+ "particle_music": {
+  "icon": "minecraft:music_disc_13",
+  "description": [
+   "♫ Don't stop the beat!",
+   "Can't control my feet! ♫"
+  ],
+  "particles": [
+   "note",
+   "dust"
+  ]
+ },
+ "particle_hype_train": {
+  "icon": "minecraft:rail",
+  "description": [
+   "Lay your own track wherever you",
+   "walk, with steam chuffing out",
+   "of the funnel above your head."
+  ],
+  "particles": [
+   "cloud",
+   "large_smoke",
+   "dust"
+  ],
+  "dust": [
+   "#bebec6",
+   "#654321"
+  ]
+ },
+ "particle_party_time": {
+  "icon": "minecraft:firework_rocket",
+  "description": [
+   "It is PARTY TIME!"
+  ],
+  "particles": [
+   "item"
+  ]
+ },
+ "particle_mythical_aura": {
+  "icon": "minecraft:end_portal_frame",
+  "description": [
+   "Legendary energy protects you."
+  ],
+  "particles": [
+   "dust",
+   "firework"
+  ],
+  "shape": "aura",
+  "dust": [
+   "#3caa19",
+   "#215c0d",
+   "#000000"
+  ]
+ },
+ "particle_celestial_ambiance": {
+  "icon": "minecraft:fire_charge",
+  "description": [
+   "These flames are said to be",
+   "the spirit of a Celestial."
+  ],
+  "particles": [
+   "flame"
+  ]
+ },
+ "particle_yin_and_yang": {
+  "icon": "minecraft:music_disc_strad",
+  "description": [
+   "Achieve the balance of the",
+   "universe and watch it spin",
+   "beneath your feet."
+  ],
+  "particles": [
+   "firework",
+   "dust",
+   "smoke"
+  ]
+ },
+ "particle_king": {
+  "icon": "minecraft:golden_helmet",
+  "description": [
+   "Hail to the King!"
+  ],
+  "particles": [
+   "flame",
+   "dust"
+  ],
+  "shape": "wings",
+  "dust": [
+   "#ff0000",
+   "#ffffff"
+  ]
+ },
+ "particle_pixie_wings": {
+  "icon": "minecraft:light_blue_dye",
+  "description": [
+   "Most kinds of pixies steal coins",
+   "from weary travelers, but this",
+   "kind just looks fabulous."
+  ],
+  "particles": [
+   "dust"
+  ],
+  "shape": "wings",
+  "dust": [
+   "#00ffff",
+   "#ff69b4"
+  ]
+ },
+ "particle_demon_wings": {
+  "icon": "minecraft:coal",
+  "description": [
+   "\"I'm just excited to see",
+   "my Lord and Savior",
+   "Baphomet represented in",
+   "such glorious Italian",
+   "stone.\""
+  ],
+  "particles": [
+   "smoke",
+   "dust"
+  ],
+  "shape": "wings",
+  "dust": [
+   "#333333",
+   "#191919"
+  ]
+ },
+ "particle_infernal_wings": {
+  "icon": "minecraft:magma_cream",
+  "description": [
+   "Ancient demon wings on your",
+   "back!"
+  ],
+  "particles": [
+   "flame",
+   "dust"
+  ],
+  "shape": "wings",
+  "dust": [
+   "#ff0000",
+   "#ff9900"
+  ]
+ },
+ "particle_angel_wings": {
+  "icon": "minecraft:nether_star",
+  "description": [
+   "Sprout wings like your favorite",
+   "archangel!"
+  ],
+  "particles": [
+   "dust"
+  ],
+  "shape": "wings",
+  "dust": [
+   "#ffffff",
+   "#ffff7f"
+  ]
+ },
+ "particle_flame_rings": {
+  "icon": "minecraft:blaze_rod",
+  "description": [
+   "Forged from the blazing rods",
+   "of 1000 Blazes by the",
+   "infamous Nether King."
+  ],
+  "particles": [
+   "flame"
+  ],
+  "shape": "rings"
+ },
+ "particle_flame_fairy": {
+  "icon": "minecraft:blaze_powder",
+  "description": [
+   "HEY! LISTEN!",
+   "HEY! LISTEN!",
+   "HEY! LISTEN!"
+  ],
+  "particles": [
+   "flame",
+   "lava"
+  ]
+ },
+ "particle_fidget_spinner_aura": {
+  "icon": "minecraft:music_disc_blocks",
+  "description": [
+   "Grandma's gift to you this",
+   "Christmas."
+  ],
+  "particles": [
+   "dust"
+  ],
+  "shape": "aura"
+ },
+ "particle_rainbow_aura": {
+  "icon": "minecraft:paper",
+  "description": [
+   "Bask in the light of",
+   "your dedication with a",
+   "set of rainbows that get",
+   "cooler the more you level up.",
+   " ",
+   "+1 Color per 10 Mineplex Levels."
+  ],
+  "particles": [
+   "dust"
+  ],
+  "shape": "aura"
+ },
+ "particle_macaw_wings": {
+  "icon": "minecraft:feather",
+  "description": [
+   "Show off your dazzling colors",
+   "with this amazing set of parrot",
+   "wings!"
+  ],
+  "particles": [
+   "dust"
+  ],
+  "shape": "wings",
+  "image": [
+   [
+    "#0c20a3",
+    "#0020ab",
+    "#0c1fa3",
+    "#001b8f",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "#311d8b",
+    "#1b1e99",
+    "#191e9b",
+    "#0020ab",
+    "#0020ab",
+    "#0522a7",
+    "#091f88",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    "#361b87",
+    "#321c8a",
+    "#0020ab",
+    "#10279e",
+    "#212f91",
+    "#162a9a",
+    "#10299e",
+    "#0827a1",
+    "#072383",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    "#6c1663",
+    "#641768",
+    "#0020ab",
+    "#30288a",
+    "#433f76",
+    "#293886",
+    "#25447a",
+    "#16368d",
+    "#204a73",
+    "#0725a3",
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    "#9f1140",
+    "#2e258b",
+    "#4d2976",
+    "#413a7a",
+    "#584f63",
+    "#244d70",
+    "#1f4b72",
+    "#305f56",
+    "#0e2b9a",
+    "#031e8a",
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    "#cb0b22",
+    "#ae1b35",
+    "#7d2f54",
+    "#805248",
+    "#6f5b50",
+    "#1f536a",
+    "#3e7739",
+    "#1d3788",
+    "#18368b",
+    "#14477a",
+    "#052d9a",
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    "#e20713",
+    "#c91623",
+    "#912b46",
+    "#85653e",
+    "#65555a",
+    "#287a44",
+    "#3b793a",
+    "#3a4f65",
+    "#274279",
+    "#1f6655",
+    "#0a3b89",
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    "#f20308",
+    "#dc1116",
+    "#a23a37",
+    "#ad6324",
+    "#b68209",
+    "#a4820b",
+    "#4e8026",
+    "#4b525d",
+    "#4c7337",
+    "#2a7544",
+    "#154a78",
+    "#1e4380",
+    null,
+    null
+   ],
+   [
+    null,
+    "#ff0000",
+    "#ff0000",
+    "#d81618",
+    "#be3824",
+    "#e34c09",
+    "#de5005",
+    "#d57006",
+    "#98840d",
+    "#728c0f",
+    "#01a513",
+    "#3c6b4f",
+    "#48704a",
+    "#24487b",
+    "#26497c",
+    null
+   ],
+   [
+    null,
+    "#ff0000",
+    "#ff0000",
+    "#ea100c",
+    "#e93e0b",
+    "#ee3108",
+    "#ea3202",
+    "#dd8605",
+    "#e29605",
+    "#67ab0d",
+    "#648631",
+    "#547a3e",
+    "#225967",
+    "#255171",
+    "#275272",
+    "#285473"
+   ],
+   [
+    null,
+    "#ff0000",
+    "#ff0000",
+    "#ff0000",
+    "#ee3108",
+    "#f92d00",
+    "#f05001",
+    "#f14201",
+    "#f27903",
+    "#c59311",
+    "#838a27",
+    "#588335",
+    "#4f7b40",
+    "#396758",
+    "#3b6859",
+    "#3b6859"
+   ],
+   [
+    null,
+    null,
+    "#ff0000",
+    "#ff0000",
+    "#ff0000",
+    "#fb1e00",
+    "#f53500",
+    "#fa1a00",
+    "#ffba00",
+    "#ffba00",
+    "#b0a11b",
+    "#608836",
+    "#3f9428",
+    "#00ab0c",
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    "#ff0000",
+    "#ff0000",
+    "#ff0000",
+    "#ff0000",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    "#ff0000",
+    "#ff0000",
+    "#ff0000",
+    "#ff0000",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    "#ff0000",
+    "#ff0000",
+    "#ff0000",
+    "#fb1e00",
+    "#f53500",
+    "#fa1a00",
+    "#ffba00",
+    "#ffba00",
+    "#b0a11b",
+    "#608836",
+    "#3f9428",
+    "#00ab0c",
+    null,
+    null
+   ],
+   [
+    null,
+    "#ff0000",
+    "#ff0000",
+    "#ff0000",
+    "#ee3108",
+    "#f92d00",
+    "#f05001",
+    "#f14201",
+    "#f27903",
+    "#c59311",
+    "#838a27",
+    "#588335",
+    "#4f7b40",
+    "#396758",
+    "#3b6859",
+    "#3b6859"
+   ],
+   [
+    null,
+    "#ff0000",
+    "#ff0000",
+    "#ea100c",
+    "#e93e0b",
+    "#ee3108",
+    "#ea3202",
+    "#dd8605",
+    "#e29605",
+    "#67ab0d",
+    "#648631",
+    "#547a3e",
+    "#225967",
+    "#255171",
+    "#275272",
+    "#285473"
+   ],
+   [
+    null,
+    "#ff0000",
+    "#ff0000",
+    "#d81618",
+    "#be3824",
+    "#e34c09",
+    "#de5005",
+    "#d57006",
+    "#98840d",
+    "#728c0f",
+    "#01a513",
+    "#3c6b4f",
+    "#48704a",
+    "#24487b",
+    "#26497c",
+    null
+   ],
+   [
+    null,
+    null,
+    "#f20308",
+    "#dc1116",
+    "#a23a37",
+    "#ad6324",
+    "#b68209",
+    "#a4820b",
+    "#4e8026",
+    "#4b525d",
+    "#4c7337",
+    "#2a7544",
+    "#154a78",
+    "#1e4380",
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    "#e20713",
+    "#c91623",
+    "#912b46",
+    "#85653e",
+    "#65555a",
+    "#287a44",
+    "#3b793a",
+    "#3a4f65",
+    "#274279",
+    "#1f6655",
+    "#0a3b89",
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    "#cb0b22",
+    "#ae1b35",
+    "#7d2f54",
+    "#805248",
+    "#6f5b50",
+    "#1f536a",
+    "#3e7739",
+    "#1d3788",
+    "#18368b",
+    "#14477a",
+    "#052d9a",
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    "#9f1140",
+    "#2e258b",
+    "#4d2976",
+    "#413a7a",
+    "#584f63",
+    "#244d70",
+    "#1f4b72",
+    "#305f56",
+    "#0e2b9a",
+    "#031e8a",
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    "#6c1663",
+    "#641768",
+    "#0020ab",
+    "#30288a",
+    "#433f76",
+    "#293886",
+    "#25447a",
+    "#16368d",
+    "#204a73",
+    "#0725a3",
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    "#361b87",
+    "#321c8a",
+    "#0020ab",
+    "#10279e",
+    "#212f91",
+    "#162a9a",
+    "#10299e",
+    "#0827a1",
+    "#072383",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "#311d8b",
+    "#1b1e99",
+    "#191e9b",
+    "#0020ab",
+    "#0020ab",
+    "#0522a7",
+    "#091f88",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "#0c20a3",
+    "#0020ab",
+    "#0c1fa3",
+    "#001b8f",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  ]
+ },
+ "particle_chicken_wings": {
+  "icon": "minecraft:cooked_chicken",
+  "description": [
+   "Bawk Bawk!"
+  ],
+  "particles": [
+   "dust"
+  ],
+  "shape": "wings",
+  "image": [
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "#6a2c00",
+    "#6a2c00",
+    "#6a2c00"
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "#8c3b00",
+    "#7a3300",
+    "#6a2c00",
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "#7a3300",
+    "#8c3b00",
+    "#8c3b00",
+    "#7a3300",
+    "#6a2c00",
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    "#8c3b00",
+    "#6a2c00",
+    "#7a3300",
+    "#7a3300",
+    "#6a2c00",
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    "#8c3b00",
+    "#8c3b00",
+    "#8c3b00",
+    "#8c3b00",
+    "#6a2c00",
+    "#5c2600",
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    "#9e4300",
+    "#8c3b00",
+    "#8c3b00",
+    "#7a3300",
+    "#6a2c00",
+    "#5c2600",
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    "#b34c00",
+    "#9e4300",
+    "#8c3b00",
+    "#7a3300",
+    "#6a2c00",
+    "#5c2600",
+    "#5c2600",
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    "#b34c00",
+    "#9e4300",
+    "#9e4300",
+    "#7a3300",
+    "#6a2c00",
+    "#6a2c00",
+    "#5c2600",
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    "#b34c00",
+    "#9e4300",
+    "#8c3b00",
+    "#7a3300",
+    "#6a2c00",
+    "#5c2600",
+    "#5c2600",
+    null,
+    null
+   ],
+   [
+    null,
+    "#b34c00",
+    "#b34c00",
+    "#9e4300",
+    "#9e4300",
+    "#8c3b00",
+    "#8c3b00",
+    "#7a3300",
+    "#6a2c00",
+    "#6a2c00",
+    "#6a2c00",
+    null
+   ],
+   [
+    "#b34c00",
+    "#9e4300",
+    "#8c3b00",
+    "#8c3b00",
+    "#8c3b00",
+    "#8c3b00",
+    "#8c3b00",
+    "#8c3b00",
+    "#8c3b00",
+    "#8c3b00",
+    "#7a3300",
+    "#6a2c00"
+   ],
+   [
+    "#b34c00",
+    "#9e4300",
+    "#8c3b00",
+    "#8c3b00",
+    "#8c3b00",
+    "#9e4300",
+    "#9e4300",
+    "#9e4300",
+    "#8c3b00",
+    "#8c3b00",
+    "#7a3300",
+    "#6a2c00"
+   ],
+   [
+    null,
+    "#b34c00",
+    "#9e4300",
+    "#9e4300",
+    "#9e4300",
+    "#b34c00",
+    "#b34c00",
+    "#b34c00",
+    "#9e4300",
+    "#9e4300",
+    "#9e4300",
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    "#b34c00",
+    "#9e4300",
+    "#9e4300",
+    "#9e4300",
+    "#b34c00",
+    "#b34c00",
+    "#b34c00",
+    "#9e4300",
+    "#9e4300",
+    "#9e4300",
+    null
+   ],
+   [
+    "#b34c00",
+    "#9e4300",
+    "#8c3b00",
+    "#8c3b00",
+    "#8c3b00",
+    "#9e4300",
+    "#9e4300",
+    "#9e4300",
+    "#8c3b00",
+    "#8c3b00",
+    "#7a3300",
+    "#6a2c00"
+   ],
+   [
+    "#b34c00",
+    "#9e4300",
+    "#8c3b00",
+    "#8c3b00",
+    "#8c3b00",
+    "#8c3b00",
+    "#8c3b00",
+    "#8c3b00",
+    "#8c3b00",
+    "#8c3b00",
+    "#7a3300",
+    "#6a2c00"
+   ],
+   [
+    null,
+    "#b34c00",
+    "#b34c00",
+    "#9e4300",
+    "#9e4300",
+    "#8c3b00",
+    "#8c3b00",
+    "#7a3300",
+    "#6a2c00",
+    "#6a2c00",
+    "#6a2c00",
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    "#b34c00",
+    "#9e4300",
+    "#8c3b00",
+    "#7a3300",
+    "#6a2c00",
+    "#5c2600",
+    "#5c2600",
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    "#b34c00",
+    "#9e4300",
+    "#9e4300",
+    "#7a3300",
+    "#6a2c00",
+    "#6a2c00",
+    "#5c2600",
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    "#b34c00",
+    "#9e4300",
+    "#8c3b00",
+    "#7a3300",
+    "#6a2c00",
+    "#5c2600",
+    "#5c2600",
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    "#9e4300",
+    "#8c3b00",
+    "#8c3b00",
+    "#7a3300",
+    "#6a2c00",
+    "#5c2600",
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    "#8c3b00",
+    "#8c3b00",
+    "#8c3b00",
+    "#8c3b00",
+    "#6a2c00",
+    "#5c2600",
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    "#8c3b00",
+    "#6a2c00",
+    "#7a3300",
+    "#7a3300",
+    "#6a2c00",
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "#7a3300",
+    "#8c3b00",
+    "#8c3b00",
+    "#7a3300",
+    "#6a2c00",
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "#8c3b00",
+    "#7a3300",
+    "#6a2c00",
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "#6a2c00",
+    "#6a2c00",
+    "#6a2c00"
+   ]
+  ]
+ },
+ "particle_ender_dragon": {
+  "icon": "minecraft:dragon_egg",
+  "description": [
+   "The most powerful being in all",
+   "of Minecraft reduced to a",
+   "couple hundred vectors."
+  ],
+  "particles": [
+   "dust"
+  ],
+  "shape": "image",
+  "image": [
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "#afafaf",
+    "#afafaf",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    "#afafaf",
+    "#919191",
+    "#181818",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    "#afafaf",
+    "#919191",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#282828",
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    "#afafaf",
+    "#919191",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#282828",
+    "#282828",
+    "#282828",
+    "#222222",
+    "#222222",
+    null,
+    null
+   ],
+   [
+    null,
+    "#afafaf",
+    "#919191",
+    "#919191",
+    "#181818",
+    "#222222",
+    "#282828",
+    "#282828",
+    "#222222",
+    "#222222",
+    "#919191",
+    "#919191",
+    "#919191",
+    "#919191"
+   ],
+   [
+    null,
+    "#afafaf",
+    "#919191",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#282828",
+    "#222222",
+    "#afafaf",
+    "#919191",
+    "#181818",
+    "#181818",
+    "#181818",
+    null
+   ],
+   [
+    "#afafaf",
+    "#919191",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#222222",
+    "#afafaf",
+    "#919191",
+    "#181818",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#222222",
+    null
+   ],
+   [
+    "#afafaf",
+    "#919191",
+    "#181818",
+    "#222222",
+    "#afafaf",
+    "#919191",
+    "#181818",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#222222",
+    "#282828",
+    null,
+    null
+   ],
+   [
+    "#afafaf",
+    "#919191",
+    "#181818",
+    "#919191",
+    "#181818",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#222222",
+    "#282828",
+    "#282828",
+    "#282828",
+    null,
+    null
+   ],
+   [
+    "#afafaf",
+    "#919191",
+    "#848484",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#222222",
+    "#afafaf",
+    "#919191",
+    "#919191",
+    "#919191",
+    "#919191",
+    "#919191",
+    "#919191"
+   ],
+   [
+    "#afafaf",
+    "#919191",
+    "#919191",
+    "#181818",
+    "#181818",
+    "#afafaf",
+    "#919191",
+    "#181818",
+    "#181818",
+    "#181818",
+    "#181818",
+    "#181818",
+    null,
+    null
+   ],
+   [
+    "#afafaf",
+    "#919191",
+    "#919191",
+    "#919191",
+    "#848484",
+    "#181818",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#222222",
+    "#222222",
+    "#222222",
+    null,
+    null
+   ],
+   [
+    "#afafaf",
+    "#afafaf",
+    "#919191",
+    "#919191",
+    "#181818",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#282828",
+    "#282828",
+    "#282828",
+    "#282828",
+    null,
+    null
+   ],
+   [
+    "#afafaf",
+    null,
+    "#848484",
+    "#919191",
+    "#848484",
+    "#181818",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#222222",
+    "#282828",
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    "#848484",
+    "#848484",
+    "#848484",
+    "#181818",
+    "#181818",
+    "#181818",
+    "#181818",
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "#848484",
+    "#848484",
+    "#848484",
+    "#848484",
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "#848484",
+    "#848484",
+    "#848484",
+    "#848484",
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    "#848484",
+    "#848484",
+    "#848484",
+    "#181818",
+    "#181818",
+    "#181818",
+    "#181818",
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "#afafaf",
+    null,
+    "#848484",
+    "#919191",
+    "#848484",
+    "#181818",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#222222",
+    "#282828",
+    null,
+    null,
+    null
+   ],
+   [
+    "#afafaf",
+    "#afafaf",
+    "#919191",
+    "#919191",
+    "#181818",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#282828",
+    "#282828",
+    "#282828",
+    "#282828",
+    null,
+    null
+   ],
+   [
+    "#afafaf",
+    "#919191",
+    "#919191",
+    "#919191",
+    "#848484",
+    "#181818",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#222222",
+    "#222222",
+    "#222222",
+    null,
+    null
+   ],
+   [
+    "#afafaf",
+    "#919191",
+    "#919191",
+    "#181818",
+    "#181818",
+    "#afafaf",
+    "#919191",
+    "#181818",
+    "#181818",
+    "#181818",
+    "#181818",
+    "#181818",
+    null,
+    null
+   ],
+   [
+    "#afafaf",
+    "#919191",
+    "#848484",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#222222",
+    "#afafaf",
+    "#919191",
+    "#919191",
+    "#919191",
+    "#919191",
+    "#919191",
+    "#919191"
+   ],
+   [
+    "#afafaf",
+    "#919191",
+    "#181818",
+    "#919191",
+    "#181818",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#222222",
+    "#282828",
+    "#282828",
+    "#282828",
+    null,
+    null
+   ],
+   [
+    "#afafaf",
+    "#919191",
+    "#181818",
+    "#222222",
+    "#afafaf",
+    "#919191",
+    "#181818",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#222222",
+    "#282828",
+    null,
+    null
+   ],
+   [
+    "#afafaf",
+    "#919191",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#222222",
+    "#afafaf",
+    "#919191",
+    "#181818",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#222222",
+    null
+   ],
+   [
+    null,
+    "#afafaf",
+    "#919191",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#282828",
+    "#222222",
+    "#afafaf",
+    "#919191",
+    "#181818",
+    "#181818",
+    "#181818",
+    null
+   ],
+   [
+    null,
+    "#afafaf",
+    "#919191",
+    "#919191",
+    "#181818",
+    "#222222",
+    "#282828",
+    "#282828",
+    "#222222",
+    "#222222",
+    "#919191",
+    "#919191",
+    "#919191",
+    "#919191"
+   ],
+   [
+    null,
+    null,
+    "#afafaf",
+    "#919191",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#282828",
+    "#282828",
+    "#282828",
+    "#222222",
+    "#222222",
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    "#afafaf",
+    "#919191",
+    "#181818",
+    "#222222",
+    "#222222",
+    "#282828",
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    "#afafaf",
+    "#919191",
+    "#181818",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "#afafaf",
+    "#afafaf",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  ]
+ },
+ "particle_fox_tail": {
+  "icon": "minecraft:ocelot_spawn_egg",
+  "description": [
+   "What does the fox say? Well",
+   "probably doesn't matter."
+  ],
+  "particles": [
+   "dust"
+  ],
+  "shape": "tail",
+  "image": [
+   [
+    null,
+    "#ff5d00",
+    "#ff5d00",
+    "#ff5100",
+    "#ff5400",
+    null,
+    null,
+    null
+   ],
+   [
+    "#ff6000",
+    "#ff5a00",
+    "#ff5100",
+    "#f64b00",
+    "#f64c02",
+    "#ff7333",
+    "#ffc3a9",
+    null
+   ],
+   [
+    "#ff5a00",
+    "#f64b00",
+    "#f64b00",
+    "#ee4800",
+    "#ee5814",
+    "#f68d60",
+    "#ffd6c1",
+    "#fff0e7"
+   ],
+   [
+    "#ff4e00",
+    "#ee4800",
+    "#ee4800",
+    "#ee4800",
+    "#e6652e",
+    "#f69d79",
+    "#ffd5c4",
+    null
+   ],
+   [
+    "#f64b00",
+    "#e64600",
+    "#ee4800",
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  ]
+ },
+ "particle_jet_pack": {
+  "icon": "minecraft:iron_ingot",
+  "description": [
+   "Shame it doesn't actually allow",
+   "you to fly ¯\\\\_(ツ)_/¯"
+  ],
+  "particles": [
+   "dust"
+  ],
+  "shape": "jetpack",
+  "image": [
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "#8b8b8b",
+    "#8b8b8b",
+    "#ff0000",
+    "#ff6600",
+    null
+   ],
+   [
+    "#363636",
+    "#363636",
+    "#363636",
+    "#2e2e2e",
+    "#2e2e2e",
+    "#2e2e2e",
+    "#2e2e2e",
+    "#262626",
+    "#262626",
+    "#636363",
+    "#777777",
+    "#ff6600",
+    "#ffa800",
+    "#fffc00"
+   ],
+   [
+    null,
+    null,
+    "#262626",
+    "#8b8b8b",
+    "#445168",
+    "#777777",
+    "#636363",
+    "#2e2e2e",
+    "#262626",
+    "#636363",
+    "#636363",
+    "#ff0000",
+    "#ff6600",
+    null
+   ],
+   [
+    null,
+    null,
+    "#262626",
+    "#a2a2a2",
+    "#8b8b8b",
+    "#445168",
+    "#777777",
+    "#636363",
+    "#262626",
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    "#262626",
+    "#a2a2a2",
+    "#8b8b8b",
+    "#445168",
+    "#777777",
+    "#636363",
+    "#262626",
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    "#262626",
+    "#8b8b8b",
+    "#445168",
+    "#777777",
+    "#636363",
+    "#2e2e2e",
+    "#262626",
+    "#636363",
+    "#636363",
+    "#ff0000",
+    "#ff6600",
+    null
+   ],
+   [
+    "#363636",
+    "#363636",
+    "#363636",
+    "#2e2e2e",
+    "#2e2e2e",
+    "#2e2e2e",
+    "#2e2e2e",
+    "#262626",
+    "#262626",
+    "#636363",
+    "#777777",
+    "#ff6600",
+    "#ffa800",
+    "#fffc00"
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "#8b8b8b",
+    "#8b8b8b",
+    "#ff0000",
+    "#ff6600",
+    null
+   ]
+  ]
+ },
+ "particle_mineplex_cape": {
+  "icon": "minecraft:white_banner",
+  "description": [
+   "This is a real superhero",
+   "cape!"
+  ],
+  "banner": {
+   "base": "black",
+   "patterns": [
+    {
+     "pattern": "minecraft:triangle_top",
+     "color": "orange"
+    },
+    {
+     "pattern": "minecraft:triangles_top",
+     "color": "black"
+    },
+    {
+     "pattern": "minecraft:stripe_left",
+     "color": "orange"
+    },
+    {
+     "pattern": "minecraft:stripe_right",
+     "color": "orange"
+    },
+    {
+     "pattern": "minecraft:border",
+     "color": "black"
+    },
+    {
+     "pattern": "minecraft:stripe_bottom",
+     "color": "black"
+    }
+   ]
+  },
+  "particles": [
+   "dust"
+  ],
+  "shape": "cape",
+  "image": [
+   [
+    "#afafaf",
+    "#9b9b9b",
+    "#ff9c00",
+    "#ff9c00",
+    "#ff9c00",
+    "#ff9c00",
+    "#353535",
+    "#5b5b5b",
+    "#4f4f4f",
+    "#454545"
+   ],
+   [
+    "#afafaf",
+    "#9b9b9b",
+    "#ff9c00",
+    "#ff8a00",
+    "#ff8a00",
+    "#ff8a00",
+    "#353535",
+    "#5b5b5b",
+    "#4f4f4f",
+    "#454545"
+   ],
+   [
+    "#afafaf",
+    "#9b9b9b",
+    "#ff9c00",
+    "#ff8a00",
+    "#353535",
+    "#797979",
+    "#696969",
+    "#5b5b5b",
+    "#4f4f4f",
+    "#454545"
+   ],
+   [
+    "#afafaf",
+    "#9b9b9b",
+    "#898989",
+    "#ff8a00",
+    "#ff8a00",
+    "#353535",
+    "#696969",
+    "#5b5b5b",
+    "#4f4f4f",
+    "#454545"
+   ],
+   [
+    "#ff9c00",
+    "#353535",
+    "#ff9c00",
+    "#ff8a00",
+    "#353535",
+    "#797979",
+    "#696969",
+    "#5b5b5b",
+    "#4f4f4f",
+    "#454545"
+   ],
+   [
+    "#ff8a00",
+    "#353535",
+    "#ff8a00",
+    "#ff8a00",
+    "#ff8a00",
+    "#ff8a00",
+    "#353535",
+    "#5b5b5b",
+    "#4f4f4f",
+    "#454545"
+   ]
+  ]
+ },
+ "particle_legendary_hero": {
+  "icon": "minecraft:diamond_sword",
+  "description": [
+   "Rumor has it that a legendary",
+   "hero once used these to save",
+   "a far away kingdom."
+  ],
+  "particles": [
+   "dust"
+  ],
+  "shape": "image",
+  "image": [
+   [
+    "#898b8c",
+    "#757b7c",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "#757b7c",
+    "#898b8c",
+    "#757b7c",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    "#757b7c",
+    "#898b8c",
+    "#757b7c",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    "#b5b5b5",
+    "#b5b5b5",
+    "#b5b5b5",
+    "#b5b5b5",
+    "#b5b5b5",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    "#d3d3d3",
+    "#1d658f",
+    "#1d658f",
+    "#1d658f",
+    "#ff1800",
+    "#b5b5b5",
+    "#b5b5b5",
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    "#d3d3d3",
+    "#1d658f",
+    "#b5b5b5",
+    "#1d658f",
+    "#1d658f",
+    "#ff1800",
+    "#1d658f",
+    "#b5b5b5",
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "#b5b5b5",
+    "#2276a7",
+    "#ffc600",
+    "#ffc600",
+    "#1d658f",
+    "#ff1800",
+    "#1d658f",
+    "#ff1800",
+    "#1d658f",
+    "#979797",
+    null,
+    null,
+    null
+   ],
+   [
+    "#d3d3d3",
+    "#2276a7",
+    "#ffe700",
+    "#ffc600",
+    "#1d658f",
+    "#ff1c00",
+    "#1d658f",
+    "#ff1800",
+    "#1d658f",
+    "#979797",
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    "#b5b5b5",
+    "#2276a7",
+    "#b5b5b5",
+    "#1d658f",
+    "#1d658f",
+    "#ff1c00",
+    "#2276a7",
+    "#979797",
+    "#626767",
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    "#d3d3d3",
+    "#2276a7",
+    "#2276a7",
+    "#2276a7",
+    "#ff1800",
+    "#979797",
+    "#979797",
+    "#626767",
+    "#727475",
+    "#626767",
+    "#040e59",
+    null
+   ],
+   [
+    null,
+    "#d3d3d3",
+    "#d3d3d3",
+    "#d3d3d3",
+    "#d3d3d3",
+    "#b5b5b5",
+    null,
+    null,
+    null,
+    "#626767",
+    "#05116b",
+    "#05116b",
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "#071792",
+    "#071792",
+    "#ffc600",
+    "#040e59"
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "#071792",
+    "#071792"
+   ]
+  ]
+ },
+ "particle_wolf_tail": {
+  "icon": "minecraft:wolf_spawn_egg",
+  "description": [
+   "On all levels except physical."
+  ],
+  "particles": [
+   "dust"
+  ],
+  "shape": "tail",
+  "image": [
+   [
+    null,
+    "#797979",
+    "#777777",
+    "#7b7b7b",
+    "#808080",
+    null,
+    null,
+    null
+   ],
+   [
+    "#646464",
+    "#6d6d6d",
+    "#747474",
+    "#7a7a7a",
+    "#818181",
+    "#8f8f8f",
+    "#9d9d9d",
+    null
+   ],
+   [
+    "#5c5c5c",
+    "#646464",
+    "#717171",
+    "#767676",
+    "#7f7f7f",
+    "#8f8f8f",
+    "#a7a7a7",
+    "#c2c2c2"
+   ],
+   [
+    "#5b5b5b",
+    "#666666",
+    "#6e6e6e",
+    "#787878",
+    "#808080",
+    "#909090",
+    "#ababab",
+    "#cccccc"
+   ],
+   [
+    "#606060",
+    "#656565",
+    "#6c6c6c",
+    null,
+    null,
+    null,
+    "#bbbbbb",
+    "#dddddd"
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "#f4f4f4"
+   ]
+  ]
+ },
+ "particle_trail_of_the_rainbow": {
+  "icon": "minecraft:white_wool",
+  "description": [
+   "The More You Know."
+  ],
+  "particles": [
+   "entity_effect"
+  ],
+  "shape": "trail"
+ },
+ "particle_deep_sea_swirl": {
+  "icon": "minecraft:potion",
+  "description": [
+   "Under the sea!!"
+  ],
+  "particles": [
+   "dust"
+  ],
+  "shape": "helix",
+  "dust": [
+   "#00ffff",
+   "#008080",
+   "#0000ff"
+  ]
+ },
+ "particle_colliding_colors": {
+  "icon": "minecraft:light_blue_dye",
+  "description": [
+   "The legendary mage Azmah",
+   "spent years trying to infuse",
+   "these two super powers."
+  ],
+  "particles": [
+   "dust",
+   "witch"
+  ],
+  "dust": [
+   "#ff0000",
+   "#00ffff"
+  ]
+ },
+ "particle_wither_winds": {
+  "icon": "minecraft:cobweb",
+  "description": [
+   "Summon the ancient winds of",
+   "the Wither."
+  ],
+  "particles": [
+   "dust",
+   "smoke",
+   "entity_effect"
+  ],
+  "dust": [
+   "#000000",
+   "#ffa500"
+  ]
+ },
+ "particle_spiritual_essence": {
+  "icon": "minecraft:ender_pearl",
+  "description": [
+   "Feel the spiritual energy flow",
+   "through your body!"
+  ],
+  "particles": [
+   "dust"
+  ],
+  "dust": [
+   "#ffffff",
+   "#c0c0c0",
+   "#a4a4a4",
+   "#c0c0a4",
+   "#32b932",
+   "#cdc300"
+  ]
+ },
+ "particle_aura_of_a_champion": {
+  "icon": "minecraft:gold_block",
+  "description": [
+   "Awarded to the winners of an",
+   "official Mineplex tournament."
+  ],
+  "particles": [
+   "dust",
+   "firework"
+  ],
+  "shape": "aura",
+  "dust": [
+   "#000000",
+   "#ffffff",
+   "#ffa500"
+  ]
+ },
+ "particle_northern_lights": {
+  "icon": "minecraft:prismarine_crystals",
+  "description": [
+   "Ribbons of green and violet light",
+   "ripple through the sky above your",
+   "head, like a winter night up north."
+  ],
+  "particles": [
+   "dust_color_transition"
+  ],
+  "dust": [
+   "#3bff8a",
+   "#2dd4bf",
+   "#8b5cf6"
+  ]
+ },
+ "musicdisc_13_disc": {
+  "icon": "minecraft:music_disc_13",
+  "description": [
+   "A classic Minecraft banger."
+  ]
+ },
+ "musicdisc_cat_disc": {
+  "icon": "minecraft:music_disc_cat",
+  "description": [
+   "A classic Minecraft banger."
+  ]
+ },
+ "musicdisc_blocks_disc": {
+  "icon": "minecraft:music_disc_blocks",
+  "description": [
+   "A classic Minecraft banger."
+  ]
+ },
+ "musicdisc_chirp_disc": {
+  "icon": "minecraft:music_disc_chirp",
+  "description": [
+   "A classic Minecraft banger."
+  ]
+ },
+ "musicdisc_far_disc": {
+  "icon": "minecraft:music_disc_far",
+  "description": [
+   "A classic Minecraft banger."
+  ]
+ },
+ "musicdisc_mall_disc": {
+  "icon": "minecraft:music_disc_mall",
+  "description": [
+   "A classic Minecraft banger."
+  ]
+ },
+ "musicdisc_mellohi_disc": {
+  "icon": "minecraft:music_disc_mellohi",
+  "description": [
+   "A classic Minecraft banger."
+  ]
+ },
+ "musicdisc_stal_disc": {
+  "icon": "minecraft:music_disc_stal",
+  "description": [
+   "A classic Minecraft banger."
+  ]
+ },
+ "musicdisc_strad_disc": {
+  "icon": "minecraft:music_disc_strad",
+  "description": [
+   "A classic Minecraft banger."
+  ]
+ },
+ "musicdisc_ward_disc": {
+  "icon": "minecraft:music_disc_ward",
+  "description": [
+   "A classic Minecraft banger."
+  ]
+ },
+ "musicdisc_wait_disc": {
+  "icon": "minecraft:music_disc_wait",
+  "description": [
+   "A classic Minecraft banger."
+  ]
+ },
+ "musicdisc_bloody_stream_disc": {
+  "icon": "minecraft:music_disc_13",
+  "description": [
+   "Yes this is a JoJo's",
+   "reference."
+  ]
+ },
+ "musicdisc_carol_of_the_bells_disc": {
+  "icon": "minecraft:music_disc_mellohi",
+  "description": [
+   "Ring in the season with Carol",
+   "of the Bells on a jukebox."
+  ]
+ },
+ "costume_rave_hat": {
+  "icon": "minecraft:leather_helmet",
+  "description": [
+   "There's nothing more suitable",
+   "for celebration than this high",
+   "tech flashing outfit!"
+  ],
+  "armor": {
+   "slot": "helmet",
+   "material": "leather",
+   "color": "#fa0000",
+   "set": "RAVE_SUIT"
+  }
+ },
+ "costume_rave_shirt": {
+  "icon": "minecraft:leather_chestplate",
+  "description": [
+   "There's nothing more suitable",
+   "for celebration than this high",
+   "tech flashing outfit!"
+  ],
+  "armor": {
+   "slot": "chestplate",
+   "material": "leather",
+   "color": "#fa0000",
+   "set": "RAVE_SUIT"
+  }
+ },
+ "costume_rave_pants": {
+  "icon": "minecraft:leather_leggings",
+  "description": [
+   "There's nothing more suitable",
+   "for celebration than this high",
+   "tech flashing outfit!"
+  ],
+  "armor": {
+   "slot": "leggings",
+   "material": "leather",
+   "color": "#fa0000",
+   "set": "RAVE_SUIT"
+  }
+ },
+ "costume_rave_boots": {
+  "icon": "minecraft:leather_boots",
+  "description": [
+   "There's nothing more suitable",
+   "for celebration than this high",
+   "tech flashing outfit!"
+  ],
+  "armor": {
+   "slot": "boots",
+   "material": "leather",
+   "color": "#fa0000",
+   "set": "RAVE_SUIT"
+  }
+ },
+ "costume_space_helmet": {
+  "icon": "minecraft:glass",
+  "description": [
+   "Designed specifically for combat",
+   "in deep space for a sport",
+   "known as 'Gravity'."
+  ],
+  "armor": {
+   "slot": "helmet",
+   "material": "glass",
+   "set": "SPACE_SUIT"
+  }
+ },
+ "costume_space_jacket": {
+  "icon": "minecraft:golden_chestplate",
+  "description": [
+   "Designed specifically for combat",
+   "in deep space for a sport",
+   "known as 'Gravity'."
+  ],
+  "armor": {
+   "slot": "chestplate",
+   "material": "golden",
+   "set": "SPACE_SUIT"
+  }
+ },
+ "costume_space_pants": {
+  "icon": "minecraft:golden_leggings",
+  "description": [
+   "Designed specifically for combat",
+   "in deep space for a sport",
+   "known as 'Gravity'."
+  ],
+  "armor": {
+   "slot": "leggings",
+   "material": "golden",
+   "set": "SPACE_SUIT"
+  }
+ },
+ "costume_space_boots": {
+  "icon": "minecraft:golden_boots",
+  "description": [
+   "Designed specifically for combat",
+   "in deep space for a sport",
+   "known as 'Gravity'."
+  ],
+  "armor": {
+   "slot": "boots",
+   "material": "golden",
+   "set": "SPACE_SUIT"
+  }
+ },
+ "costume_windup_helmet": {
+  "icon": "minecraft:leather_helmet",
+  "description": [
+   "A suit of leather that winds",
+   "up as you walk around. Once",
+   "fully charged they say you",
+   "gain unbelievable swiftness..."
+  ],
+  "armor": {
+   "slot": "helmet",
+   "material": "leather",
+   "color": "#000000",
+   "set": "WINDUP_SUIT"
+  }
+ },
+ "costume_windup_chestplate": {
+  "icon": "minecraft:leather_chestplate",
+  "description": [
+   "A suit of leather that winds",
+   "up as you walk around. Once",
+   "fully charged they say you",
+   "gain unbelievable swiftness..."
+  ],
+  "armor": {
+   "slot": "chestplate",
+   "material": "leather",
+   "color": "#000000",
+   "set": "WINDUP_SUIT"
+  }
+ },
+ "costume_windup_leggings": {
+  "icon": "minecraft:leather_leggings",
+  "description": [
+   "A suit of leather that winds",
+   "up as you walk around. Once",
+   "fully charged they say you",
+   "gain unbelievable swiftness..."
+  ],
+  "armor": {
+   "slot": "leggings",
+   "material": "leather",
+   "color": "#000000",
+   "set": "WINDUP_SUIT"
+  }
+ },
+ "costume_windup_boots": {
+  "icon": "minecraft:leather_boots",
+  "description": [
+   "A suit of leather that winds",
+   "up as you walk around. Once",
+   "fully charged they say you",
+   "gain unbelievable swiftness..."
+  ],
+  "armor": {
+   "slot": "boots",
+   "material": "leather",
+   "color": "#000000",
+   "set": "WINDUP_SUIT"
+  }
+ },
+ "doublejump_celestial_leap": {
+  "icon": "minecraft:fire_charge",
+  "description": [
+   "Out of the frying pan and into",
+   "the fire."
+  ],
+  "particles": [
+   "lava",
+   "flame"
+  ],
+  "shape": "burst"
+ },
+ "doublejump_firecracker_leap": {
+  "icon": "minecraft:firework_rocket",
+  "description": [
+   "Propel yourself in the air with",
+   "the power of FREEDOM!"
+  ],
+  "particles": [
+   "item"
+  ],
+  "shape": "burst"
+ },
+ "doublejump_green_jump": {
+  "icon": "minecraft:emerald",
+  "description": [
+   "Harness the ancient emerald",
+   "energy to leap through the",
+   "air."
+  ],
+  "particles": [
+   "happy_villager"
+  ],
+  "shape": "burst"
+ },
+ "doublejump_shadow_leap": {
+  "icon": "minecraft:coal",
+  "description": [
+   "A shadowy leap preferred by",
+   "master assassins."
+  ],
+  "particles": [
+   "large_smoke"
+  ],
+  "shape": "burst"
+ },
+ "doublejump_leap_of_wisdom": {
+  "icon": "minecraft:book",
+  "description": [
+   "Distant sages use this leap to",
+   "reach the highest shelves in",
+   "their library."
+  ],
+  "particles": [
+   "enchant"
+  ],
+  "shape": "burst"
+ },
+ "doublejump_wet_leap": {
+  "icon": "minecraft:lapis_lazuli",
+  "description": [
+   "Don't get your feet wet."
+  ],
+  "particles": [
+   "splash",
+   "cloud"
+  ],
+  "shape": "burst"
+ },
+ "doublejump_bloody_leap": {
+  "icon": "minecraft:redstone",
+  "description": [
+   "Their blood gives you power,",
+   "the power to soar!"
+  ],
+  "particles": [
+   "dust",
+   "item"
+  ],
+  "shape": "burst",
+  "dust": [
+   "#ff0000"
+  ],
+  "items": [
+   "minecraft:redstone_block"
+  ]
+ },
+ "doublejump_musical_leap": {
+  "icon": "minecraft:music_disc_13",
+  "description": [
+   "♫ For when you're just",
+   "too groovy to stay on",
+   "the ground. ♫"
+  ],
+  "particles": [
+   "note"
+  ],
+  "shape": "burst"
+ },
+ "doublejump_jingle_hop": {
+  "icon": "minecraft:bell",
+  "description": [
+   "Leap with a jingle of sleigh bells",
+   "and a ring of flashing fairy lights."
+  ],
+  "particles": [
+   "snowflake",
+   "dust"
+  ],
+  "shape": "burst",
+  "dust": [
+   "#e0262b",
+   "#f2c43c",
+   "#3bb54a",
+   "#3b82f6"
+  ]
+ },
+ "doublejump_rainbow_leap": {
+  "icon": "minecraft:white_wool",
+  "description": [
+   "Bask in the light of",
+   "your dedication with a",
+   "set of rainbows that get",
+   "cooler the more you level up.",
+   " ",
+   "+1 Color per 10 Mineplex Levels."
+  ],
+  "particles": [
+   "dust"
+  ],
+  "shape": "burst"
+ },
+ "doublejump_mythical_leap": {
+  "icon": "minecraft:end_portal_frame",
+  "description": [
+   "Reach the height of legends."
+  ],
+  "particles": [
+   "dust"
+  ],
+  "shape": "burst",
+  "dust": [
+   "#3caa19",
+   "#215c0d",
+   "#000000"
+  ]
+ },
+ "doublejump_balanced_leap": {
+  "icon": "minecraft:music_disc_strad",
+  "description": [
+   "The richest in the world is not",
+   "the one who has the most, but",
+   "the one that needs the least."
+  ],
+  "particles": [
+   "firework",
+   "smoke"
+  ],
+  "shape": "burst"
+ },
+ "doublejump_champions_uprising": {
+  "icon": "minecraft:gold_block",
+  "description": [
+   "Awarded to the winners of an",
+   "official Mineplex tournament."
+  ],
+  "particles": [
+   "dust"
+  ],
+  "shape": "burst",
+  "dust": [
+   "#000000",
+   "#ffffff",
+   "#ffa500"
+  ]
+ },
+ "arrowtrail_ballista_bolts": {
+  "icon": "minecraft:arrow",
+  "description": [
+   "Your arrows fly like bolts",
+   "from the castle walls.",
+   "",
+   "Earned on the Defender level track",
+   "in Castle Siege."
+  ],
+  "particles": [
+   "dust",
+   "crit",
+   "poof"
+  ],
+  "shape": "trail",
+  "dust": [
+   "#ffc800"
+  ]
+ },
+ "arrowtrail_celestial_trail": {
+  "icon": "minecraft:fire_charge",
+  "description": [
+   "Arrows forged in the Fires of",
+   "Creation, they leave fiery",
+   "trails in their wake."
+  ],
+  "particles": [
+   "flame",
+   "lava"
+  ],
+  "shape": "trail"
+ },
+ "arrowtrail_tinsel_trail": {
+  "icon": "minecraft:gold_nugget",
+  "description": [
+   "Your arrows trail red, green and",
+   "gold tinsel and land with a jingle."
+  ],
+  "particles": [
+   "dust",
+   "firework"
+  ],
+  "shape": "trail",
+  "dust": [
+   "#d7263d",
+   "#3bb54a",
+   "#f2c43c"
+  ]
+ },
+ "arrowtrail_arrow_confetti": {
+  "icon": "minecraft:firework_rocket",
+  "description": [
+   "This party train won't stop",
+   "till the arrow hits your face."
+  ],
+  "particles": [
+   "item"
+  ],
+  "shape": "trail"
+ },
+ "arrowtrail_green_arrows": {
+  "icon": "minecraft:emerald",
+  "description": [
+   "The arrows of a hero long",
+   "past. Some say he hung out",
+   "with bats and canaries."
+  ],
+  "particles": [
+   "happy_villager"
+  ],
+  "shape": "trail"
+ },
+ "arrowtrail_shadow_arrows": {
+  "icon": "minecraft:coal",
+  "description": [
+   "\"What's blacker than black?",
+   "None more black.\""
+  ],
+  "particles": [
+   "smoke",
+   "large_smoke"
+  ],
+  "shape": "trail"
+ },
+ "arrowtrail_smart_arrows": {
+  "icon": "minecraft:book",
+  "description": [
+   "Ancient runes speed these",
+   "arrows along their path."
+  ],
+  "particles": [
+   "enchant"
+  ],
+  "shape": "trail"
+ },
+ "arrowtrail_rain_arrows": {
+  "icon": "minecraft:lapis_lazuli",
+  "description": [
+   "Arrows that bless the rain",
+   "down in Africa."
+  ],
+  "particles": [
+   "splash"
+  ],
+  "shape": "trail"
+ },
+ "arrowtrail_bloody_arrows": {
+  "icon": "minecraft:redstone",
+  "description": [
+   "Arrows soaked in blood. No",
+   "effect, but your enemies may",
+   "fear getting icky right before",
+   "dying."
+  ],
+  "particles": [
+   "dust",
+   "item"
+  ],
+  "shape": "trail",
+  "dust": [
+   "#ff0000"
+  ],
+  "items": [
+   "minecraft:redstone_block"
+  ]
+ },
+ "arrowtrail_music_arrows": {
+  "icon": "minecraft:music_disc_13",
+  "description": [
+   "♫ Music is the salve that",
+   "heals the weary soul.",
+   "Unlike these. These kill",
+   "people. ♫"
+  ],
+  "particles": [
+   "note"
+  ],
+  "shape": "trail"
+ },
+ "arrowtrail_rainbow_arrows": {
+  "icon": "minecraft:white_wool",
+  "description": [
+   "Bask in the light of",
+   "your dedication with a",
+   "set of rainbows that get",
+   "cooler the more you level up.",
+   " ",
+   "+1 Color per 10 Mineplex Levels."
+  ],
+  "particles": [
+   "dust",
+   "firework"
+  ],
+  "shape": "trail"
+ },
+ "arrowtrail_mythical_arrows": {
+  "icon": "minecraft:end_portal_frame",
+  "description": [
+   "Pwaaaaa Legendary!"
+  ],
+  "particles": [
+   "dust"
+  ],
+  "shape": "trail",
+  "dust": [
+   "#3caa19",
+   "#215c0d",
+   "#000000"
+  ]
+ },
+ "arrowtrail_simple_geometry": {
+  "icon": "minecraft:music_disc_strad",
+  "description": [
+   "If you put water into a",
+   "teapot, it becomes the teapot.",
+   "Be like water, my friend."
+  ],
+  "particles": [
+   "firework",
+   "smoke"
+  ],
+  "shape": "trail"
+ },
+ "arrowtrail_champions_quiver": {
+  "icon": "minecraft:gold_block",
+  "description": [
+   "Awarded to the winners of an",
+   "official Mineplex tournament."
+  ],
+  "particles": [
+   "dust",
+   "firework"
+  ],
+  "shape": "trail",
+  "dust": [
+   "#000000",
+   "#ffffff",
+   "#ffa500"
+  ]
+ },
+ "death_bone_pile": {
+  "icon": "minecraft:bone",
+  "description": [
+   "You fall apart into a heap",
+   "of bones.",
+   "",
+   "Earned on the Undead level track",
+   "in Castle Siege."
+  ],
+  "particles": [
+   "cloud"
+  ],
+  "shape": "burst",
+  "items": [
+   "minecraft:bone",
+   "minecraft:skeleton_skull"
+  ]
+ },
+ "death_shattered_shield": {
+  "icon": "minecraft:iron_chestplate",
+  "description": [
+   "Your shield breaks with you.",
+   "",
+   "Earned on the Defender level track",
+   "in Castle Siege."
+  ],
+  "particles": [
+   "dust",
+   "item",
+   "firework"
+  ],
+  "shape": "burst",
+  "dust": [
+   "#2846c8"
+  ],
+  "items": [
+   "minecraft:iron_ingot",
+   "minecraft:shield"
+  ]
+ },
+ "death_celestial_ashes": {
+  "icon": "minecraft:fire_charge",
+  "description": [
+   "Even a Titan can fall in",
+   "combat if their opponent is",
+   "fierce enough."
+  ],
+  "shape": "burst",
+  "items": [
+   "minecraft:fire_charge"
+  ]
+ },
+ "death_pinata_burst": {
+  "icon": "minecraft:firework_rocket",
+  "description": [
+   "Kill 'em with kindness and",
+   "candy!"
+  ],
+  "shape": "burst"
+ },
+ "death_green": {
+  "icon": "minecraft:emerald",
+  "description": [
+   "Watch your power fade into an",
+   "emerald mist."
+  ],
+  "shape": "burst",
+  "items": [
+   "minecraft:emerald"
+  ]
+ },
+ "death_shadow": {
+  "icon": "minecraft:coal",
+  "description": [
+   "A puff of smoke, and you're",
+   "gone!"
+  ],
+  "particles": [
+   "large_smoke"
+  ],
+  "shape": "burst"
+ },
+ "death_of_wisdom": {
+  "icon": "minecraft:book",
+  "description": [
+   "You know what's more valuable",
+   "than winning? KNOWLEDGE!"
+  ],
+  "particles": [
+   "enchant"
+  ],
+  "shape": "burst",
+  "items": [
+   "minecraft:book"
+  ]
+ },
+ "death_gloomy": {
+  "icon": "minecraft:lapis_lazuli",
+  "description": [
+   "Drown in a puddle of your own",
+   "tears."
+  ],
+  "particles": [
+   "splash"
+  ],
+  "shape": "burst",
+  "items": [
+   "minecraft:lapis_lazuli"
+  ]
+ },
+ "death_gory_blood": {
+  "icon": "minecraft:redstone",
+  "description": [
+   "A gruesome display fit for Kill",
+   "Bill."
+  ],
+  "particles": [
+   "dust",
+   "item"
+  ],
+  "shape": "burst",
+  "dust": [
+   "#ff0000"
+  ],
+  "items": [
+   "minecraft:redstone_block"
+  ]
+ },
+ "death_musical": {
+  "icon": "minecraft:music_disc_13",
+  "description": [
+   "♫ Your very own swan",
+   "song. ♫"
+  ],
+  "particles": [
+   "note"
+  ],
+  "shape": "burst"
+ },
+ "death_ornament_shatter": {
+  "icon": "minecraft:red_stained_glass",
+  "description": [
+   "Burst into a shower of festive",
+   "baubles that shatter on the ground."
+  ],
+  "particles": [
+   "block",
+   "dust",
+   "wax_off"
+  ],
+  "shape": "burst",
+  "dust": [
+   "#e0262b",
+   "#f2c43c",
+   "#3bb54a"
+  ]
+ },
+ "death_rainbow": {
+  "icon": "minecraft:white_wool",
+  "description": [
+   "Bask in the light of",
+   "your dedication with a",
+   "set of rainbows that get",
+   "cooler the more you level up.",
+   " ",
+   "+1 Color per 10 Mineplex Levels."
+  ],
+  "particles": [
+   "dust"
+  ],
+  "shape": "burst"
+ },
+ "death_mythical_legacy": {
+  "icon": "minecraft:end_portal_frame",
+  "description": [
+   "A story to be told for",
+   "generations to come."
+  ],
+  "shape": "burst",
+  "items": [
+   "minecraft:ender_pearl"
+  ]
+ },
+ "death_everlasting_balance": {
+  "icon": "minecraft:music_disc_strad",
+  "description": [
+   "Mmmmm Challenge him you must."
+  ],
+  "particles": [
+   "firework",
+   "smoke"
+  ],
+  "shape": "burst",
+  "items": [
+   "minecraft:music_disc_strad"
+  ]
+ },
+ "death_champions_demise": {
+  "icon": "minecraft:gold_block",
+  "description": [
+   "Awarded to the winners of an",
+   "official Mineplex tournament."
+  ],
+  "shape": "burst",
+  "items": [
+   "minecraft:golden_sword"
+  ]
+ },
+ "hat_companion_block": {
+  "icon": "minecraft:player_head",
+  "description": [
+   "The Enrichment Center is",
+   "required to remind you that",
+   "the Weighted Companion cube",
+   "cannot talk. In the event that",
+   "it does talk The Enrichment",
+   "Center asks you to ignore its",
+   "advice."
+  ],
+  "skull": "http://textures.minecraft.net/texture/c215dbda565f5cb8eb12f555f5e3da0ea5f5519891cc5c5d676fd82c62"
+ },
+ "hat_mistletoe": {
+  "icon": "minecraft:sweet_berries",
+  "description": [
+   "Hang mistletoe over your head.",
+   "Stand close to another player",
+   "for a festive surprise."
+  ]
+ },
+ "hat_crown": {
+  "icon": "minecraft:golden_helmet",
+  "description": [
+   "You reached level 100,",
+   "so wear the crown you earned."
+  ]
+ },
+ "hat_azalea": {
+  "icon": "minecraft:player_head",
+  "description": [
+   "A whole azalea bush in bloom,",
+   "worn like it weighs nothing."
+  ],
+  "skull": "http://textures.minecraft.net/texture/37a093e9a7192969f6da4cba718232a1e03e86e1ee32852892a5c27a546b0963"
+ },
+ "hat_chef_snowman": {
+  "icon": "minecraft:player_head",
+  "description": [
+   "The coolest chef in the kitchen."
+  ],
+  "skull": "http://textures.minecraft.net/texture/eeffba9338e8b5fa618cc46fade0c14a4dc2540a21e912313b66e2872fd9b"
+ },
+ "taunt_eternal": {
+  "icon": "minecraft:clock",
+  "description": [
+   "Although the Eternal has been",
+   "around forever, he waited too",
+   "long for a worthy opponent",
+   "and he turned to bones.",
+   " ",
+   "Use /taunt in game to show how",
+   "long you've been waiting.",
+   "Cannot be used while in PvP!"
+  ]
+ },
+ "taunt_you_must_train": {
+  "icon": "minecraft:minecart",
+  "description": [
+   "Sound the whistle and let off",
+   "steam. The more Hype Carts you",
+   "have broken, the louder it gets.",
+   "",
+   "Use /taunt in game to call",
+   "everyone aboard."
+  ]
+ },
+ "taunt_naughty_or_nice": {
+  "icon": "minecraft:writable_book",
+  "description": [
+   "Checking the list twice! Are you",
+   "on the Naughty or the Nice list?"
+  ]
+ },
+ "taunt_emoji": {
+  "icon": "minecraft:cake",
+  "description": [
+   "Winky face ;p",
+   " ",
+   "Use /taunt in game to use this taunt.",
+   "Can be used while in PvP!"
+  ]
+ },
+ "taunt_six_seven": {
+  "icon": "minecraft:note_block",
+  "description": [
+   "6... 7... 6... 7... You know the one.",
+   " ",
+   "Use /taunt in game to use this taunt.",
+   "Can be used while in PvP!"
+  ]
+ },
+ "taunt_easy_mode": {
+  "icon": "minecraft:player_head",
+  "description": [
+   "You think to yourself, this can't be this easy.",
+   " ",
+   "Use /taunt in game to use this taunt.",
+   "Can be used while in PvP!"
+  ]
+ },
+ "taunt_chicken": {
+  "icon": "minecraft:egg",
+  "description": [
+   "Baw Baw Bawk! It seems that",
+   "everyone is too afraid to fight you,",
+   "what a shame.",
+   "",
+   "Use /taunt in game to use this taunt.",
+   "Cannot be used while in PvP!"
+  ]
+ },
+ "taunt_gwen_guardian": {
+  "icon": "minecraft:guardian_spawn_egg",
+  "description": [
+   "Only the strongest of",
+   "Mineplexians can summon GWEN",
+   "at will. Are you strong enough",
+   "to resist her power and rise",
+   "above the ashes, or will you",
+   "perish at her might?"
+  ]
+ },
+ "taunt_flame_shield": {
+  "icon": "minecraft:blaze_powder",
+  "description": [
+   "Feel the power of the Pumpkin",
+   "King's Flame Shield!"
+  ]
+ },
+ "taunt_impostor": {
+  "icon": "minecraft:red_wool",
+  "description": [
+   "Show off to everyone how 'sus'",
+   "you think red is.",
+   " ",
+   "Use /taunt in game to use this taunt.",
+   "Cannot be used while in PvP!"
+  ]
+ },
+ "taunt_tournament_winner": {
+  "icon": "minecraft:player_head",
+  "description": [
+   "Awarded to the winners of an",
+   "official Mineplex tournament.",
+   " ",
+   "Use /taunt in game to use this taunt.",
+   "Can be used while in PvP!"
+  ]
+ },
+ "taunt_king_of_the_castle": {
+  "icon": "minecraft:golden_helmet",
+  "description": [
+   "Remind everyone who holds",
+   "the castle.",
+   "",
+   "Earned on the Defender level",
+   "track in Castle Siege.",
+   "",
+   "Use /taunt in game to use this",
+   "taunt.",
+   "Cannot be used while in PvP!"
+  ]
+ },
+ "taunt_kaboom": {
+  "icon": "minecraft:tnt",
+  "description": [
+   "Light the fuse on your own head",
+   "and go out like a siege charge.",
+   "",
+   "Earned on the Undead level",
+   "track in Castle Siege.",
+   "",
+   "Use /taunt in game to use this",
+   "taunt.",
+   "Cannot be used while in PvP!"
+  ]
+ },
+ "wineffect_rise_of_the_dead": {
+  "icon": "minecraft:mossy_cobblestone",
+  "description": [
+   "The dead dig their way out",
+   "to cheer you on.",
+   "",
+   "Earned on the Undead level track",
+   "in Castle Siege."
+  ],
+  "particles": [
+   "block",
+   "smoke"
+  ],
+  "dust": [
+   "#3c6e3c",
+   "#323c78",
+   "#46321e"
+  ],
+  "items": [
+   "minecraft:zombie_head"
+  ]
+ },
+ "wineffect_castle_triumph": {
+  "icon": "minecraft:beacon",
+  "description": [
+   "Banners up, fireworks off.",
+   "The castle held.",
+   "",
+   "Earned on the Defender level track",
+   "in Castle Siege."
+  ],
+  "particles": [
+   "dust"
+  ],
+  "dust": [
+   "#2846c8",
+   "#ffc800",
+   "#ffffff"
+  ],
+  "items": [
+   "minecraft:blue_banner"
+  ]
+ },
+ "wineffect_podium": {
+  "icon": "minecraft:diamond",
+  "description": [
+   "You are the wiener! I mean",
+   "WINNER! Phew, glad that didn't",
+   "make it into the release."
+  ]
+ },
+ "wineffect_mineplex_logo": {
+  "icon": "minecraft:orange_wool",
+  "description": [
+   "Awaken the ancient Mineplex Logo.",
+   "It feels good to be back!"
+  ],
+  "particles": [
+   "explosion_emitter"
+  ],
+  "dust": [
+   "#ffa500",
+   "#000000"
+  ]
+ },
+ "wineffect_mr_punchman": {
+  "icon": "minecraft:iron_axe",
+  "description": [
+   "Some say he's still punching on",
+   "that oversized punching bag in",
+   "the sky."
+  ]
+ },
+ "wineffect_flames": {
+  "icon": "minecraft:blaze_powder",
+  "description": [
+   "Is this NBA Jam 1993? Because",
+   "you're ON FIRE!"
+  ],
+  "particles": [
+   "flame"
+  ]
+ },
+ "wineffect_hype_train": {
+  "icon": "minecraft:powered_rail",
+  "description": [
+   "The Hype Train comes through",
+   "the winner's room, whistle",
+   "blowing and stacks smoking."
+  ],
+  "particles": [
+   "cloud",
+   "poof"
+  ]
+ },
+ "wineffect_snow_trail": {
+  "icon": "minecraft:snowball",
+  "description": [
+   "What killed the dinosaurs? THE",
+   "ICE AGE! Talk about the cold",
+   "shoulder. Haha, puns."
+  ],
+  "particles": [
+   "item_snowball"
+  ]
+ },
+ "wineffect_baby_chicken": {
+  "icon": "minecraft:egg",
+  "description": [
+   "Bawk Bawk strikes again! Summon",
+   "his minions and run around as",
+   "an itty bitty chicken."
+  ],
+  "particles": [
+   "poof"
+  ],
+  "items": [
+   "minecraft:egg"
+  ]
+ },
+ "wineffect_lightning_strike": {
+  "icon": "minecraft:diamond_sword",
+  "description": [
+   "They say lightning doesn't",
+   "strike twice, but they must lose",
+   "a lot."
+  ],
+  "particles": [
+   "poof"
+  ],
+  "items": [
+   "minecraft:diamond_boots",
+   "minecraft:diamond_leggings",
+   "minecraft:diamond_chestplate",
+   "minecraft:diamond_helmet",
+   "minecraft:diamond_sword"
+  ]
+ },
+ "wineffect_rise_of_the_elder_guardian": {
+  "icon": "minecraft:dark_prismarine",
+  "description": [
+   "Say hello to my little",
+   "friend...",
+   " ",
+   " ",
+   "the Elder Guardian."
+  ],
+  "particles": [
+   "poof"
+  ],
+  "items": [
+   "minecraft:diamond_sword"
+  ]
+ },
+ "wineffect_lava_trap": {
+  "icon": "minecraft:lava_bucket",
+  "description": [
+   "\"Do you expect me to",
+   "talk?\"",
+   "\"No Mr. Bond, I expect",
+   "you to die!\""
+  ]
+ },
+ "wineffect_earthquake": {
+  "icon": "minecraft:diorite",
+  "description": [
+   "Come crashing down on the",
+   "losers and send them flying",
+   "away!"
+  ]
+ },
+ "wineffect_party_animal": {
+  "icon": "minecraft:cake",
+  "description": [
+   "Anyone want any cake?"
+  ]
+ },
+ "wineffect_merry_grinchmas": {
+  "icon": "minecraft:lightning_rod",
+  "description": [
+   "Chaos swirls on Mount Crumpit",
+   "until lightning strikes and reveals",
+   "you as the Grinch!"
+  ],
+  "particles": [
+   "happy_villager",
+   "explosion",
+   "firework",
+   "dust",
+   "witch",
+   "cloud"
+  ],
+  "dust": [
+   "#d7263d",
+   "#3bb54a",
+   "#7ac142"
+  ]
+ },
+ "wineffect_ejected": {
+  "icon": "minecraft:red_wool",
+  "description": [
+   "You vented in front of two",
+   "people and your excuse fell",
+   "flat. At least you can still",
+   "sabotage."
+  ]
+ },
+ "wineffect_elite": {
+  "icon": "minecraft:creeper_head",
+  "description": [
+   "Always check behind you."
+  ]
+ },
+ "wineffect_divine": {
+  "icon": "minecraft:dragon_egg",
+  "description": [
+   "To become divine you must first",
+   "defeat the Dragon."
+  ]
+ },
+ "wineffect_mythic": {
+  "icon": "minecraft:wither_skeleton_skull",
+  "description": [
+   "Can you weather this Withering",
+   "Assault?"
+  ]
+ },
+ "wineffect_celestial": {
+  "icon": "minecraft:rotten_flesh",
+  "description": [
+   "Legend has it that the Celestials",
+   "were so powerful they towered",
+   "over even the gods."
+  ]
+ },
+ "balloon_baby_cow": {
+  "icon": "minecraft:cow_spawn_egg",
+  "description": [
+   "A floating Baby Cow Balloon",
+   "that appears above your head!"
+  ],
+  "entity": "minecraft:cow",
+  "variant": "baby"
+ },
+ "balloon_baby_pig": {
+  "icon": "minecraft:pig_spawn_egg",
+  "description": [
+   "A floating Baby Pig Balloon",
+   "that appears above your head!"
+  ],
+  "entity": "minecraft:pig",
+  "variant": "baby"
+ },
+ "balloon_baby_zombie": {
+  "icon": "minecraft:zombie_spawn_egg",
+  "description": [
+   "A floating Baby Zombie",
+   "Balloon that appears above",
+   "your head!"
+  ],
+  "entity": "minecraft:zombie",
+  "variant": "baby"
+ },
+ "balloon_baby_mushroom_cow": {
+  "icon": "minecraft:mooshroom_spawn_egg",
+  "description": [
+   "A floating Baby Mooshroom",
+   "Balloon that appears above",
+   "your head!"
+  ],
+  "entity": "minecraft:mooshroom",
+  "variant": "baby"
+ },
+ "balloon_baby_ocelot": {
+  "icon": "minecraft:ocelot_spawn_egg",
+  "description": [
+   "A floating Baby Ocelot",
+   "Balloon that appears above",
+   "your head!"
+  ],
+  "entity": "minecraft:ocelot",
+  "variant": "baby"
+ },
+ "balloon_baby_wolf": {
+  "icon": "minecraft:wolf_spawn_egg",
+  "description": [
+   "A floating Baby Wolf Balloon",
+   "that appears above your head!"
+  ],
+  "entity": "minecraft:wolf",
+  "variant": "baby"
+ },
+ "balloon_baby_sheep": {
+  "icon": "minecraft:sheep_spawn_egg",
+  "description": [
+   "A floating Baby Sheep Balloon",
+   "that appears above your head!"
+  ],
+  "entity": "minecraft:sheep",
+  "variant": "baby"
+ },
+ "balloon_baby_villager": {
+  "icon": "minecraft:villager_spawn_egg",
+  "description": [
+   "A floating Baby Villager",
+   "Balloon that appears above",
+   "your head!"
+  ],
+  "entity": "minecraft:villager",
+  "variant": "baby"
+ },
+ "balloon_baby_slime": {
+  "icon": "minecraft:slime_spawn_egg",
+  "description": [
+   "A floating Baby Slime Balloon",
+   "that appears above your head!"
+  ],
+  "entity": "minecraft:slime"
+ },
+ "balloon_squid": {
+  "icon": "minecraft:squid_spawn_egg",
+  "description": [
+   "A floating Squid Balloon that",
+   "appears above your head!"
+  ],
+  "entity": "minecraft:squid"
+ },
+ "balloon_bat": {
+  "icon": "minecraft:bat_spawn_egg",
+  "description": [
+   "A floating Bat Balloon that",
+   "appears above your head!"
+  ],
+  "entity": "minecraft:bat"
+ },
+ "balloon_hype_cart": {
+  "icon": "minecraft:minecart",
+  "description": [
+   "A Hype Cart floating above your",
+   "head. A second joins it at 100",
+   "carts broken, a third at 250."
+  ],
+  "entity": "minecraft:minecart"
+ },
+ "balloon_silverfish": {
+  "icon": "minecraft:silverfish_spawn_egg",
+  "description": [
+   "A floating Silverfish Balloon",
+   "that appears above your head!"
+  ],
+  "entity": "minecraft:silverfish"
+ },
+ "balloon_guardian": {
+  "icon": "minecraft:guardian_spawn_egg",
+  "description": [
+   "A floating Guardian Balloon",
+   "that appears above your head!"
+  ],
+  "entity": "minecraft:guardian"
+ },
+ "balloon_dragon_egg": {
+  "icon": "minecraft:dragon_egg",
+  "description": [
+   "A floating Dragon Egg Balloon",
+   "that appears above your head!"
+  ],
+  "block": "minecraft:dragon_egg"
+ },
+ "balloon_diamond_block": {
+  "icon": "minecraft:diamond_block",
+  "description": [
+   "A floating Diamond Block",
+   "Balloon that appears above",
+   "your head!"
+  ],
+  "block": "minecraft:diamond_block"
+ },
+ "balloon_iron_block": {
+  "icon": "minecraft:iron_block",
+  "description": [
+   "A floating Iron Block Balloon",
+   "that appears above your head!"
+  ],
+  "block": "minecraft:iron_block"
+ },
+ "balloon_gold_block": {
+  "icon": "minecraft:gold_block",
+  "description": [
+   "A floating Gold Block Balloon",
+   "that appears above your head!"
+  ],
+  "block": "minecraft:gold_block"
+ },
+ "balloon_emerald_block": {
+  "icon": "minecraft:emerald_block",
+  "description": [
+   "A floating Emerald Block",
+   "Balloon that appears above",
+   "your head!"
+  ],
+  "block": "minecraft:emerald_block"
+ },
+ "balloon_red": {
+  "icon": "minecraft:red_terracotta",
+  "description": [
+   "A floating Red Balloon that",
+   "appears above your head!"
+  ],
+  "block": "minecraft:red_terracotta"
+ },
+ "balloon_companion_cube": {
+  "icon": "minecraft:player_head",
+  "description": [
+   "A floating Companion Cube",
+   "Balloon that appears above",
+   "your head!"
+  ],
+  "skull": "http://textures.minecraft.net/texture/c215dbda565f5cb8eb12f555f5e3da0ea5f5519891cc5c5d676fd82c62"
+ },
+ "balloon_big_larry": {
+  "icon": "minecraft:slime_block",
+  "description": [
+   "A floating Big Larry Balloon",
+   "that appears above your head!"
+  ],
+  "entity": "minecraft:slime"
+ },
+ "balloon_big_garry": {
+  "icon": "minecraft:magma_cream",
+  "description": [
+   "A floating Big Garry Balloon",
+   "that appears above your head!"
+  ],
+  "entity": "minecraft:magma_cube"
+ },
+ "balloon_reindeer": {
+  "icon": "minecraft:lead",
+  "description": [
+   "A little reindeer floats along",
+   "on a string beside you."
+  ]
+ },
+ "kitselector_grave_mist": {
+  "icon": "minecraft:cobweb",
+  "description": [
+   "Cold mist rises from the grave",
+   "around the kit you pick.",
+   "",
+   "Earned on the Undead level track",
+   "in Castle Siege."
+  ]
+ },
+ "kitselector_royal_standard": {
+  "icon": "minecraft:lapis_block",
+  "description": [
+   "Your kit stands under the",
+   "castle's blue and gold banner.",
+   "",
+   "Earned on the Defender level track",
+   "in Castle Siege."
+  ]
+ },
+ "kitselector_water_wings": {
+  "icon": "minecraft:water_bucket",
+  "description": [
+   "These wings won't help you",
+   "float or fly, but they look",
+   "pretty sweet."
+  ]
+ },
+ "kitselector_halo": {
+  "icon": "minecraft:golden_helmet",
+  "description": [
+   "Fight like an Angel."
+  ]
+ },
+ "kitselector_rainbow_dance": {
+  "icon": "minecraft:pink_wool",
+  "description": [
+   "At the end of this Rainbow is",
+   "the kit of your dreams."
+  ]
+ },
+ "kitselector_rain_cloud": {
+  "icon": "minecraft:potion",
+  "description": [
+   "The rain keeps falling, and the",
+   "kit keeps calling."
+  ]
+ },
+ "kitselector_shimmering_ring": {
+  "icon": "minecraft:yellow_wool",
+  "description": [
+   "Encaged in your golden rings,",
+   "your kit's weapons still sing."
+  ]
+ },
+ "kitselector_haunted_kit": {
+  "icon": "minecraft:pumpkin",
+  "description": [
+   "Are you scared?"
+  ]
+ },
+ "kitselector_blissful_astroid": {
+  "icon": "minecraft:emerald_block",
+  "description": [
+   "Blissfulness comes in the shape",
+   "of an astroid."
+  ]
+ },
+ "kitselector_flower_bouquet": {
+  "icon": "minecraft:poppy",
+  "description": [
+   "Achooo *sniff* that's a lot of",
+   "flowers!"
+  ]
+ },
+ "kitselector_flames_of_fury": {
+  "icon": "minecraft:blaze_powder",
+  "description": [
+   "Through the Fire and the",
+   "Flames we will ride!"
+  ]
+ },
+ "kitselector_ember": {
+  "icon": "minecraft:coal",
+  "description": [
+   "I'd like my kit well done."
+  ]
+ },
+ "kitselector_kit_love": {
+  "icon": "minecraft:splash_potion",
+  "description": [
+   "I think I LIKE this kit, if you",
+   "know what I mean."
+  ]
+ },
+ "flag_of_mineplex": {
+  "icon": "minecraft:white_banner",
+  "description": [
+   "Fly the Mineplex flag atop your",
+   "head!"
+  ],
+  "banner": {
+   "base": "black",
+   "patterns": [
+    {
+     "pattern": "minecraft:triangle_top",
+     "color": "orange"
+    },
+    {
+     "pattern": "minecraft:triangles_top",
+     "color": "black"
+    },
+    {
+     "pattern": "minecraft:stripe_left",
+     "color": "orange"
+    },
+    {
+     "pattern": "minecraft:stripe_right",
+     "color": "orange"
+    },
+    {
+     "pattern": "minecraft:border",
+     "color": "black"
+    },
+    {
+     "pattern": "minecraft:stripe_bottom",
+     "color": "black"
+    }
+   ]
+  }
+ },
+ "flag_of_community": {
+  "icon": "minecraft:white_banner",
+  "description": [
+   "Wear your community's banner on your head.",
+   "Unlocks once your community reaches level 9 with a banner set."
+  ],
+  "banner": {
+   "base": "white",
+   "patterns": []
+  }
+ },
+ "mount_mule": {
+  "icon": "minecraft:hay_block",
+  "description": [
+   "Your very own trusty pack",
+   "mule!"
+  ],
+  "entity": "minecraft:mule"
+ },
+ "mount_ethereal_dragon": {
+  "icon": "minecraft:dragon_egg",
+  "description": [
+   "From the distant Ether Realm,",
+   "this prized dragon is said to",
+   "only obey true Heroes!"
+  ],
+  "entity": "minecraft:ender_dragon"
+ },
+ "mount_slime": {
+  "icon": "minecraft:slime_ball",
+  "description": [
+   "Bounce around on your very",
+   "own slime friend!"
+  ],
+  "entity": "minecraft:slime"
+ },
+ "mount_minecart": {
+  "icon": "minecraft:minecart",
+  "description": [
+   "Cruise around town in your",
+   "shiny new Minecart RX Turbo!"
+  ],
+  "entity": "minecraft:minecart"
+ },
+ "mount_spider": {
+  "icon": "minecraft:cobweb",
+  "description": [
+   "Why ride a horse when you",
+   "can ride a cute and cuddly",
+   "spider!",
+   "",
+   "Look Up to use Wall Climb.",
+   "Jump to use Leap."
+  ],
+  "entity": "minecraft:spider"
+ },
+ "mount_molten_snake": {
+  "icon": "minecraft:magma_cream",
+  "description": [
+   "Deep under the Earth's surface,",
+   "there exists a mythical species",
+   "of Molten Snake. This one will",
+   "serve you eternally."
+  ],
+  "entity": "minecraft:magma_cube"
+ },
+ "mount_rudolph": {
+  "icon": "minecraft:carrot_on_a_stick",
+  "description": [
+   "Rudolph, with his nose so bright,",
+   "guides your ride through the night.",
+   "Press jump to take to the sky!"
+  ],
+  "entity": "minecraft:horse",
+  "variant": "horse color brown, horse style none, custom model reindeer_rudolph"
+ },
+ "mount_chicken": {
+  "icon": "minecraft:feather",
+  "description": [
+   "This isn't flying! It is falling",
+   "with style.",
+   "",
+   "Left Click to Bawk."
+  ],
+  "entity": "minecraft:chicken"
+ },
+ "mount_cake": {
+  "icon": "minecraft:cake",
+  "description": [
+   "The Lie."
+  ],
+  "block": "minecraft:cake"
+ },
+ "mount_rainbow_sheep": {
+  "icon": "minecraft:sheep_spawn_egg",
+  "description": [
+   "A sheep with many colours!"
+  ],
+  "entity": "minecraft:sheep",
+  "variant": "baby"
+ },
+ "mount_flying_pig": {
+  "icon": "minecraft:porkchop",
+  "description": [
+   "When pigs fly...",
+   "",
+   "Click the Pig Cannon item",
+   "while flying to drop piggy",
+   "friends!"
+  ],
+  "entity": "minecraft:pig",
+  "variant": "baby"
+ },
+ "mount_sheep_train": {
+  "icon": "minecraft:red_wool",
+  "description": [
+   "Get a huge train of sheep",
+   "going in the lobby! The more",
+   "people that join your train the",
+   "longer it gets."
+  ],
+  "entity": "minecraft:sheep"
+ },
+ "mount_hype_train": {
+  "icon": "minecraft:minecart",
+  "description": [
+   "Ride the Hype Train through the",
+   "lobby! Every player that hops on",
+   "adds another cart behind you."
+  ],
+  "entity": "minecraft:minecart"
+ },
+ "mount_timberwolf": {
+  "icon": "minecraft:wolf_spawn_egg",
+  "description": [
+   "Frighten your enemies as you",
+   "pursue them on your",
+   "wicked-fast Timberwolf!",
+   "",
+   "Jump to lunge forward."
+  ],
+  "entity": "minecraft:wolf",
+  "variant": "collar red, angry"
+ },
+ "mount_flying_carpet": {
+  "icon": "minecraft:white_carpet",
+  "description": [
+   "I can shooow you the wooorld!",
+   "Hop on the flying carpet for",
+   "a Magical Ride."
+  ]
+ },
+ "mount_solar_system": {
+  "icon": "minecraft:red_wool",
+  "description": [
+   "Soarin' Flyin' There's not a",
+   "sta- Oh. These are planets."
+  ]
+ },
+ "mount_train_holiday": {
+  "icon": "minecraft:chest_minecart",
+  "description": [
+   "A festive steam train dressed",
+   "up for the holidays.",
+   "Lays a ring of track around you.",
+   "Click it to climb aboard,",
+   "then click to sound it!"
+  ]
+ },
+ "mount_train_streamliner": {
+  "icon": "minecraft:powered_rail",
+  "description": [
+   "A sleek diesel streamliner",
+   "with a full set of coaches.",
+   "Lays a ring of track around you.",
+   "Click it to climb aboard,",
+   "then click to sound it!"
+  ]
+ },
+ "mount_train_royal_hudson": {
+  "icon": "minecraft:furnace_minecart",
+  "description": [
+   "A stately steam engine pulling",
+   "a line of royal coaches.",
+   "Lays a ring of track around you.",
+   "Click it to climb aboard,",
+   "then click to sound it!"
+  ]
+ },
+ "mount_train_freight": {
+  "icon": "minecraft:hopper_minecart",
+  "description": [
+   "Twin diesels haul a long",
+   "string of freight cars.",
+   "Lays a ring of track around you.",
+   "Click it to climb aboard,",
+   "then click to sound it!"
+  ]
+ },
+ "mount_train_hudson": {
+  "icon": "minecraft:detector_rail",
+  "description": [
+   "A classic Hudson steam engine",
+   "hauling mixed freight.",
+   "Lays a ring of track around you.",
+   "Click it to climb aboard,",
+   "then click to sound it!"
+  ]
+ },
+ "mount_train_polar_express": {
+  "icon": "minecraft:minecart",
+  "description": [
+   "A steam train bound for",
+   "the North Pole.",
+   "Lays a ring of track around you.",
+   "Click it to climb aboard,",
+   "then click to sound it!"
+  ]
+ },
+ "mount_train_cnw": {
+  "icon": "minecraft:rail",
+  "description": [
+   "The North Western's yellow and",
+   "green streamliners and coaches.",
+   "Lays a ring of track around you.",
+   "Click it to climb aboard,",
+   "then click to sound it!"
+  ]
+ },
+ "weaponname_custom": {
+  "icon": "minecraft:anvil",
+  "description": [
+   "Changes the name of your weapon",
+   "to Your Custom Weapon Name."
+  ]
+ },
+ "weaponname_six_sever": {
+  "icon": "minecraft:golden_sword",
+  "description": [
+   "Changes the name of your weapon",
+   "to 6 Sever."
+  ]
+ },
+ "weaponname_rainbow_road": {
+  "icon": "minecraft:diamond",
+  "description": [
+   "Changes the name of your weapon",
+   "to A RAINBOW ROAD A."
+  ]
+ },
+ "weaponname_stellar": {
+  "icon": "minecraft:diamond_helmet",
+  "description": [
+   "Changes the name of your weapon",
+   "to 123Stellar123."
+  ]
+ },
+ "weaponname_ban_hammer": {
+  "icon": "minecraft:golden_axe",
+  "description": [
+   "Changes the name of your weapon",
+   "to da Ban Hammer da."
+  ]
+ },
+ "weaponname_oathkeeper": {
+  "icon": "minecraft:shield",
+  "description": [
+   "Changes the name of your weapon",
+   "to Oathkeeper."
+  ]
+ },
+ "weaponname_eldertide": {
+  "icon": "minecraft:trident",
+  "description": [
+   "Changes the name of your weapon",
+   "to Eldertide."
+  ]
+ },
+ "levelprefix_gold_level_color": {
+  "icon": "minecraft:orange_dye",
+  "description": [
+   "Changes the color of your level",
+   "in chat to Gold."
+  ]
+ },
+ "levelprefix_red_level_color": {
+  "icon": "minecraft:red_dye",
+  "description": [
+   "Changes the color of your level",
+   "in chat to Red."
+  ]
+ },
+ "levelprefix_dark_red_level_color": {
+  "icon": "minecraft:cocoa_beans",
+  "description": [
+   "Changes the color of your level",
+   "in chat to Dark Red."
+  ]
+ },
+ "levelprefix_yellow_level_color": {
+  "icon": "minecraft:yellow_dye",
+  "description": [
+   "Changes the color of your level",
+   "in chat to Yellow."
+  ]
+ },
+ "levelprefix_green_level_color": {
+  "icon": "minecraft:green_dye",
+  "description": [
+   "Changes the color of your level",
+   "in chat to Green."
+  ]
+ },
+ "levelprefix_aqua_level_color": {
+  "icon": "minecraft:light_blue_dye",
+  "description": [
+   "Changes the color of your level",
+   "in chat to Aqua."
+  ]
+ },
+ "levelprefix_cyan_level_color": {
+  "icon": "minecraft:cyan_dye",
+  "description": [
+   "Changes the color of your level",
+   "in chat to Cyan."
+  ]
+ },
+ "levelprefix_white_level_color": {
+  "icon": "minecraft:bone_meal",
+  "description": [
+   "Changes the color of your level",
+   "in chat to White."
+  ]
+ },
+ "levelprefix_magenta_level_color": {
+  "icon": "minecraft:magenta_dye",
+  "description": [
+   "Changes the color of your level",
+   "in chat to Magenta."
+  ]
+ },
+ "levelprefix_lime_level_color": {
+  "icon": "minecraft:lime_dye",
+  "description": [
+   "Changes the color of your level",
+   "in chat to Lime."
+  ]
+ },
+ "immortalsymbol_power_star": {
+  "icon": "minecraft:nether_star",
+  "description": [
+   "Changes your Divine symbol prefix",
+   "in chat to ✦."
+  ]
+ },
+ "immortalsymbol_mister_frosty": {
+  "icon": "minecraft:snowball",
+  "description": [
+   "Changes your Divine symbol prefix",
+   "in chat to ☃."
+  ]
+ },
+ "immortalsymbol_perfect_balance": {
+  "icon": "minecraft:music_disc_mellohi",
+  "description": [
+   "Changes your Divine symbol prefix",
+   "in chat to ☯."
+  ]
+ },
+ "immortalsymbol_hazardous_material": {
+  "icon": "minecraft:tnt",
+  "description": [
+   "Changes your Divine symbol prefix",
+   "in chat to ☢."
+  ]
+ },
+ "immortalsymbol_musically_inclined": {
+  "icon": "minecraft:jukebox",
+  "description": [
+   "Changes your Divine symbol prefix",
+   "in chat to ♩."
+  ]
+ },
+ "immortalsymbol_heart": {
+  "icon": "minecraft:poppy",
+  "description": [
+   "Changes your Divine symbol prefix",
+   "in chat to ❤."
+  ]
+ },
+ "immortalsymbol_shooting_star": {
+  "icon": "minecraft:gold_ingot",
+  "description": [
+   "Changes your Divine symbol prefix",
+   "in chat to ☄."
+  ]
+ },
+ "immortalsymbol_beautiful_flower": {
+  "icon": "minecraft:dandelion",
+  "description": [
+   "Changes your Divine symbol prefix",
+   "in chat to ✿."
+  ]
+ },
+ "immortalsymbol_cat_face": {
+  "icon": "minecraft:sugar",
+  "description": [
+   "Changes your Divine symbol prefix",
+   "in chat to ^•ᴥ•^."
+  ]
+ },
+ "title_staff_builder": {
+  "title": {
+   "text": "| Angry Birds, Nice Birds? |",
+   "colors": [
+    "white",
+    "blue"
+   ]
+  }
+ },
+ "title_staff_trainee": {
+  "title": {
+   "text": "Choo Choo",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_staff_moderator": {
+  "title": {
+   "text": "My name isn't mod",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_staff_srmod": {
+  "title": {
+   "text": "Staff Team Best Team",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_staff_creator": {
+  "title": {
+   "text": "I make \"Quality Content\"",
+   "colors": [
+    "dark_purple",
+    "light_purple"
+   ]
+  }
+ },
+ "title_staff_developer": {
+  "title": {
+   "text": "claude.MakeNoMistakes(true);",
+   "colors": [
+    "aqua"
+   ],
+   "frames": [
+    "claude.MakeNoMistakes(true);",
+    "claude.MakeNoMistakes(false);"
+   ]
+  }
+ },
+ "title_staff_qa": {
+  "title": {
+   "text": "It works on my machine",
+   "colors": [
+    "green"
+   ]
+  }
+ },
+ "title_staff_qa_dev": {
+  "title": {
+   "text": "@Dev I need you on this one",
+   "colors": [
+    "red",
+    "gray"
+   ]
+  }
+ },
+ "title_staff_qamanager": {
+  "title": {
+   "text": "QA Manager",
+   "colors": [
+    "green",
+    "dark_green"
+   ]
+  }
+ },
+ "title_staff_gi": {
+  "title": {
+   "text": "Perfectly Balanced",
+   "colors": [
+    "gold",
+    "yellow"
+   ]
+  }
+ },
+ "title_staff_admin": {
+  "title": {
+   "text": "The Owner is my best friend",
+   "colors": [
+    "gray",
+    "dark_red",
+    "red"
+   ]
+  }
+ },
+ "title_staff_media": {
+  "title": {
+   "text": "whats artist rank?",
+   "colors": [
+    "green",
+    "aqua",
+    "dark_aqua",
+    "blue",
+    "light_purple"
+   ]
+  }
+ },
+ "title_staff_eventsquad": {
+  "title": {
+   "text": "Professional Server Crashers™",
+   "colors": [
+    "dark_green",
+    "green"
+   ]
+  }
+ },
+ "title_ayyye": {
+  "title": {
+   "text": "(づ￣ ³￣)づ",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_ameno": {
+  "title": {
+   "text": "༼ つ ◕_◕ ༽つ Gib me gems",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_shrug": {
+  "title": {
+   "text": "¯\\_(ツ)_/¯",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_tableflip": {
+  "title": {
+   "text": "(╯°□°）╯︵ ┻━┻",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_tablerespecter": {
+  "title": {
+   "text": "┬─┬ノ(ಠ_ಠノ)",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_tableflip_disgusted": {
+  "title": {
+   "text": "(╯ಠ_ಠ）╯︵ ┳━┳",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_tableflip_riot": {
+  "title": {
+   "text": "(┛◉Д◉)┛彡┻━┻",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_magician": {
+  "title": {
+   "text": "(ﾉ◕ヮ◕)ﾉ*:・ﾟ✧",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_teddy_bear": {
+  "title": {
+   "text": "ʕ•ᴥ•ʔ",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_disgust": {
+  "title": {
+   "text": "ಠ_ಠ",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_old_man": {
+  "title": {
+   "text": "໒( •̀ ╭ ͟ʖ╮ •́ )७",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_jake": {
+  "title": {
+   "text": "(❍ᴥ❍ʋ)",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_finn": {
+  "title": {
+   "text": "| (• ◡•)|",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_finn_and_jake": {
+  "title": {
+   "text": "| (• ◡•)| (❍ᴥ❍ʋ)",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_boxer": {
+  "title": {
+   "text": "(ง'̀-'́)ง",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_zoidberg": {
+  "title": {
+   "text": "(\\/) (°,,°) (\\/)",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_fireball": {
+  "title": {
+   "text": "༼つಠ益ಠ༽つ ─=≡ΣO))",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_stardust": {
+  "title": {
+   "text": "(つ◕౪◕)つ━☆ﾟ.*･｡ﾟ",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_magic_missile": {
+  "title": {
+   "text": "( °-°)シ ミ★ ミ☆",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_pewpewpew": {
+  "title": {
+   "text": "(☞^o^)☞",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_cool_guy": {
+  "title": {
+   "text": "(⌐■_■)",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_party_time": {
+  "title": {
+   "text": "♪~ ᕕ(ᐛ)ᕗ",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_deal_with_it": {
+  "title": {
+   "text": "( •_•)",
+   "colors": [
+    "gold"
+   ],
+   "frames": [
+    "( •_•)",
+    "( •_•)>⌐■-■",
+    "(⌐■_■)",
+    "( •_•)>⌐■-■"
+   ]
+  }
+ },
+ "title_lalala": {
+  "title": {
+   "text": "♪┏(・o･) ┛",
+   "colors": [
+    "gold"
+   ],
+   "frames": [
+    "♪┏(・o･) ┛",
+    "♪┗ ( ･o･) ┓♪",
+    "┏ ( ･o･) ┛♪",
+    "┗ (･o･ ) ┓♪",
+    "┏(･o･)┛♪"
+   ]
+  }
+ },
+ "title_gotta_go": {
+  "title": {
+   "text": "┬┴┬┴┤(･_├┬┴┬┴",
+   "colors": [
+    "gold"
+   ],
+   "frames": [
+    "┬┴┬┴┤(･_├┬┴┬┴",
+    "┬┴┬┴┤ (･├┬┴┬┴",
+    "┬┴┬┴┤  (├┬┴┬┴",
+    "┬┴┬┴┤  (･├┬┴┬┴"
+   ]
+  }
+ },
+ "title_whaaat": {
+  "title": {
+   "text": "(°o°)",
+   "colors": [
+    "gold"
+   ],
+   "frames": [
+    "(°o°)",
+    "(°o。)",
+    "(。o。)",
+    "(。o°)",
+    "(°o°)",
+    "(°o。)",
+    "(。o。)",
+    "(。o°)"
+   ]
+  }
+ },
+ "title_gem_collector": {
+  "title": {
+   "text": "Gem Beggar",
+   "colors": [
+    "gray"
+   ],
+   "tiers": [
+    {
+     "colors": [
+      "gray"
+     ],
+     "text": "Gem Beggar"
+    },
+    {
+     "colors": [
+      "light_purple"
+     ],
+     "text": "Respectable Gem Miner"
+    },
+    {
+     "colors": [
+      "blue"
+     ],
+     "text": "Middle Class"
+    },
+    {
+     "colors": [
+      "green"
+     ],
+     "text": "Gems, Gems, Gems"
+    },
+    {
+     "colors": [
+      "red"
+     ],
+     "text": "Gem McScrooge"
+    }
+   ]
+  }
+ },
+ "title_community_tournament_winner": {
+  "title": {
+   "text": "Community Tournament Winner",
+   "colors": [
+    "light_purple"
+   ]
+  }
+ },
+ "title_community_tournament_king": {
+  "title": {
+   "text": "Community Tournament King",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_event_winner": {
+  "title": {
+   "text": "Event Winner",
+   "colors": [
+    "gold",
+    "yellow",
+    "white"
+   ]
+  }
+ },
+ "title_leveler": {
+  "title": {
+   "text": "Mineplex Sophomore",
+   "colors": [
+    "gray"
+   ],
+   "tiers": [
+    {
+     "colors": [
+      "gray"
+     ],
+     "text": "Mineplex Sophomore"
+    },
+    {
+     "colors": [
+      "light_purple"
+     ],
+     "text": "Tree Climber"
+    },
+    {
+     "colors": [
+      "blue"
+     ],
+     "text": "Chiss' Cat"
+    },
+    {
+     "colors": [
+      "green"
+     ],
+     "text": "Honorary Guardian"
+    },
+    {
+     "colors": [
+      "red"
+     ],
+     "text": "Friend of Douglas"
+    }
+   ]
+  }
+ },
+ "title_mineplex_mastery": {
+  "title": {
+   "text": "Mineplex Initiate",
+   "colors": [
+    "gray"
+   ],
+   "tiers": [
+    {
+     "colors": [
+      "gray"
+     ],
+     "text": "Mineplex Initiate"
+    },
+    {
+     "colors": [
+      "blue"
+     ],
+     "text": "Mineplex Veteran"
+    },
+    {
+     "colors": [
+      "red"
+     ],
+     "text": "Mineplex Master"
+    }
+   ]
+  }
+ },
+ "title_perfectionist": {
+  "title": {
+   "text": "A Bold Journey",
+   "colors": [
+    "gray"
+   ],
+   "tiers": [
+    {
+     "colors": [
+      "gray"
+     ],
+     "text": "A Bold Journey"
+    },
+    {
+     "colors": [
+      "light_purple"
+     ],
+     "text": "Endurer"
+    },
+    {
+     "colors": [
+      "blue"
+     ],
+     "text": "You've Probably Heard of Me"
+    },
+    {
+     "colors": [
+      "gold"
+     ],
+     "text": "Doer of Things"
+    }
+   ]
+  }
+ },
+ "title_treasure_hunter": {
+  "title": {
+   "text": "Rookie Treasure Hunter",
+   "colors": [
+    "gray"
+   ],
+   "tiers": [
+    {
+     "colors": [
+      "gray"
+     ],
+     "text": "Rookie Treasure Hunter"
+    },
+    {
+     "colors": [
+      "light_purple"
+     ],
+     "text": "Advanced Treasure Hunter"
+    },
+    {
+     "colors": [
+      "blue"
+     ],
+     "text": "Veteran Treasure Hunter"
+    },
+    {
+     "colors": [
+      "green"
+     ],
+     "text": "Legendary Treasure Hunter"
+    },
+    {
+     "colors": [
+      "red"
+     ],
+     "text": "Master Treasure Hunter"
+    }
+   ]
+  }
+ },
+ "title_warrior": {
+  "title": {
+   "text": "Warrior in Training",
+   "colors": [
+    "gray"
+   ],
+   "tiers": [
+    {
+     "colors": [
+      "gray"
+     ],
+     "text": "Warrior in Training"
+    },
+    {
+     "colors": [
+      "light_purple"
+     ],
+     "text": "Savage"
+    },
+    {
+     "colors": [
+      "blue"
+     ],
+     "text": "Berserker"
+    },
+    {
+     "colors": [
+      "green"
+     ],
+     "text": "Duelist"
+    },
+    {
+     "colors": [
+      "red"
+     ],
+     "text": "Champion"
+    }
+   ]
+  }
+ },
+ "title_peaceful": {
+  "title": {
+   "text": "Peaceful",
+   "colors": [
+    "gray"
+   ],
+   "tiers": [
+    {
+     "colors": [
+      "gray"
+     ],
+     "text": "Peaceful"
+    },
+    {
+     "colors": [
+      "blue"
+     ],
+     "text": "Tranquil"
+    },
+    {
+     "colors": [
+      "green"
+     ],
+     "text": "Pacifist"
+    }
+   ]
+  }
+ },
+ "title_survivor": {
+  "title": {
+   "text": "Survivor",
+   "colors": [
+    "gray"
+   ],
+   "tiers": [
+    {
+     "colors": [
+      "gray"
+     ],
+     "text": "Survivor"
+    },
+    {
+     "colors": [
+      "blue"
+     ],
+     "text": "Endurer"
+    },
+    {
+     "colors": [
+      "red"
+     ],
+     "text": "Unkillable"
+    }
+   ]
+  }
+ },
+ "title_lucky": {
+  "title": {
+   "text": "Lucky",
+   "colors": [
+    "gray"
+   ],
+   "tiers": [
+    {
+     "colors": [
+      "gray"
+     ],
+     "text": "Lucky"
+    },
+    {
+     "colors": [
+      "light_purple"
+     ],
+     "text": "Charmed"
+    },
+    {
+     "colors": [
+      "blue"
+     ],
+     "text": "Fortune Favored"
+    },
+    {
+     "colors": [
+      "green"
+     ],
+     "text": "Golden"
+    },
+    {
+     "colors": [
+      "gold"
+     ],
+     "text": "Hashtag Blessed"
+    }
+   ]
+  }
+ },
+ "title_unlucky": {
+  "title": {
+   "text": "Unlucky",
+   "colors": [
+    "gray"
+   ],
+   "tiers": [
+    {
+     "colors": [
+      "gray"
+     ],
+     "text": "Unlucky"
+    },
+    {
+     "colors": [
+      "light_purple"
+     ],
+     "text": "Cursed"
+    },
+    {
+     "colors": [
+      "blue"
+     ],
+     "text": "Accident Prone"
+    },
+    {
+     "colors": [
+      "green"
+     ],
+     "text": "Corroded"
+    },
+    {
+     "colors": [
+      "red"
+     ],
+     "text": "Things Don't Go My Way"
+    }
+   ]
+  }
+ },
+ "title_party_animal": {
+  "title": {
+   "text": "Party Animal",
+   "colors": [
+    "gray"
+   ],
+   "tiers": [
+    {
+     "colors": [
+      "gray"
+     ],
+     "text": "Party Animal"
+    },
+    {
+     "colors": [
+      "blue"
+     ],
+     "text": "Can't Stop Won't Stop"
+    },
+    {
+     "colors": [
+      "light_purple"
+     ],
+     "text": "Life is a Party"
+    }
+   ]
+  }
+ },
+ "title_holiday_cheer": {
+  "title": {
+   "text": "School's Out",
+   "colors": [
+    "gray"
+   ],
+   "tiers": [
+    {
+     "colors": [
+      "gray"
+     ],
+     "text": "School's Out"
+    },
+    {
+     "colors": [
+      "light_purple"
+     ],
+     "text": "Every Day's a Holiday"
+    },
+    {
+     "colors": [
+      "blue"
+     ],
+     "text": "I Party With Pumplings"
+    },
+    {
+     "colors": [
+      "green"
+     ],
+     "text": "Celebration Addict"
+    },
+    {
+     "colors": [
+      "red"
+     ],
+     "text": "Has Santa's Number"
+    }
+   ]
+  }
+ },
+ "title_sweet_tooth": {
+  "title": {
+   "text": "Sweet Tooth",
+   "colors": [
+    "gray"
+   ],
+   "tiers": [
+    {
+     "colors": [
+      "gray"
+     ],
+     "text": "Sweet Tooth"
+    },
+    {
+     "colors": [
+      "blue"
+     ],
+     "text": "Cavity Prone"
+    },
+    {
+     "colors": [
+      "light_purple"
+     ],
+     "text": "Candy Addict"
+    }
+   ]
+  }
+ },
+ "title_kit_collector": {
+  "title": {
+   "text": "Kit Collector",
+   "colors": [
+    "gray"
+   ],
+   "tiers": [
+    {
+     "colors": [
+      "gray"
+     ],
+     "text": "Kit Collector"
+    },
+    {
+     "colors": [
+      "blue"
+     ],
+     "text": "Kit Hoarder"
+    },
+    {
+     "colors": [
+      "green"
+     ],
+     "text": "I Have Too Many Kits"
+    }
+   ]
+  }
+ },
+ "title_tnt_visualizer": {
+  "title": {
+   "text": "TNT Visualizer",
+   "colors": [
+    "white",
+    "red"
+   ]
+  }
+ },
+ "title_you_lost_to_a_block_hunter": {
+  "title": {
+   "text": "You Lost to a Block Hunter",
+   "colors": [
+    "light_purple",
+    "aqua",
+    "red"
+   ]
+  }
+ },
+ "title_get_over_it": {
+  "title": {
+   "text": "Get Over It",
+   "colors": [
+    "dark_purple",
+    "red",
+    "blue"
+   ]
+  }
+ },
+ "title_piece_of_cake": {
+  "title": {
+   "text": "Piece of Cake",
+   "colors": [
+    "light_purple",
+    "red",
+    "white"
+   ]
+  }
+ },
+ "title_peoples_champ": {
+  "title": {
+   "text": "The People's Champion",
+   "colors": [
+    "yellow",
+    "red",
+    "aqua"
+   ]
+  }
+ },
+ "title_graveyard_shift": {
+  "title": {
+   "text": "Graveyard Shift",
+   "colors": [
+    "gray",
+    "dark_red",
+    "red"
+   ]
+  }
+ },
+ "title_spray_and_pray": {
+  "title": {
+   "text": "Spray and Pray",
+   "colors": [
+    "gray",
+    "gold",
+    "blue"
+   ]
+  }
+ },
+ "title_short_attention_span": {
+  "title": {
+   "text": "Short Attention Span",
+   "colors": [
+    "light_purple",
+    "aqua",
+    "green"
+   ]
+  }
+ },
+ "title_one_and_only": {
+  "title": {
+   "text": "One and Only",
+   "colors": [
+    "dark_purple",
+    "gold",
+    "green"
+   ]
+  }
+ },
+ "title_in_my_element": {
+  "title": {
+   "text": "In My Element",
+   "colors": [
+    "yellow",
+    "blue",
+    "aqua"
+   ]
+  }
+ },
+ "title_ctrl_c_ctrl_v": {
+  "title": {
+   "text": "Ctrl + C / Ctrl + V",
+   "colors": [
+    "white",
+    "dark_aqua",
+    "gold"
+   ]
+  }
+ },
+ "title_new_mob_new_tricks": {
+  "title": {
+   "text": "New Mob New Tricks",
+   "colors": [
+    "blue",
+    "aqua",
+    "dark_green"
+   ]
+  }
+ },
+ "title_final_tribute": {
+  "title": {
+   "text": "The Final Tribute",
+   "colors": [
+    "gold",
+    "dark_green",
+    "dark_red"
+   ]
+  }
+ },
+ "title_borderline_obsessive": {
+  "title": {
+   "text": "Borderline Obsessive",
+   "colors": [
+    "dark_aqua",
+    "red",
+    "aqua"
+   ]
+  }
+ },
+ "title_going_ham": {
+  "title": {
+   "text": "Going Ham",
+   "colors": [
+    "gold",
+    "light_purple",
+    "dark_purple"
+   ]
+  }
+ },
+ "title_short_fuse": {
+  "title": {
+   "text": "Short Fuse",
+   "colors": [
+    "gold",
+    "yellow",
+    "red"
+   ]
+  }
+ },
+ "title_never_skips_cardio": {
+  "title": {
+   "text": "Never Skips Cardio",
+   "colors": [
+    "white",
+    "gray",
+    "dark_gray"
+   ]
+  }
+ },
+ "title_bird_and_plane": {
+  "title": {
+   "text": "It's a Bird, It's a Plane",
+   "colors": [
+    "gray",
+    "light_purple",
+    "green"
+   ]
+  }
+ },
+ "title_escape_artist": {
+  "title": {
+   "text": "Escape Artist",
+   "colors": [
+    "dark_purple",
+    "light_purple"
+   ]
+  }
+ },
+ "title_apex_predator": {
+  "title": {
+   "text": "Apex Predator",
+   "colors": [
+    "yellow",
+    "green",
+    "dark_green"
+   ]
+  }
+ },
+ "title_1v1_me_bro": {
+  "title": {
+   "text": "1v1 Me Bro",
+   "colors": [
+    "white",
+    "red",
+    "dark_red"
+   ]
+  }
+ },
+ "title_blink_and_miss_it": {
+  "title": {
+   "text": "Blink And You'll Miss It",
+   "colors": [
+    "gold",
+    "yellow",
+    "light_purple"
+   ]
+  }
+ },
+ "title_all_over_the_place": {
+  "title": {
+   "text": "All Over The Place",
+   "colors": [
+    "white",
+    "aqua",
+    "dark_red"
+   ]
+  }
+ },
+ "title_levels_to_this": {
+  "title": {
+   "text": "There's Levels To This",
+   "colors": [
+    "dark_purple",
+    "light_purple",
+    "gray"
+   ]
+  }
+ },
+ "title_baaad_to_the_bone": {
+  "title": {
+   "text": "Baaa-d To The Bone",
+   "colors": [
+    "red",
+    "green",
+    "yellow"
+   ]
+  }
+ },
+ "title_long_story_short": {
+  "title": {
+   "text": "Long Story Short",
+   "colors": [
+    "dark_green",
+    "green",
+    "yellow"
+   ]
+  }
+ },
+ "title_hiding_in_plain_sight": {
+  "title": {
+   "text": "Hiding In Plain Sight",
+   "colors": [
+    "gold",
+    "dark_red",
+    "dark_purple"
+   ]
+  }
+ },
+ "title_i_know_ball": {
+  "title": {
+   "text": "I Know Ball",
+   "colors": [
+    "blue",
+    "aqua",
+    "red"
+   ]
+  }
+ },
+ "title_watch_your_step": {
+  "title": {
+   "text": "Watch Your Step",
+   "colors": [
+    "white",
+    "red",
+    "dark_green"
+   ]
+  }
+ },
+ "title_pumpkin_slayer": {
+  "title": {
+   "text": "Pumpkin Slayer",
+   "colors": [
+    "dark_purple",
+    "gold",
+    "green"
+   ]
+  }
+ },
+ "title_santas_favorite": {
+  "title": {
+   "text": "Santa's Favorite",
+   "colors": [
+    "red"
+   ]
+  }
+ },
+ "title_head_chef": {
+  "title": {
+   "text": "Head Chef",
+   "colors": [
+    "gold",
+    "white",
+    "red"
+   ]
+  }
+ },
+ "title_lobby_explorer": {
+  "title": {
+   "text": "Lobby Explorer",
+   "colors": [
+    "gold"
+   ]
+  }
+ },
+ "title_paradise_city": {
+  "title": {
+   "text": "Paradise City",
+   "colors": [
+    "yellow",
+    "aqua",
+    "green"
+   ]
+  }
+ },
+ "title_wanted_dead_or_alive": {
+  "title": {
+   "text": "WANTED: Dead or Alive",
+   "colors": [
+    "dark_red",
+    "gold",
+    "white"
+   ]
+  }
+ },
+ "title_the_legendary": {
+  "title": {
+   "text": "The Legendary",
+   "colors": [
+    "dark_red",
+    "gold",
+    "yellow"
+   ]
+  }
+ },
+ "title_the_unchained": {
+  "title": {
+   "text": "The Unchained",
+   "colors": [
+    "gray",
+    "aqua",
+    "white"
+   ]
+  }
+ },
+ "pet_pig": {
+  "icon": "minecraft:pig_spawn_egg",
+  "entity": "minecraft:pig"
+ },
+ "pet_sheep": {
+  "icon": "minecraft:sheep_spawn_egg",
+  "entity": "minecraft:sheep"
+ },
+ "pet_cow": {
+  "icon": "minecraft:cow_spawn_egg",
+  "entity": "minecraft:cow"
+ },
+ "pet_chicken": {
+  "icon": "minecraft:chicken_spawn_egg",
+  "entity": "minecraft:chicken"
+ },
+ "pet_wolf": {
+  "icon": "minecraft:wolf_spawn_egg",
+  "entity": "minecraft:wolf"
+ },
+ "pet_ocelot": {
+  "icon": "minecraft:ocelot_spawn_egg",
+  "entity": "minecraft:ocelot"
+ },
+ "pet_mushroom_cow": {
+  "icon": "minecraft:mooshroom_spawn_egg",
+  "entity": "minecraft:mooshroom"
+ },
+ "pet_wither": {
+  "icon": "minecraft:wither_skeleton_skull",
+  "entity": "minecraft:wither"
+ },
+ "pet_skeleton": {
+  "icon": "minecraft:skeleton_spawn_egg",
+  "entity": "minecraft:guardian"
+ },
+ "pet_rabbit": {
+  "icon": "minecraft:rabbit_spawn_egg",
+  "description": [
+   "They're so cute - until a pack of them chases down your family and eats them."
+  ],
+  "entity": "minecraft:chicken"
+ },
+ "pet_black_cat": {
+  "icon": "minecraft:enderman_spawn_egg",
+  "description": [
+   "Probably not a good idea to use on Friday the 13th..."
+  ],
+  "entity": "minecraft:cat",
+  "variant": "cat type black"
+ },
+ "pet_elf_helper": {
+  "icon": "minecraft:emerald",
+  "description": [
+   "A little elf who follows you",
+   "around, wrapping gifts and tossing",
+   "them to anyone nearby."
+  ],
+  "entity": "minecraft:villager",
+  "variant": "villager type snow, villager profession none, custom model elf_helper"
+ },
+ "pet_present_pal": {
+  "icon": "minecraft:lime_shulker_box",
+  "description": [
+   "A walking present that follows you",
+   "and pops open in a shower of",
+   "confetti when you stand still."
+  ],
+  "entity": "minecraft:zombie",
+  "variant": "custom model present_pal"
+ },
+ "pet_bat": {
+  "icon": "minecraft:bat_spawn_egg",
+  "description": [
+   "Aww, he's so cute!"
+  ],
+  "entity": "minecraft:bat"
+ },
+ "pet_hype_cart": {
+  "icon": "minecraft:chest_minecart",
+  "description": [
+   "Your own Hype Cart, following you",
+   "everywhere. Every 100 carts you break",
+   "stacks another on top, up to seven."
+  ],
+  "entity": "minecraft:chest_minecart"
+ },
+ "pet_creaking": {
+  "icon": "minecraft:player_head",
+  "description": [
+   "It stalks you from the treeline",
+   "and freezes the moment you",
+   "turn around to look at it."
+  ],
+  "skull": "http://textures.minecraft.net/texture/aef009d86fcc420361a68cbb8bfa85a7422bfe9e2f306247be1e1b5d20fc52b1",
+  "entity": "minecraft:zombie",
+  "variant": "invisible body"
+ }
+}

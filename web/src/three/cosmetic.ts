@@ -2,13 +2,15 @@ import * as THREE from "three";
 import type { Cosmetic, Visual } from "../catalog";
 import { assetIndex, blockFaces, blockMesh, entityModel, itemMesh, loadImage, material, pixelTexture, skullMesh, skinUrl } from "./assets";
 import { buildGeo, type GeoModel } from "./geo";
-import { particleEffect, type Shape } from "./particles";
+import { particleEffect, pixelArtEffect, type Effect, type Shape } from "./particles";
 
 export interface Built {
   object: THREE.Object3D;
   update(t: number, dt: number): void;
   /** True when the scene keeps moving (particles), so stills should advance time first. */
   animated: boolean;
+  /** Look from behind: wings, capes and tails are on the player's back. */
+  fromBehind?: boolean;
 }
 
 export const CHAT_COLORS: Record<string, string> = {
@@ -55,6 +57,14 @@ async function iconObject(icon: string | undefined, tint?: string): Promise<THRE
   const id = strip(icon);
   if (!id || id === "air") return null;
   const { java } = await assetIndex();
+  if (id.endsWith("_carpet")) {
+    const wool = await blockFaces(id.replace("_carpet", "_wool"));
+    if (wool) {
+      const slab = await blockMesh(wool);
+      slab.scale.set(2, 0.12, 2.6);
+      return slab;
+    }
+  }
   if (java.has(`item/${id}`)) return itemMesh(`item/${id}`, tint);
   const faces = await blockFaces(id);
   if (faces) return blockMesh(faces);
@@ -128,7 +138,8 @@ async function costume(visual: Visual): Promise<THREE.Object3D | null> {
   const path = leggings ? "entity/equipment/humanoid_leggings/leather" : "entity/equipment/humanoid/leather";
   const tex = await tintedTexture(path, armor.color ?? "#a06540", leggings ? "entity/equipment/humanoid_leggings/leather_overlay" : "entity/equipment/humanoid/leather_overlay");
   const bones = ARMOR_CUBES[armor.slot] ?? ARMOR_CUBES.chestplate;
-  body.add(buildGeo({ w: 64, h: 32, bones }, material(tex)));
+  // The mannequin's inner group carries the turn to face the camera; armour rides on it.
+  body.children[0].add(buildGeo({ w: 64, h: 32, bones }, material(tex)));
   return body;
 }
 
@@ -215,6 +226,8 @@ function particleShape(item: Cosmetic, visual: Visual): Shape {
     if (s.includes("halo") || s.includes("ring") || s.includes("crown")) return "halo";
     if (s.includes("helix") || s.includes("spiral")) return "helix";
     if (s.includes("cloud")) return "cloud";
+    if (s.includes("jetpack")) return "fountain";
+    if (s === "trail" || s === "burst" || s === "aura") return s;
   }
   switch (item.category) {
     case "GADGET_ARROW_TRAIL":
@@ -229,9 +242,41 @@ function particleShape(item: Cosmetic, visual: Visual): Shape {
   }
 }
 
+/** Effects that throw items instead of particles (bone piles, shattered shields). */
+async function itemBurst(items: string[]): Promise<Effect> {
+  const group = new THREE.Group();
+  const pieces = (
+    await Promise.all(Array.from({ length: 10 }, (_, i) => iconObject(items[i % items.length])))
+  ).filter((o): o is THREE.Object3D => o !== null);
+  const dirs = pieces.map((_, i) => {
+    const a = (i / pieces.length) * Math.PI * 2;
+    return new THREE.Vector3(Math.cos(a) * 1.2, 3 + (i % 3) * 0.6, Math.sin(a) * 1.2);
+  });
+  pieces.forEach((p) => {
+    p.scale.setScalar(0.35);
+    group.add(p);
+  });
+  return {
+    object: group,
+    update(t) {
+      const k = t % 2.4;
+      pieces.forEach((p, i) => {
+        const d = dirs[i];
+        const y = Math.max(0.1, 1 + d.y * k - 4.9 * k * k);
+        p.position.set(d.x * k, y, d.z * k);
+        p.rotation.set(k * 3 + i, k * 2, 0);
+      });
+    },
+  };
+}
+
 async function withParticles(base: THREE.Object3D, item: Cosmetic, visual: Visual): Promise<Built> {
   const shape = particleShape(item, visual);
-  const effect = await particleEffect(visual.particles ?? [], shape, visual.dust);
+  const effect: Effect = visual.image
+    ? pixelArtEffect(visual.image, visual.shape ?? "cape")
+    : visual.particles?.length
+      ? await particleEffect(visual.particles, shape, visual.dust)
+      : await itemBurst(visual.items ?? []);
   const group = new THREE.Group();
   group.add(base, effect.object);
   if (shape === "trail") {
@@ -253,7 +298,8 @@ async function withParticles(base: THREE.Object3D, item: Cosmetic, visual: Visua
       };
     }
   }
-  return { object: group, animated: true, update: effect.update };
+  const onBack = !!visual.image || shape === "wings" || /cape|tail|jetpack/.test(visual.shape ?? "");
+  return { object: group, animated: true, update: effect.update, fromBehind: onBack };
 }
 
 /** Builds the 3D scene for one cosmetic. Always resolves; unknown visuals fall back to a tag. */
@@ -265,6 +311,21 @@ export async function buildCosmetic(item: Cosmetic): Promise<Built> {
       case "PET":
       case "GADGET_MOUNT": {
         if (visual.skin) return still(await mannequin(visual.skin));
+        const variant = visual.variant?.toLowerCase() ?? "";
+        if (visual.skull && variant.includes("invisible")) return still(await skullMesh(visual.skull));
+        if (variant.includes("custom model")) {
+          // Mineplex draws these with its own resource pack; show the head it wears instead.
+          if (visual.skull) {
+            const body = await mannequin();
+            const head = await skullMesh(visual.skull);
+            head.scale.setScalar(1.1);
+            head.position.y = 1.5 - 0.27;
+            body.add(head);
+            return still(body);
+          }
+          const icon = await iconObject(visual.icon);
+          if (icon) return still(fit(icon, 1.2));
+        }
         if (visual.entity) {
           const mob = await entityObject(visual.entity, visual.variant);
           if (mob) return still(fit(mob, 2));
@@ -281,17 +342,17 @@ export async function buildCosmetic(item: Cosmetic): Promise<Built> {
         if (!obj && visual.skull) obj = await skullMesh(visual.skull);
         if (!obj) obj = await iconObject(visual.block ?? visual.icon);
         if (obj) {
-          const balloon = fit(obj, 1);
-          balloon.position.y = 1.4;
-          const lead = new THREE.Mesh(new THREE.BoxGeometry(0.03, 1.4, 0.03), new THREE.MeshLambertMaterial({ color: "#5b4632" }));
-          lead.position.y = 0.7;
+          const balloon = fit(obj, 1.3);
+          balloon.position.y = 1.1;
+          const lead = new THREE.Mesh(new THREE.BoxGeometry(0.03, 1.1, 0.03), new THREE.MeshLambertMaterial({ color: "#5b4632" }));
+          lead.position.y = 0.55;
           const group = new THREE.Group();
           group.add(balloon, lead);
           return {
             object: group,
             animated: true,
             update(t) {
-              balloon.position.y = 1.4 + Math.sin(t * 1.6) * 0.06;
+              balloon.position.y = 1.1 + Math.sin(t * 1.6) * 0.06;
               balloon.rotation.y = Math.sin(t * 0.7) * 0.25;
             },
           };
@@ -316,7 +377,9 @@ export async function buildCosmetic(item: Cosmetic): Promise<Built> {
       case "GADGET_DOUBLE_JUMP":
       case "GADGET_DEATH":
       case "GADGET_WIN_EFFECT": {
-        if (visual.particles?.length || visual.shape) return withParticles(await mannequin(), item, visual);
+        if (visual.particles?.length || visual.image || visual.items?.length) {
+          return withParticles(await mannequin(), item, visual);
+        }
         break;
       }
       case "TITLE":

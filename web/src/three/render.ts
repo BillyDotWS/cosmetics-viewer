@@ -13,14 +13,14 @@ export function lights(scene: THREE.Scene) {
 }
 
 /** Points the camera at an object's bounding box from a three-quarter front view. */
-export function frame(camera: THREE.PerspectiveCamera, object: THREE.Object3D, target: THREE.Vector3, distanceScale = 1) {
+export function frame(camera: THREE.PerspectiveCamera, object: THREE.Object3D, target: THREE.Vector3, distanceScale = 1, fromBehind = false) {
   const box = new THREE.Box3().setFromObject(object);
   if (box.isEmpty()) box.set(new THREE.Vector3(-1, 0, -1), new THREE.Vector3(1, 2, 1));
   const size = box.getSize(new THREE.Vector3());
   box.getCenter(target);
   const radius = Math.max(size.x, size.y, size.z, 0.8) * 0.62;
   const dist = (radius / Math.tan((camera.fov * Math.PI) / 360)) * 1.12 * distanceScale;
-  const dir = new THREE.Vector3(0.62, 0.32, 1).normalize();
+  const dir = new THREE.Vector3(0.62, 0.32, fromBehind ? -1 : 1).normalize();
   camera.position.copy(target).addScaledVector(dir, dist);
   camera.near = dist / 50;
   camera.far = dist * 20;
@@ -65,7 +65,7 @@ async function renderStill(item: Cosmetic): Promise<string> {
   scene.userData.camera = camera;
   if (built.animated) for (let i = 0; i < 50; i++) built.update(1 + i / 30, 1 / 30);
   const target = new THREE.Vector3();
-  frame(camera, built.object, target);
+  frame(camera, built.object, target, 1, built.fromBehind);
   built.update(2.6, 0);
   const r = getRenderer();
   r.setClearColor(0x000000, 0);

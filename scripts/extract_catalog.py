@@ -118,7 +118,7 @@ def unlock_source(expr: str | None) -> str | None:
 
 def main() -> None:
     common = Path(sys.argv[1])
-    icons = json.loads(Path(sys.argv[2]).read_text()) if len(sys.argv) > 2 else {}
+    icons = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")) if len(sys.argv) > 2 else {}
     pkg = common / PKG
 
     cat_src = strip_comments((pkg / "CosmeticCategory.java").read_text(encoding="utf-8"))

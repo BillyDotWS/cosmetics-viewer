@@ -25,7 +25,7 @@ OUT = Path(__file__).resolve().parent.parent / "web" / "public" / "mc"
 MANIFEST = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
 BEDROCK_ZIP = "https://codeload.github.com/Mojang/bedrock-samples/zip/refs/heads/main"
 JAVA_DIRS = ("item/", "block/", "entity/", "particle/", "misc/")
-BEDROCK_DIRS = ("resource_pack/models/entity/", "resource_pack/entity/", "resource_pack/textures/entity/")
+BEDROCK_DIRS = ("resource_pack/animations/", "resource_pack/models/mobs.json", "resource_pack/models/entity/", "resource_pack/entity/", "resource_pack/textures/entity/")
 
 
 def fetch(url: str) -> bytes:
@@ -79,10 +79,25 @@ def read_json(path: Path):
     return json.loads(text)
 
 
-def geometry_index(models: Path) -> dict[str, dict]:
-    """Every geometry definition by id, with `parent` set for old-style inheritance."""
+def cube_count(geo: dict) -> int:
+    return sum(len(b.get("cubes", [])) for b in geo["bones"])
+
+
+def geometry_index(models: Path, *extra: Path) -> dict[str, dict]:
+    """Every geometry definition by id, with `parent` set for old-style inheritance.
+
+    Some ids are defined in more than one file (an armour or attachment file reusing the
+    mob's id); the fullest definition wins.
+    """
     found: dict[str, dict] = {}
-    for f in sorted(models.glob("*.json")):
+
+    def keep(name: str, geo: dict) -> None:
+        if name not in found or cube_count(geo) > cube_count(found[name]):
+            found[name] = geo
+
+    for f in [*extra, *sorted(models.glob("*.json"))]:
+        if not f.exists():
+            continue
         try:
             data = read_json(f)
         except ValueError:
@@ -90,20 +105,20 @@ def geometry_index(models: Path) -> dict[str, dict]:
         for key, value in data.items():
             if key.startswith("geometry.") and isinstance(value, dict):
                 name, _, parent = key.partition(":")
-                found[name] = {
+                keep(name, {
                     "parent": parent or None,
                     "w": value.get("texturewidth", 64),
                     "h": value.get("textureheight", 64),
                     "bones": value.get("bones", []),
-                }
+                })
         for value in data.get("minecraft:geometry", []):
             desc = value.get("description", {})
-            found[desc.get("identifier")] = {
+            keep(desc.get("identifier"), {
                 "parent": None,
                 "w": desc.get("texture_width", 64),
                 "h": desc.get("texture_height", 64),
                 "bones": value.get("bones", []),
-            }
+            })
     return found
 
 
@@ -164,14 +179,53 @@ def tga_to_png(data: bytes) -> bytes:
     return signature + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(b"".join(rows), 9)) + chunk(b"IEND", b"")
 
 
+def pose_value(value, this: float) -> float | None:
+    """A static Molang rotation: a number, or arithmetic on `this` (the bone's own rotation)."""
+    if isinstance(value, (int, float)):
+        return float(value)
+    expr = str(value).lower().replace("this", f"({this})")
+    if not re.fullmatch(r"[0-9.+\-*/() ]+", expr):
+        return None
+    try:
+        return float(eval(expr, {"__builtins__": {}}))
+    except (SyntaxError, ZeroDivisionError, TypeError):
+        return None
+
+
+def setup_poses(animations: Path) -> dict[str, dict[str, list]]:
+    """Static bone rotations from every animation, by animation id.
+
+    Old quadruped models stand their body upright and rely on a "setup" animation to
+    lay it flat; without it a pig renders as a pig-shaped tower.
+    """
+    poses: dict[str, dict[str, list]] = {}
+    for f in sorted(animations.glob("*.json")):
+        try:
+            data = read_json(f)
+        except ValueError:
+            continue
+        for anim_id, anim in data.get("animations", {}).items():
+            bones = {}
+            for bone, channels in anim.get("bones", {}).items():
+                rot = channels.get("rotation") if isinstance(channels, dict) else None
+                if isinstance(rot, list) and len(rot) == 3:
+                    bones[bone] = rot
+            if bones:
+                poses[anim_id] = bones
+    return poses
+
+
 def entities() -> None:
     """One JSON per entity: resolved bones plus a PNG texture, ready for the viewer."""
     src = OUT / "bedrock"
     dest = OUT / "entities"
     dest.mkdir(parents=True, exist_ok=True)
-    index = geometry_index(src / "models" / "entity")
+    index = geometry_index(src / "models" / "entity", src / "models" / "mobs.json")
+    poses = setup_poses(src / "animations")
     written = []
-    for f in sorted((src / "entity").glob("*.json")):
+    # Variant files (pig.v1.0.entity.json) share the id; read them first so the main one wins.
+    files = sorted((src / "entity").glob("*.json"), key=lambda f: (f.name.count("."), f.name), reverse=True)
+    for f in files:
         try:
             desc = read_json(f)["minecraft:client_entity"]["description"]
         except (ValueError, KeyError):
@@ -195,7 +249,18 @@ def entities() -> None:
         else:
             continue
         (dest / f"{name}.png").write_bytes(png)
-        model = {"w": geo["w"], "h": geo["h"], "bones": geo["bones"]}
+        bones = [dict(b) for b in geo["bones"]]
+        setup = poses.get(desc.get("animations", {}).get("setup", ""), {})
+        for bone in bones:
+            pose = setup.get(bone["name"])
+            if not pose:
+                continue
+            # `this` is the bone's own rotation; the bind pose stays as it is.
+            base = bone.get("rotation") or [0, 0, 0]
+            values = [pose_value(pose[i], base[i]) for i in range(3)]
+            if all(v is not None for v in values):
+                bone["rotation"] = [base[i] + values[i] for i in range(3)]
+        model = {"w": geo["w"], "h": geo["h"], "bones": bones}
         (dest / f"{name}.json").write_text(json.dumps(model, separators=(",", ":")))
         written.append(name)
     shutil.rmtree(src)

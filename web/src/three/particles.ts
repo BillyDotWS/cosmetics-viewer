@@ -56,6 +56,8 @@ const SPRITES: Record<string, { tex: string; tint?: string; size?: number }> = {
   composter: { tex: "glint", tint: "#6bb04a" },
   electric_spark: { tex: "glitter_2", tint: "#fffbe6" },
   scrape: { tex: "glow", tint: "#7fe0d0" },
+  wax_off: { tex: "glow", tint: "#fffbe6" },
+  dust_color_transition: { tex: "generic_1", tint: "#ff3333", size: 0.7 },
 };
 
 export type Shape = "aura" | "wings" | "halo" | "helix" | "cloud" | "trail" | "burst" | "fountain" | "rain";
@@ -68,7 +70,7 @@ interface Particle {
   color: THREE.Color;
 }
 
-const MAX = 260;
+const MAX = 900;
 
 class Stream {
   readonly points: THREE.Points;
@@ -87,7 +89,7 @@ class Stream {
     geo.setDrawRange(0, 0);
     const mat = new THREE.PointsMaterial({
       map: tex,
-      size: 0.16 * size,
+      size: 0.26 * size,
       vertexColors: true,
       transparent: true,
       alphaTest: 0.2,
@@ -132,6 +134,18 @@ const WING = [
   [0.45, 0.2], [0.6, 0.3], [0.72, 0.35], [0.6, 0.1], [0.45, 0.02],
 ];
 
+// The outline above, filled in between neighbouring points so the wing reads as a shape.
+const WING_DOTS: Array<[number, number]> = (() => {
+  const out: Array<[number, number]> = [];
+  const join = (a: number[], b: number[]) => {
+    for (let k = 0; k < 4; k++) out.push([a[0] + ((b[0] - a[0]) * k) / 4, a[1] + ((b[1] - a[1]) * k) / 4]);
+  };
+  for (let i = 0; i < 12; i++) join(WING[i], WING[i + 1]);
+  for (let i = 13; i < WING.length - 1; i++) join(WING[i], WING[i + 1]);
+  for (let i = 1; i < 12; i += 2) join(WING[i], WING[13 + (i % 5)]);
+  return out;
+})();
+
 /**
  * A looping particle effect. `anchor` is the point the shape is centred on (the mannequin's
  * chest for auras, its feet for leaps).
@@ -143,9 +157,10 @@ export async function particleEffect(ids: string[], shape: Shape, dust: string[]
     kinds.slice(0, 4).map(async (id, i) => {
       const sprite = SPRITES[id] ?? SPRITES.dust;
       const tex = pixelTexture(await loadImage(`/mc/java/particle/${sprite.tex}.png`));
-      const tint = (id === "dust" || id === "redstone") && dust[i % Math.max(1, dust.length)] ? dust[i % dust.length] : sprite.tint;
+      const tint = (id === "dust" || id === "redstone" || id === "dust_color_transition") && dust[i % Math.max(1, dust.length)] ? dust[i % dust.length] : sprite.tint;
       const falls = ["dripping_water", "falling_water", "dripping_lava", "lava", "splash", "block", "item"].includes(id);
-      const stream = new Stream(tex, new THREE.Color(tint ?? "#ffffff"), sprite.size ?? 1, falls ? 6 : 0);
+      const scale = (sprite.size ?? 1) * (shape === "wings" ? 1.5 : 1);
+      const stream = new Stream(tex, new THREE.Color(tint ?? "#ffffff"), scale, falls ? 6 : 0);
       group.add(stream.points);
       return stream;
     }),
@@ -159,15 +174,16 @@ export async function particleEffect(ids: string[], shape: Shape, dust: string[]
   const emit = (t: number) => {
     streams.forEach((s, i) => {
       const rate = streams.length > 1 ? 1 / streams.length : 1;
-      if (Math.random() > rate * 1.4) return;
+      if (shape !== "wings" && Math.random() > rate * 1.4) return;
       switch (shape) {
         case "wings": {
           const flap = Math.sin(t * 2.4) * 0.12;
-          for (const [wx, wy] of WING) {
+          for (const [wx, wy] of WING_DOTS) {
+            if (Math.random() > rate * 0.5) continue;
             for (const side of [-1, 1]) {
               p.set(side * wx * (1 + flap), 1.25 + wy, -0.32 - wx * 0.18 * (1 + flap));
               const tint = dust.length > 1 ? new THREE.Color(dust[(i + (wy > 0.3 ? 1 : 0)) % dust.length]) : undefined;
-              s.spawn(p, v.set(0, 0, 0), 0.12, tint);
+              s.spawn(p, v.set(0, 0, 0), 0.3, tint);
             }
           }
           break;
@@ -234,6 +250,58 @@ export async function particleEffect(ids: string[], shape: Shape, dust: string[]
         emit(t);
       }
       streams.forEach((s) => s.update(dt));
+    },
+  };
+}
+
+/**
+ * Pixel-art particle cosmetics (picture wings, capes, tails): Mineplex draws a grid of coloured
+ * dust. Each cell becomes a small square behind the player; wings are mirrored and flap.
+ */
+export function pixelArtEffect(grid: Array<Array<string | null>>, shape: string): Effect {
+  const rows = grid.length;
+  const cols = Math.max(...grid.map((r) => r.length));
+  const cell = 0.07;
+  const cells: Array<{ x: number; y: number; color: string }> = [];
+  grid.forEach((row, y) => row.forEach((color, x) => color && cells.push({ x, y, color })));
+
+  const wings = shape.includes("wing");
+  const geo = new THREE.PlaneGeometry(cell * 0.92, cell * 0.92);
+  const mat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
+  const group = new THREE.Group();
+  const m = new THREE.Matrix4();
+  const color = new THREE.Color();
+
+  // Wings get two mirrored halves hinged at the spine; capes and tails one centred sheet.
+  const halves = (wings ? [1, -1] : [1]).map((mirror) => {
+    const half = new THREE.Group();
+    const im = new THREE.InstancedMesh(geo, mat, cells.length);
+    cells.forEach((c, i) => {
+      const x = wings ? (c.x + 0.5) * cell * mirror : (c.x - cols / 2 + 0.5) * cell;
+      m.makeTranslation(x, -(c.y + 0.5) * cell, 0);
+      im.setMatrixAt(i, m);
+      im.setColorAt(i, color.set(c.color));
+    });
+    half.add(im);
+    group.add(half);
+    return half;
+  });
+
+  const top = shape.includes("tail") ? 0.95 : 1.75;
+  halves.forEach((h, side) => {
+    h.position.set(wings ? (side === 0 ? 0.1 : -0.1) : 0, top + (wings ? rows * cell * 0.35 : 0), -0.24);
+  });
+
+  return {
+    object: group,
+    update(t) {
+      if (wings) {
+        const flap = 0.35 + Math.sin(t * 2.2) * 0.25;
+        halves[0].rotation.y = -flap;
+        halves[1].rotation.y = flap;
+      } else {
+        group.rotation.x = 0.12 + Math.sin(t * 1.8) * 0.04;
+      }
     },
   };
 }

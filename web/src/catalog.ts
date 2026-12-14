@@ -12,7 +12,9 @@ export interface Visual {
   shape?: string;
   dust?: string[];
   armor?: { slot: string; material?: string; color?: string; set?: string };
-  title?: { text: string; colors?: string[] };
+  title?: { text: string; colors?: string[]; frames?: string[] };
+  image?: Array<Array<string | null>>;
+  items?: string[];
 }
 
 export interface Cosmetic {
