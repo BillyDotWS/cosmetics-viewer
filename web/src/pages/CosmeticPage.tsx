@@ -33,8 +33,9 @@ export function CosmeticPage({ catalog }: { catalog: Catalog }) {
       <main className="sheet notice">
         <h1>That cosmetic isn't in the catalogue</h1>
         <p>It may be unreleased, seasonal, or not shown by Mineplex.</p>
+        <Suggestions catalog={catalog} id={id} />
         <p>
-          <Link to="/">Back to the catalogue</Link>
+          <Link to="/">Browse all {fmt(catalog.cosmetics.length)} cosmetics</Link>
         </p>
       </main>
     );
@@ -63,9 +64,6 @@ export function CosmeticPage({ catalog }: { catalog: Catalog }) {
             <div className="mount large">
               <Stage item={item} />
             </div>
-            <figcaption>
-              Drag to turn it. Pinch, or hold Ctrl and scroll, to zoom.
-            </figcaption>
           </figure>
           <Neighbours catalog={catalog} item={item} />
         </div>
@@ -77,11 +75,7 @@ export function CosmeticPage({ catalog }: { catalog: Catalog }) {
           </p>
           <h1>{item.name}</h1>
           {description.length > 0 && (
-            <div className="lore">
-              {description.map((line, i) => (
-                <p key={`${i}-${line}`}>{line}</p>
-              ))}
-            </div>
+            <p className="lore">{description.map((l) => l.trim()).join(" ")}</p>
           )}
 
           <dl className="facts">
@@ -91,7 +85,7 @@ export function CosmeticPage({ catalog }: { catalog: Catalog }) {
                 {owners === undefined ? (
                   "Counting…"
                 ) : (
-                  <a href="#owners">{fmt(owners)}</a>
+                  <a className="plain" href="#owners">{fmt(owners)}</a>
                 )}
               </dd>
             </div>
@@ -116,6 +110,38 @@ export function CosmeticPage({ catalog }: { catalog: Catalog }) {
         </div>
       </div>
     </main>
+  );
+}
+
+/** Cosmetics whose id or name shares words with the address that wasn't found. */
+function Suggestions({ catalog, id }: { catalog: Catalog; id: string }) {
+  const words = id.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2);
+  const scored = catalog.cosmetics
+    .map((c) => {
+      const hay = `${c.id} ${c.name}`.toLowerCase();
+      return { c, score: words.filter((w) => hay.includes(w)).length };
+    })
+    .filter((s) => s.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 6)
+    .map((s) => s.c);
+  const picks = scored.length > 0 ? scored : catalog.cosmetics.slice(0, 6);
+  return (
+    <section className="neighbours" aria-labelledby="suggest-h">
+      <h2 id="suggest-h">{scored.length > 0 ? "Close matches" : "Start here"}</h2>
+      <ul>
+        {picks.map((c) => (
+          <li key={c.id} style={{ "--rarity": (RARITY[c.rarity] ?? RARITY.COMMON).ink } as React.CSSProperties}>
+            <Link to={`/c/${c.id}`}>
+              <span className="mount">
+                <Still item={c} />
+              </span>
+              <span className="space-name">{c.name}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -251,7 +277,6 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
   }, [id, page]);
 
   const pages = data ? Math.max(1, Math.ceil(data.total / data.perPage)) : 1;
-  const first = data && page === 1 ? data.entries[0] : undefined;
   const go = (p: number) => {
     setParams(p === 1 ? {} : { page: String(p) }, { replace: true });
     document.getElementById("owners")?.scrollIntoView({ block: "start" });
@@ -259,17 +284,11 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
 
   return (
     <section className="ledger" id="owners" aria-labelledby="owners-h">
-      <h2 id="owners-h">Who got it first</h2>
+      <h2 id="owners-h">Earliest on record</h2>
       <p className="ledger-sub">
         {total === 0
           ? "Nobody owns this yet."
-          : "Every owner, in the order they got it."}
-        {first && first.acquiredAt.slice(0, 10) === RECORDS_BEGIN && (
-          <>
-            {" "}
-            Mineplex's records begin on {date(first.acquiredAt)}.
-          </>
-        )}
+          : `Records begin ${date(`${RECORDS_BEGIN}T12:00:00Z`)}.`}
       </p>
       {failed && (
         <p className="empty">

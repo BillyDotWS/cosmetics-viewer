@@ -215,6 +215,32 @@ def setup_poses(animations: Path) -> dict[str, dict[str, list]]:
     return poses
 
 
+def drop_empty_cubes(bones: list[dict], png: bytes, w: int, h: int) -> None:
+    """Remove cubes whose whole texture area is transparent (unused overlay layers).
+
+    Drawn anyway, their edges pick up neighbouring texels and show as stray lines.
+    """
+    try:
+        from PIL import Image
+    except ImportError:
+        return
+    image = Image.open(io.BytesIO(png)).convert("RGBA")
+    sx, sy = image.width / w, image.height / h
+    for bone in bones:
+        kept = []
+        for cube in bone.get("cubes", []):
+            uv = cube.get("uv")
+            if isinstance(uv, list) and len(uv) == 2:
+                dx, dy, dz = (abs(v) for v in cube["size"])
+                box = (uv[0] * sx, uv[1] * sy, (uv[0] + 2 * (dz + dx)) * sx, (uv[1] + dz + dy) * sy)
+                box = tuple(int(round(v)) for v in box)
+                if box[2] > box[0] and box[3] > box[1] and image.crop(box).getextrema()[3][1] == 0:
+                    continue
+            kept.append(cube)
+        if "cubes" in bone:
+            bone["cubes"] = kept
+
+
 def entities() -> None:
     """One JSON per entity: resolved bones plus a PNG texture, ready for the viewer."""
     src = OUT / "bedrock"
@@ -260,6 +286,8 @@ def entities() -> None:
             values = [pose_value(pose[i], base[i]) for i in range(3)]
             if all(v is not None for v in values):
                 bone["rotation"] = [base[i] + values[i] for i in range(3)]
+        if name != "player":  # player skins are swapped in later and use the overlay layers
+            drop_empty_cubes(bones, png, geo["w"], geo["h"])
         model = {"w": geo["w"], "h": geo["h"], "bones": bones}
         (dest / f"{name}.json").write_text(json.dumps(model, separators=(",", ":")))
         written.append(name)

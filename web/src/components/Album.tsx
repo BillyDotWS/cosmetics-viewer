@@ -35,7 +35,7 @@ export function Album({ catalog, items, owned, ownedOnly }: AlbumProps) {
             <header className="page-head">
               <h2 id={`h-${group.key}`}>{group.label}</h2>
               <p className="page-count">
-                {have === null ? `${group.items.length} in the set` : `${have} of ${group.items.length}`}
+                {have === null ? group.items.length : `${have} of ${group.items.length}`}
               </p>
             </header>
             <ul className="spaces">

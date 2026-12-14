@@ -106,16 +106,12 @@ export function VaultPage({ catalog }: { catalog: Catalog }) {
           <div className="progress" aria-hidden="true">
             <span style={{ width: `${(player.owned.length / total) * 100}%` }} />
           </div>
-          {player.owned.some((o) => o.at.slice(0, 10) === RECORDS_BEGIN) && (
-            <p className="records-note">Mineplex's records begin on {date(`${RECORDS_BEGIN}T12:00:00Z`)}.</p>
-          )}
           <button
             type="button"
             className="quiet"
-            title={isMe ? "Remove the My vault link from the header" : "Adds a My vault link to the header"}
             onClick={() => setMe(isMe ? null : player.name)}
           >
-            {isMe ? "This isn't me" : "This is me"}
+            {isMe ? "Unpin from header" : "Pin as my vault"}
           </button>
           {latest.length > 0 && (
             <section className="latest" aria-labelledby="latest-h">
@@ -132,7 +128,7 @@ export function VaultPage({ catalog }: { catalog: Catalog }) {
                         </span>
                         <span className="latest-text">
                           <span className="space-name">{item.name}</span>
-                          <span className="space-meta">{ago(o.at)}</span>
+                          <span className="space-meta">{date(o.at)}</span>
                         </span>
                       </Link>
                     </li>

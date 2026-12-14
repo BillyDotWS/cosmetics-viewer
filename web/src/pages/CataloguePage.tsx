@@ -20,10 +20,10 @@ export function CataloguePage({ catalog }: { catalog: Catalog }) {
     <main className="sheet">
       <div className="hero">
         <div className="intro">
-          <h1>Every cosmetic on Mineplex, and how many players own it.</h1>
+          <h1>{fmt(catalog.cosmetics.length)} cosmetics, and who owns them</h1>
           <p>
-            {fmt(catalog.cosmetics.length)} cosmetics you can earn today. Open one to turn it around in 3D and see who had it
-            first<span className="wide-only">, or look up a player to see their collection</span>.
+            Every Mineplex cosmetic in 3D, with its owners in the order they got it
+            <span className="wide-only">. Look up a player to see their collection</span>.
             {catalog.countsUpdatedAt && <> Owner counts from {ago(catalog.countsUpdatedAt)}.</>}
           </p>
         </div>
@@ -33,7 +33,7 @@ export function CataloguePage({ catalog }: { catalog: Catalog }) {
               <Still item={rarest} />
             </span>
             <span className="showpiece-text">
-              <span className="showpiece-label">Featured morph</span>
+              <span className="showpiece-label">Rarest morph</span>
               <span className="space-name">{rarest.name}</span>
               <span className="space-meta">
                 <span className="rarity">{(RARITY[rarest.rarity] ?? RARITY.COMMON).label}</span>
