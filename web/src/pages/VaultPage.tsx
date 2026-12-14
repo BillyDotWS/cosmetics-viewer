@@ -187,8 +187,8 @@ function Chests({ name, byId }: { name: string; byId: Map<string, Catalog["cosme
     <section className="chests" aria-label="Chest openings">
       {entries.length === 0 && state === "end" && <p className="empty">{name} hasn't opened any treasure chests yet.</p>}
       <ol>
-        {entries.map((e, i) => (
-          <li key={i}>
+        {entries.map((e) => (
+          <li key={`${e.at}-${e.type}`}>
             <div className="chest-when">
               <strong>{chestName(e.type)}</strong>
               <span>{dateTime(e.at)}</span>

@@ -16,7 +16,7 @@ const catalogPath = process.env.CATALOG_PATH ?? "../data/catalog.json";
 const catalog = JSON.parse(readFileSync(catalogPath, "utf8")) as { cosmetics: CatalogItem[] };
 const known = new Map(catalog.cosmetics.map((c) => [c.id, c]));
 
-// ---- Owner counts: one request per cosmetic, refreshed in the background ----
+// Owner counts: one request per cosmetic, refreshed in the background.
 
 const COUNTS_EVERY_MS = 30 * 60_000;
 let counts = load<{ updatedAt: string | null; counts: Record<string, number> }>("counts.json", {
@@ -50,7 +50,7 @@ function scheduleCounts(): void {
   }, wait);
 }
 
-// ---- Player names: acquisition lists only carry UUIDs ----
+// Player names: acquisition lists only carry UUIDs.
 
 const NAME_TTL_MS = 3 * 24 * 3600_000;
 const names = load<Record<string, [string, number]>>("names.json", {});
@@ -83,7 +83,7 @@ async function nameOf(uuid: string): Promise<string | null> {
   }
 }
 
-// ---- Routes ----
+
 
 const app = new Hono();
 
@@ -193,7 +193,7 @@ app.get("/api/skin/:hash", async (c) => {
 
 app.get("/healthz", (c) => c.text("ok"));
 
-// ---- The built web app ----
+// The built web app.
 
 const webRoot = process.env.WEB_ROOT ?? "../web/dist";
 app.use("/assets/*", async (c, next) => {

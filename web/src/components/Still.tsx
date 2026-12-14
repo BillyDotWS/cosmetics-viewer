@@ -29,7 +29,7 @@ export function Still({ item }: { item: Cosmetic }) {
 
   return (
     <div className="still" ref={ref}>
-      {src && <img src={src} alt="" draggable={false} />}
+      {src && <img src={src} alt="" width={256} height={256} draggable={false} />}
     </div>
   );
 }

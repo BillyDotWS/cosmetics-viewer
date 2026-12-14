@@ -25,6 +25,7 @@ function PlayerSearch() {
       </label>
       <input
         id="player-search"
+        aria-label="Look up a player"
         value={name}
         onChange={(e) => setName(e.target.value)}
         placeholder="Look up a player"

@@ -28,7 +28,7 @@ export function frame(camera: THREE.PerspectiveCamera, object: THREE.Object3D, t
   camera.updateProjectionMatrix();
 }
 
-// ---- Stills for the album: one hidden renderer, a queue, a cache ----
+// Stills for the album: one hidden renderer, a queue, a cache.
 
 const SIZE = 256;
 let renderer: THREE.WebGLRenderer | null = null;

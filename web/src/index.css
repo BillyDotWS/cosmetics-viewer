@@ -124,7 +124,7 @@ td,
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Controls ---------- */
+/* Controls */
 
 button,
 input,
@@ -177,7 +177,7 @@ input::placeholder {
   color: #78837f;
 }
 
-/* ---------- Masthead ---------- */
+/* Masthead */
 
 .masthead {
   display: flex;
@@ -225,7 +225,7 @@ input::placeholder {
   width: 200px;
 }
 
-/* ---------- Sheet ---------- */
+/* Sheet */
 
 .sheet {
   max-width: 1320px;
@@ -267,7 +267,7 @@ input::placeholder {
   color: var(--ink-soft);
 }
 
-/* ---------- Filters ---------- */
+/* Filters */
 
 .filters {
   display: flex;
@@ -344,7 +344,7 @@ input::placeholder {
   accent-color: var(--mount);
 }
 
-/* ---------- Album ---------- */
+/* Album */
 
 .album {
   display: grid;
@@ -397,7 +397,8 @@ input::placeholder {
   aspect-ratio: 1;
   background: var(--mount);
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+  outline: 1px solid rgb(255 255 255 / 0.07);
+  outline-offset: -1px;
   margin-bottom: 6px;
   overflow: hidden;
 }
@@ -434,7 +435,8 @@ input::placeholder {
 }
 
 .space-link:hover .mount {
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07), 0 0 0 2px var(--rarity);
+  outline: 2px solid var(--rarity);
+  outline-offset: 0;
 }
 
 .space-link:hover .space-name {
@@ -475,11 +477,22 @@ input::placeholder {
   border-radius: 2px;
   background: var(--paper);
   color: var(--ink);
-  font-size: 0.6875rem;
+  font-size: var(--step--1);
   font-weight: 700;
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .mount,
+  .space-name,
+  button,
+  .chip {
+    transition:
+      outline-color 120ms ease-out,
+      color 120ms ease-out,
+      background-color 120ms ease-out,
+      border-color 120ms ease-out;
+  }
+
   .vault-album .space.filled .mount {
     animation: register 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
     animation-delay: calc(var(--i, 0) * 12ms);
@@ -493,7 +506,7 @@ input::placeholder {
   }
 }
 
-/* ---------- Cosmetic entry ---------- */
+/* Cosmetic entry */
 
 .crumbs {
   display: flex;
@@ -636,7 +649,7 @@ input::placeholder {
   color: var(--ink);
 }
 
-/* ---------- Ledger ---------- */
+/* Ledger */
 
 .ledger {
   margin-top: 72px;
@@ -712,7 +725,7 @@ th:last-child {
   }
 }
 
-/* ---------- Vault ---------- */
+/* Vault */
 
 .vault-head {
   display: grid;
@@ -847,7 +860,7 @@ th:last-child {
   border-top: 0;
 }
 
-/* ---------- Chests ---------- */
+/* Chests */
 
 .chests {
   padding-top: 24px;
@@ -905,7 +918,7 @@ th:last-child {
   margin-top: 24px;
 }
 
-/* ---------- Footer ---------- */
+/* Footer */
 
 .colophon {
   max-width: 1320px;
@@ -925,7 +938,7 @@ th:last-child {
   max-width: 72ch;
 }
 
-/* ---------- Small screens ---------- */
+/* Small screens */
 
 @media (max-width: 900px) {
   .entry-grid,

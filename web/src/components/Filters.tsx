@@ -33,6 +33,7 @@ export function Filters({ value, onChange, children }: { value: FilterState; onC
         <span className="visually-hidden">Search cosmetics</span>
         <input
           type="search"
+          aria-label="Search cosmetics"
           placeholder="Search cosmetics"
           value={value.query}
           onChange={(e) => onChange({ ...value, query: e.target.value })}

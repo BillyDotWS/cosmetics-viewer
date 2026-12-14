@@ -63,7 +63,7 @@ export function CosmeticPage({ catalog }: { catalog: Catalog }) {
           {description.length > 0 && (
             <div className="lore">
               {description.map((line, i) => (
-                <p key={i}>{line}</p>
+                <p key={`${i}-${line}`}>{line}</p>
               ))}
             </div>
           )}
@@ -125,7 +125,7 @@ function RankLookup({ id }: { id: string }) {
     >
       <label htmlFor="rank-name">When did a player get it?</label>
       <div className="lookup-row">
-        <input id="rank-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Player name" autoComplete="off" spellCheck={false} />
+        <input id="rank-name" aria-label="Player name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Player name" autoComplete="off" spellCheck={false} />
         <button type="submit">Check</button>
       </div>
       <p className="lookup-result" aria-live="polite">
