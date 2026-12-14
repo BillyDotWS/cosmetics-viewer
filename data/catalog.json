@@ -1,0 +1,4037 @@
+{
+ "categories": [
+  {
+   "key": "GADGET_ITEM",
+   "label": "Gadgets"
+  },
+  {
+   "key": "GADGET_MORPH",
+   "label": "Morphs"
+  },
+  {
+   "key": "GADGET_PARTICLE",
+   "label": "Particles"
+  },
+  {
+   "key": "GADGET_MUSIC_DISC",
+   "label": "Music Discs"
+  },
+  {
+   "key": "GADGET_COSTUME",
+   "label": "Costumes"
+  },
+  {
+   "key": "GADGET_DOUBLE_JUMP",
+   "label": "Leap Effects"
+  },
+  {
+   "key": "GADGET_ARROW_TRAIL",
+   "label": "Arrow Trails"
+  },
+  {
+   "key": "GADGET_DEATH",
+   "label": "Death Effects"
+  },
+  {
+   "key": "GADGET_HAT",
+   "label": "Hats"
+  },
+  {
+   "key": "GADGET_TAUNT",
+   "label": "Taunts"
+  },
+  {
+   "key": "GADGET_WIN_EFFECT",
+   "label": "Win Effects"
+  },
+  {
+   "key": "GADGET_BALLOON",
+   "label": "Balloons"
+  },
+  {
+   "key": "GADGET_KIT_SELECTOR",
+   "label": "Kit Selectors"
+  },
+  {
+   "key": "GADGET_FLAG",
+   "label": "Flags"
+  },
+  {
+   "key": "GADGET_MOUNT",
+   "label": "Mounts"
+  },
+  {
+   "key": "GADGET_WEAPON_NAME",
+   "label": "Weapon Names"
+  },
+  {
+   "key": "GADGET_LEVEL_PREFIX",
+   "label": "Level Prefixes"
+  },
+  {
+   "key": "GADGET_DIVINE_SYMBOL",
+   "label": "Divine Symbol"
+  },
+  {
+   "key": "GADGET_MISC",
+   "label": "Miscellaneous"
+  },
+  {
+   "key": "TITLE",
+   "label": "Titles"
+  },
+  {
+   "key": "PET",
+   "label": "Pets"
+  }
+ ],
+ "rarities": [
+  {
+   "key": "TRACKS",
+   "label": "Tracks",
+   "chatColor": "white"
+  },
+  {
+   "key": "COMMON",
+   "label": "Common",
+   "chatColor": "white"
+  },
+  {
+   "key": "UNCOMMON",
+   "label": "Uncommon",
+   "chatColor": "aqua"
+  },
+  {
+   "key": "RARE",
+   "label": "Rare",
+   "chatColor": "light_purple"
+  },
+  {
+   "key": "LEGENDARY",
+   "label": "Legendary",
+   "chatColor": "gold"
+  },
+  {
+   "key": "SPECIAL",
+   "label": "Special",
+   "chatColor": "yellow"
+  }
+ ],
+ "cosmetics": [
+  {
+   "id": "item_ethereal_pearl",
+   "name": "Ethereal Pearl",
+   "category": "GADGET_ITEM",
+   "rarity": "COMMON",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_fireworks",
+   "name": "Fireworks",
+   "category": "GADGET_ITEM",
+   "rarity": "COMMON",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_tnt",
+   "name": "TNT",
+   "category": "GADGET_ITEM",
+   "rarity": "COMMON",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_melon_launcher",
+   "name": "Melon Launcher",
+   "category": "GADGET_ITEM",
+   "rarity": "COMMON",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_flesh_hook",
+   "name": "Flesh Hook",
+   "category": "GADGET_ITEM",
+   "rarity": "COMMON",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_paintball_gun",
+   "name": "Paintball Gun",
+   "category": "GADGET_ITEM",
+   "rarity": "COMMON",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_bat_blaster",
+   "name": "Bat Blaster",
+   "category": "GADGET_ITEM",
+   "rarity": "COMMON",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_snowball_fight",
+   "name": "Snowball Fight",
+   "category": "GADGET_ITEM",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Festive event",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_starlight_wand",
+   "name": "Starlight Wand",
+   "category": "GADGET_ITEM",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Achievement: Daymare",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_snowball_roll",
+   "name": "Snowball Roll",
+   "category": "GADGET_ITEM",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Achievement: Let It Hail",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_jingle_bell",
+   "name": "Jingle Bell",
+   "category": "GADGET_ITEM",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Achievement: Jingle All The Way",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_tic_tac_toe",
+   "name": "Tic Tac Toe",
+   "category": "GADGET_ITEM",
+   "rarity": "LEGENDARY",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_mob_bomb",
+   "name": "Mob Bomb",
+   "category": "GADGET_ITEM",
+   "rarity": "RARE",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_play_catch",
+   "name": "Play Catch",
+   "category": "GADGET_ITEM",
+   "rarity": "LEGENDARY",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_trampoline",
+   "name": "Trampoline",
+   "category": "GADGET_ITEM",
+   "rarity": "RARE",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_connect_4",
+   "name": "Connect 4",
+   "category": "GADGET_ITEM",
+   "rarity": "LEGENDARY",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_clacker_boomerang",
+   "name": "Clacker Boomerang",
+   "category": "GADGET_ITEM",
+   "rarity": "RARE",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_gate_of_babylon",
+   "name": "Gate of Babylon",
+   "category": "GADGET_ITEM",
+   "rarity": "RARE",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_grappling_hook",
+   "name": "Grappling Hook",
+   "category": "GADGET_ITEM",
+   "rarity": "RARE",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_portal_gun",
+   "name": "Portal Gun",
+   "category": "GADGET_ITEM",
+   "rarity": "LEGENDARY",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_snow_gun",
+   "name": "Snow Gun",
+   "category": "GADGET_ITEM",
+   "rarity": "RARE",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_chocolate_gun",
+   "name": "Chocolate Gun",
+   "category": "GADGET_ITEM",
+   "rarity": "RARE",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_jetpack",
+   "name": "Jetpack",
+   "category": "GADGET_ITEM",
+   "rarity": "UNCOMMON",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_stormbreaker",
+   "name": "Stormbreaker",
+   "category": "GADGET_ITEM",
+   "rarity": "UNCOMMON",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_bakers_delight",
+   "name": "Baker's Delight",
+   "category": "GADGET_ITEM",
+   "rarity": "UNCOMMON",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_air_spout",
+   "name": "Air Spout",
+   "category": "GADGET_ITEM",
+   "rarity": "RARE",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_slime_shooter",
+   "name": "Slime Shooter",
+   "category": "GADGET_ITEM",
+   "rarity": "RARE",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_world_painter",
+   "name": "World Painter",
+   "category": "GADGET_ITEM",
+   "rarity": "LEGENDARY",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_stone_paper_sword",
+   "name": "Stone, Paper, Sword",
+   "category": "GADGET_ITEM",
+   "rarity": "LEGENDARY",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_rocket_punch",
+   "name": "Rocket Punch",
+   "category": "GADGET_ITEM",
+   "rarity": "RARE",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_fire_staff",
+   "name": "Fire Staff",
+   "category": "GADGET_ITEM",
+   "rarity": "UNCOMMON",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_kangaroo_jump",
+   "name": "Kangaroo Jump",
+   "category": "GADGET_ITEM",
+   "rarity": "LEGENDARY",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_element_sphere",
+   "name": "Element Sphere",
+   "category": "GADGET_ITEM",
+   "rarity": "RARE",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_snowball_duel",
+   "name": "Snowball Duel",
+   "category": "GADGET_ITEM",
+   "rarity": "LEGENDARY",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_jump_rope_gadget",
+   "name": "Jump Rope",
+   "category": "GADGET_ITEM",
+   "rarity": "UNCOMMON",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_magic_8_ball_gadget",
+   "name": "Magic 8 Ball",
+   "category": "GADGET_ITEM",
+   "rarity": "RARE",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "item_hot_potato_game",
+   "name": "Hot Potato Game",
+   "category": "GADGET_ITEM",
+   "rarity": "LEGENDARY",
+   "consumable": true,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_villager",
+   "name": "Villager Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_cow",
+   "name": "Cow Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_chicken",
+   "name": "Chicken Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_block",
+   "name": "Block Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_enderman",
+   "name": "Enderman Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_bat",
+   "name": "Bat Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_pig",
+   "name": "Pig Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Elite rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_creeper",
+   "name": "Creeper Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_blaze",
+   "name": "Blaze Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_wither",
+   "name": "Wither Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Mythic rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_big_larry",
+   "name": "Big Larry Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_elder_guardian",
+   "name": "Elder Guardian Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_squid",
+   "name": "Squid Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_metal_man",
+   "name": "Metal Man Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_over_easy",
+   "name": "Over Easy Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_wascally_wabbit",
+   "name": "Wascally Wabbit Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_bob_ross",
+   "name": "Bob Ross Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_melonhead",
+   "name": "Melonhead Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_ghast",
+   "name": "Ghast Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_skeleton",
+   "name": "Skeleton Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_ocelot",
+   "name": "Ocelot Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_wolf",
+   "name": "Wolf Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_pigman",
+   "name": "Pigman Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_craig_the_kangaroo",
+   "name": "Craig the Kangaroo",
+   "category": "GADGET_MORPH",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_martin_the_mooshroom",
+   "name": "Martin the Mooshroom",
+   "category": "GADGET_MORPH",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_krampus",
+   "name": "Krampus Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Festive event",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_marley",
+   "name": "Marley Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Achievement: Guardian of the Grinch",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_grinch",
+   "name": "Grinch Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Festive event",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_firelord_ozai",
+   "name": "Firelord Ozai Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_bolin",
+   "name": "Bolin Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "morph_cactus",
+   "name": "Cactus Morph",
+   "category": "GADGET_MORPH",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_necrotic_aura",
+   "name": "Necrotic Aura",
+   "category": "GADGET_PARTICLE",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_royal_aura",
+   "name": "Royal Aura",
+   "category": "GADGET_PARTICLE",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_shadow_walk",
+   "name": "Shadow Walk",
+   "category": "GADGET_PARTICLE",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_emerald_twirl",
+   "name": "Emerald Twirl",
+   "category": "GADGET_PARTICLE",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_rain_cloud",
+   "name": "Rain Cloud",
+   "category": "GADGET_PARTICLE",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_blood_helix",
+   "name": "Blood Helix",
+   "category": "GADGET_PARTICLE",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_enchanted",
+   "name": "Enchanted",
+   "category": "GADGET_PARTICLE",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_music",
+   "name": "Music",
+   "category": "GADGET_PARTICLE",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_hype_train",
+   "name": "Hype Train",
+   "category": "GADGET_PARTICLE",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Hype Train",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_party_time",
+   "name": "Party Time",
+   "category": "GADGET_PARTICLE",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_mythical_aura",
+   "name": "Mythical Aura",
+   "category": "GADGET_PARTICLE",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Mythic rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_celestial_ambiance",
+   "name": "Celestial Ambiance",
+   "category": "GADGET_PARTICLE",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Celestial rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_yin_and_yang",
+   "name": "Yin and Yang",
+   "category": "GADGET_PARTICLE",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_king",
+   "name": "King",
+   "category": "GADGET_PARTICLE",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_pixie_wings",
+   "name": "Pixie Wings",
+   "category": "GADGET_PARTICLE",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_demon_wings",
+   "name": "Demon Wings",
+   "category": "GADGET_PARTICLE",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_infernal_wings",
+   "name": "Infernal Wings",
+   "category": "GADGET_PARTICLE",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_angel_wings",
+   "name": "Angel Wings",
+   "category": "GADGET_PARTICLE",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_flame_rings",
+   "name": "Flame Rings",
+   "category": "GADGET_PARTICLE",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_flame_fairy",
+   "name": "Flame Fairy",
+   "category": "GADGET_PARTICLE",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_fidget_spinner_aura",
+   "name": "Fidget Spinner Aura",
+   "category": "GADGET_PARTICLE",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_rainbow_aura",
+   "name": "Rainbow Aura",
+   "category": "GADGET_PARTICLE",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Divine rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_macaw_wings",
+   "name": "Macaw Wings",
+   "category": "GADGET_PARTICLE",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_chicken_wings",
+   "name": "Chicken Wings",
+   "category": "GADGET_PARTICLE",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_ender_dragon",
+   "name": "Ender Dragon",
+   "category": "GADGET_PARTICLE",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_fox_tail",
+   "name": "Fox Tail",
+   "category": "GADGET_PARTICLE",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_jet_pack",
+   "name": "Jet Pack",
+   "category": "GADGET_PARTICLE",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_mineplex_cape",
+   "name": "Mineplex Cape",
+   "category": "GADGET_PARTICLE",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_legendary_hero",
+   "name": "Legendary Hero",
+   "category": "GADGET_PARTICLE",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_wolf_tail",
+   "name": "Wolf Tail",
+   "category": "GADGET_PARTICLE",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_trail_of_the_rainbow",
+   "name": "Trail of the Rainbow",
+   "category": "GADGET_PARTICLE",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_deep_sea_swirl",
+   "name": "Deep Sea Swirl",
+   "category": "GADGET_PARTICLE",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_colliding_colors",
+   "name": "Colliding Colors",
+   "category": "GADGET_PARTICLE",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_wither_winds",
+   "name": "Wither Winds",
+   "category": "GADGET_PARTICLE",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_spiritual_essence",
+   "name": "Spiritual Essence",
+   "category": "GADGET_PARTICLE",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_aura_of_a_champion",
+   "name": "Aura of a Champion",
+   "category": "GADGET_PARTICLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "particle_northern_lights",
+   "name": "Northern Lights",
+   "category": "GADGET_PARTICLE",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Festive event",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "musicdisc_13_disc",
+   "name": "13 Disc",
+   "category": "GADGET_MUSIC_DISC",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "musicdisc_cat_disc",
+   "name": "Cat Disc",
+   "category": "GADGET_MUSIC_DISC",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "musicdisc_blocks_disc",
+   "name": "Blocks Disc",
+   "category": "GADGET_MUSIC_DISC",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "musicdisc_chirp_disc",
+   "name": "Chirp Disc",
+   "category": "GADGET_MUSIC_DISC",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "musicdisc_far_disc",
+   "name": "Far Disc",
+   "category": "GADGET_MUSIC_DISC",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "musicdisc_mall_disc",
+   "name": "Mall Disc",
+   "category": "GADGET_MUSIC_DISC",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "musicdisc_mellohi_disc",
+   "name": "Mellohi Disc",
+   "category": "GADGET_MUSIC_DISC",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "musicdisc_stal_disc",
+   "name": "Stal Disc",
+   "category": "GADGET_MUSIC_DISC",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "musicdisc_strad_disc",
+   "name": "Strad Disc",
+   "category": "GADGET_MUSIC_DISC",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "musicdisc_ward_disc",
+   "name": "Ward Disc",
+   "category": "GADGET_MUSIC_DISC",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "musicdisc_wait_disc",
+   "name": "Wait Disc",
+   "category": "GADGET_MUSIC_DISC",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "musicdisc_bloody_stream_disc",
+   "name": "Bloody Stream Disc",
+   "category": "GADGET_MUSIC_DISC",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "musicdisc_carol_of_the_bells_disc",
+   "name": "Carol of the Bells Disc",
+   "category": "GADGET_MUSIC_DISC",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Festive event",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "costume_rave_hat",
+   "name": "Rave Hat",
+   "category": "GADGET_COSTUME",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "costume_rave_shirt",
+   "name": "Rave Shirt",
+   "category": "GADGET_COSTUME",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "costume_rave_pants",
+   "name": "Rave Pants",
+   "category": "GADGET_COSTUME",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "costume_rave_boots",
+   "name": "Rave Boots",
+   "category": "GADGET_COSTUME",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "costume_space_helmet",
+   "name": "Space Helmet",
+   "category": "GADGET_COSTUME",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "costume_space_jacket",
+   "name": "Space Jacket",
+   "category": "GADGET_COSTUME",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "costume_space_pants",
+   "name": "Space Pants",
+   "category": "GADGET_COSTUME",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "costume_space_boots",
+   "name": "Space Boots",
+   "category": "GADGET_COSTUME",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "costume_windup_helmet",
+   "name": "Windup Helmet",
+   "category": "GADGET_COSTUME",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "costume_windup_chestplate",
+   "name": "Windup Chestplate",
+   "category": "GADGET_COSTUME",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "costume_windup_leggings",
+   "name": "Windup Leggings",
+   "category": "GADGET_COSTUME",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "costume_windup_boots",
+   "name": "Windup Boots",
+   "category": "GADGET_COSTUME",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "doublejump_celestial_leap",
+   "name": "Celestial Leap",
+   "category": "GADGET_DOUBLE_JUMP",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Celestial rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "doublejump_firecracker_leap",
+   "name": "Firecracker Leap",
+   "category": "GADGET_DOUBLE_JUMP",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "doublejump_green_jump",
+   "name": "Green Jump",
+   "category": "GADGET_DOUBLE_JUMP",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "doublejump_shadow_leap",
+   "name": "Shadow Leap",
+   "category": "GADGET_DOUBLE_JUMP",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "doublejump_leap_of_wisdom",
+   "name": "Leap of Wisdom",
+   "category": "GADGET_DOUBLE_JUMP",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "doublejump_wet_leap",
+   "name": "Wet Leap",
+   "category": "GADGET_DOUBLE_JUMP",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "doublejump_bloody_leap",
+   "name": "Bloody Leap",
+   "category": "GADGET_DOUBLE_JUMP",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "doublejump_musical_leap",
+   "name": "Musical Leap",
+   "category": "GADGET_DOUBLE_JUMP",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "doublejump_jingle_hop",
+   "name": "Jingle Hop",
+   "category": "GADGET_DOUBLE_JUMP",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Festive event",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "doublejump_rainbow_leap",
+   "name": "Rainbow Leap",
+   "category": "GADGET_DOUBLE_JUMP",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Divine rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "doublejump_mythical_leap",
+   "name": "Mythical Leap",
+   "category": "GADGET_DOUBLE_JUMP",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Mythic rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "doublejump_balanced_leap",
+   "name": "Balanced Leap",
+   "category": "GADGET_DOUBLE_JUMP",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "doublejump_champions_uprising",
+   "name": "Champion's Uprising",
+   "category": "GADGET_DOUBLE_JUMP",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "arrowtrail_ballista_bolts",
+   "name": "Ballista Bolts",
+   "category": "GADGET_ARROW_TRAIL",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "arrowtrail_celestial_trail",
+   "name": "Celestial Trail",
+   "category": "GADGET_ARROW_TRAIL",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Celestial rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "arrowtrail_tinsel_trail",
+   "name": "Tinsel Trail",
+   "category": "GADGET_ARROW_TRAIL",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Festive event",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "arrowtrail_arrow_confetti",
+   "name": "Arrow Confetti",
+   "category": "GADGET_ARROW_TRAIL",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "arrowtrail_green_arrows",
+   "name": "Green Arrows",
+   "category": "GADGET_ARROW_TRAIL",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "arrowtrail_shadow_arrows",
+   "name": "Shadow Arrows",
+   "category": "GADGET_ARROW_TRAIL",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "arrowtrail_smart_arrows",
+   "name": "Smart Arrows",
+   "category": "GADGET_ARROW_TRAIL",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "arrowtrail_rain_arrows",
+   "name": "Rain Arrows",
+   "category": "GADGET_ARROW_TRAIL",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "arrowtrail_bloody_arrows",
+   "name": "Bloody Arrows",
+   "category": "GADGET_ARROW_TRAIL",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "arrowtrail_music_arrows",
+   "name": "Musical Arrows",
+   "category": "GADGET_ARROW_TRAIL",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "arrowtrail_rainbow_arrows",
+   "name": "Rainbow Arrows",
+   "category": "GADGET_ARROW_TRAIL",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Divine rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "arrowtrail_mythical_arrows",
+   "name": "Mythical Arrows",
+   "category": "GADGET_ARROW_TRAIL",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Mythic rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "arrowtrail_simple_geometry",
+   "name": "Simple Geometry",
+   "category": "GADGET_ARROW_TRAIL",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "arrowtrail_champions_quiver",
+   "name": "Champion's Quiver",
+   "category": "GADGET_ARROW_TRAIL",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "death_bone_pile",
+   "name": "Bone Pile",
+   "category": "GADGET_DEATH",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "death_shattered_shield",
+   "name": "Shattered Shield",
+   "category": "GADGET_DEATH",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "death_celestial_ashes",
+   "name": "Celestial Ashes",
+   "category": "GADGET_DEATH",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Celestial rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "death_pinata_burst",
+   "name": "Pinata Burst",
+   "category": "GADGET_DEATH",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "death_green",
+   "name": "Green Death",
+   "category": "GADGET_DEATH",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "death_shadow",
+   "name": "Shadow Death",
+   "category": "GADGET_DEATH",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "death_of_wisdom",
+   "name": "Death of Wisdom",
+   "category": "GADGET_DEATH",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "death_gloomy",
+   "name": "Gloomy Death",
+   "category": "GADGET_DEATH",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "death_gory_blood",
+   "name": "Gory Blood Death",
+   "category": "GADGET_DEATH",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "death_musical",
+   "name": "Musical Death",
+   "category": "GADGET_DEATH",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "death_ornament_shatter",
+   "name": "Ornament Shatter",
+   "category": "GADGET_DEATH",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Festive event",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "death_rainbow",
+   "name": "Rainbow Death",
+   "category": "GADGET_DEATH",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Divine rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "death_mythical_legacy",
+   "name": "Mythical Legacy",
+   "category": "GADGET_DEATH",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Mythic rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "death_everlasting_balance",
+   "name": "Everlasting Balance",
+   "category": "GADGET_DEATH",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "death_champions_demise",
+   "name": "Champion's Demise",
+   "category": "GADGET_DEATH",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "hat_companion_block",
+   "name": "Companion Block",
+   "category": "GADGET_HAT",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "hat_mistletoe",
+   "name": "Mistletoe",
+   "category": "GADGET_HAT",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Festive event",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "hat_crown",
+   "name": "Crown",
+   "category": "GADGET_HAT",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Level 100",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "hat_azalea",
+   "name": "Azalea Hat",
+   "category": "GADGET_HAT",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Plex Pass season 1",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "hat_chef_snowman",
+   "name": "Chef Snowman Hat",
+   "category": "GADGET_HAT",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "taunt_eternal",
+   "name": "Eternal Taunt",
+   "category": "GADGET_TAUNT",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "taunt_you_must_train",
+   "name": "You Must Train Taunt",
+   "category": "GADGET_TAUNT",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Hype Train",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "taunt_naughty_or_nice",
+   "name": "Naughty or Nice Taunt",
+   "category": "GADGET_TAUNT",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Festive event",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "taunt_emoji",
+   "name": "Emoji Taunt",
+   "category": "GADGET_TAUNT",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "taunt_six_seven",
+   "name": "6 7 Taunt",
+   "category": "GADGET_TAUNT",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "taunt_easy_mode",
+   "name": "Easy Mode Taunt",
+   "category": "GADGET_TAUNT",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "taunt_chicken",
+   "name": "Chicken Taunt",
+   "category": "GADGET_TAUNT",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "taunt_gwen_guardian",
+   "name": "GWEN Guardian Taunt",
+   "category": "GADGET_TAUNT",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "taunt_flame_shield",
+   "name": "Flame Shield Taunt",
+   "category": "GADGET_TAUNT",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "taunt_impostor",
+   "name": "Impostor Taunt",
+   "category": "GADGET_TAUNT",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "taunt_tournament_winner",
+   "name": "Tournament Winner Taunt",
+   "category": "GADGET_TAUNT",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "taunt_king_of_the_castle",
+   "name": "King of the Castle Taunt",
+   "category": "GADGET_TAUNT",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "taunt_kaboom",
+   "name": "Kaboom Taunt",
+   "category": "GADGET_TAUNT",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "wineffect_rise_of_the_dead",
+   "name": "Rise of the Dead",
+   "category": "GADGET_WIN_EFFECT",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "wineffect_castle_triumph",
+   "name": "Castle Triumph",
+   "category": "GADGET_WIN_EFFECT",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "wineffect_podium",
+   "name": "Podium",
+   "category": "GADGET_WIN_EFFECT",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": true
+  },
+  {
+   "id": "wineffect_mineplex_logo",
+   "name": "Mineplex Logo",
+   "category": "GADGET_WIN_EFFECT",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "wineffect_mr_punchman",
+   "name": "Mr. Punchman",
+   "category": "GADGET_WIN_EFFECT",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "wineffect_flames",
+   "name": "Flames",
+   "category": "GADGET_WIN_EFFECT",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "wineffect_hype_train",
+   "name": "Hype Train",
+   "category": "GADGET_WIN_EFFECT",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Hype Train",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "wineffect_snow_trail",
+   "name": "Snow Trail",
+   "category": "GADGET_WIN_EFFECT",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "wineffect_baby_chicken",
+   "name": "Baby Chicken",
+   "category": "GADGET_WIN_EFFECT",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "wineffect_lightning_strike",
+   "name": "Lightning Strike",
+   "category": "GADGET_WIN_EFFECT",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "wineffect_rise_of_the_elder_guardian",
+   "name": "Rise of the Elder Guardian",
+   "category": "GADGET_WIN_EFFECT",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "wineffect_lava_trap",
+   "name": "Lava Trap",
+   "category": "GADGET_WIN_EFFECT",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "wineffect_earthquake",
+   "name": "Earthquake",
+   "category": "GADGET_WIN_EFFECT",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "wineffect_party_animal",
+   "name": "Party Animal",
+   "category": "GADGET_WIN_EFFECT",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "wineffect_merry_grinchmas",
+   "name": "Merry Grinchmas",
+   "category": "GADGET_WIN_EFFECT",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Festive event",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "wineffect_ejected",
+   "name": "Ejected",
+   "category": "GADGET_WIN_EFFECT",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "wineffect_elite",
+   "name": "Elite Win Effect",
+   "category": "GADGET_WIN_EFFECT",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Elite rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "wineffect_divine",
+   "name": "Divine Win Effect",
+   "category": "GADGET_WIN_EFFECT",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Divine rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "wineffect_mythic",
+   "name": "Mythic Win Effect",
+   "category": "GADGET_WIN_EFFECT",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Mythic rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "wineffect_celestial",
+   "name": "Celestial Win Effect",
+   "category": "GADGET_WIN_EFFECT",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Celestial rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_baby_cow",
+   "name": "Baby Cow Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_baby_pig",
+   "name": "Baby Pig Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_baby_zombie",
+   "name": "Baby Zombie Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_baby_mushroom_cow",
+   "name": "Baby Mooshroom Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_baby_ocelot",
+   "name": "Baby Ocelot Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_baby_wolf",
+   "name": "Baby Wolf Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_baby_sheep",
+   "name": "Baby Sheep Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_baby_villager",
+   "name": "Baby Villager Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_baby_slime",
+   "name": "Baby Slime Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_squid",
+   "name": "Squid Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_bat",
+   "name": "Bat Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_hype_cart",
+   "name": "Hype Cart Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Hype Train",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_silverfish",
+   "name": "Silverfish Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_guardian",
+   "name": "Guardian Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_dragon_egg",
+   "name": "Dragon Egg Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_diamond_block",
+   "name": "Diamond Block Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_iron_block",
+   "name": "Iron Block Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_gold_block",
+   "name": "Gold Block Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_emerald_block",
+   "name": "Emerald Block Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_red",
+   "name": "Red Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_companion_cube",
+   "name": "Companion Cube Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_big_larry",
+   "name": "Big Larry Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_big_garry",
+   "name": "Big Garry Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "balloon_reindeer",
+   "name": "Reindeer Balloon",
+   "category": "GADGET_BALLOON",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Festive event",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "kitselector_grave_mist",
+   "name": "Grave Mist",
+   "category": "GADGET_KIT_SELECTOR",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "kitselector_royal_standard",
+   "name": "Royal Standard",
+   "category": "GADGET_KIT_SELECTOR",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "kitselector_water_wings",
+   "name": "Water Wings",
+   "category": "GADGET_KIT_SELECTOR",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "kitselector_halo",
+   "name": "Halo",
+   "category": "GADGET_KIT_SELECTOR",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "kitselector_rainbow_dance",
+   "name": "Rainbow Dance",
+   "category": "GADGET_KIT_SELECTOR",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "kitselector_rain_cloud",
+   "name": "Rain Cloud",
+   "category": "GADGET_KIT_SELECTOR",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "kitselector_shimmering_ring",
+   "name": "Shimmering Ring",
+   "category": "GADGET_KIT_SELECTOR",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "kitselector_haunted_kit",
+   "name": "Haunted Kit",
+   "category": "GADGET_KIT_SELECTOR",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "kitselector_blissful_astroid",
+   "name": "Blissful Astroid",
+   "category": "GADGET_KIT_SELECTOR",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "kitselector_flower_bouquet",
+   "name": "Flower Bouquet",
+   "category": "GADGET_KIT_SELECTOR",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "kitselector_flames_of_fury",
+   "name": "Flames Of Fury",
+   "category": "GADGET_KIT_SELECTOR",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "kitselector_ember",
+   "name": "Ember",
+   "category": "GADGET_KIT_SELECTOR",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "kitselector_kit_love",
+   "name": "Kit Love",
+   "category": "GADGET_KIT_SELECTOR",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "flag_of_mineplex",
+   "name": "Flag of Mineplex",
+   "category": "GADGET_FLAG",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "flag_of_community",
+   "name": "Flag of Community",
+   "category": "GADGET_FLAG",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_mule",
+   "name": "Mount Mule",
+   "category": "GADGET_MOUNT",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_ethereal_dragon",
+   "name": "Ethereal Dragon",
+   "category": "GADGET_MOUNT",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_slime",
+   "name": "Slime Mount",
+   "category": "GADGET_MOUNT",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_minecart",
+   "name": "Minecart",
+   "category": "GADGET_MOUNT",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_spider",
+   "name": "Spider Mount",
+   "category": "GADGET_MOUNT",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_molten_snake",
+   "name": "Molten Snake",
+   "category": "GADGET_MOUNT",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": "Mythic rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_rudolph",
+   "name": "Rudolph Mount",
+   "category": "GADGET_MOUNT",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Festive 2026 bundle",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_chicken",
+   "name": "Chicken Mount",
+   "category": "GADGET_MOUNT",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_cake",
+   "name": "Cake Mount",
+   "category": "GADGET_MOUNT",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_rainbow_sheep",
+   "name": "Rainbow Sheep",
+   "category": "GADGET_MOUNT",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_flying_pig",
+   "name": "Flying Pig",
+   "category": "GADGET_MOUNT",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_sheep_train",
+   "name": "Sheep Train Mount",
+   "category": "GADGET_MOUNT",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_hype_train",
+   "name": "Hype Train Mount",
+   "category": "GADGET_MOUNT",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Hype Train",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_timberwolf",
+   "name": "Timberwolf Mount",
+   "category": "GADGET_MOUNT",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_flying_carpet",
+   "name": "Flying Carpet Mount",
+   "category": "GADGET_MOUNT",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_solar_system",
+   "name": "Solar System Mount",
+   "category": "GADGET_MOUNT",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_train_holiday",
+   "name": "Holiday Train Mount",
+   "category": "GADGET_MOUNT",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": "Holiday Train Bundle bundle",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_train_streamliner",
+   "name": "Streamliner Mount",
+   "category": "GADGET_MOUNT",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": "Holiday Train Bundle bundle",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_train_royal_hudson",
+   "name": "Royal Hudson Mount",
+   "category": "GADGET_MOUNT",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": "Holiday Train Bundle bundle",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_train_freight",
+   "name": "Freight Train Mount",
+   "category": "GADGET_MOUNT",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": "Holiday Train Bundle bundle",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_train_hudson",
+   "name": "Hudson Steamer Mount",
+   "category": "GADGET_MOUNT",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": "Holiday Train Bundle bundle",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_train_polar_express",
+   "name": "Polar Express Mount",
+   "category": "GADGET_MOUNT",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": "Holiday Train Bundle bundle",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "mount_train_cnw",
+   "name": "North Western Mount",
+   "category": "GADGET_MOUNT",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": "Holiday Train Bundle bundle",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "weaponname_custom",
+   "name": "Custom Weapon Name",
+   "category": "GADGET_WEAPON_NAME",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Divine rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "weaponname_six_sever",
+   "name": "6 Sever",
+   "category": "GADGET_WEAPON_NAME",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "weaponname_rainbow_road",
+   "name": "Rainbow Road",
+   "category": "GADGET_WEAPON_NAME",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Divine rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "weaponname_stellar",
+   "name": "Stellar",
+   "category": "GADGET_WEAPON_NAME",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Celestial rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "weaponname_ban_hammer",
+   "name": "Ban Hammer",
+   "category": "GADGET_WEAPON_NAME",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Trainee rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "weaponname_oathkeeper",
+   "name": "Oathkeeper",
+   "category": "GADGET_WEAPON_NAME",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Elite rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "weaponname_eldertide",
+   "name": "Eldertide",
+   "category": "GADGET_WEAPON_NAME",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Mythic rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "levelprefix_gold_level_color",
+   "name": "Gold Level Color",
+   "category": "GADGET_LEVEL_PREFIX",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Level 80",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "levelprefix_red_level_color",
+   "name": "Red Level Color",
+   "category": "GADGET_LEVEL_PREFIX",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Level 90",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "levelprefix_dark_red_level_color",
+   "name": "Dark Red Level Color",
+   "category": "GADGET_LEVEL_PREFIX",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Level 100",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "levelprefix_yellow_level_color",
+   "name": "Yellow Level Color",
+   "category": "GADGET_LEVEL_PREFIX",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Level 70",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "levelprefix_green_level_color",
+   "name": "Green Level Color",
+   "category": "GADGET_LEVEL_PREFIX",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Level 50",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "levelprefix_aqua_level_color",
+   "name": "Aqua Level Color",
+   "category": "GADGET_LEVEL_PREFIX",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Level 30",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "levelprefix_cyan_level_color",
+   "name": "Cyan Level Color",
+   "category": "GADGET_LEVEL_PREFIX",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Level 40",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "levelprefix_white_level_color",
+   "name": "White Level Color",
+   "category": "GADGET_LEVEL_PREFIX",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Level 10",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "levelprefix_magenta_level_color",
+   "name": "Magenta Level Color",
+   "category": "GADGET_LEVEL_PREFIX",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Level 20",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "levelprefix_lime_level_color",
+   "name": "Lime Level Color",
+   "category": "GADGET_LEVEL_PREFIX",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Level 60",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "immortalsymbol_power_star",
+   "name": "Power Star Divine Symbol",
+   "category": "GADGET_DIVINE_SYMBOL",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Divine rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "immortalsymbol_mister_frosty",
+   "name": "Mister Frosty Divine Symbol",
+   "category": "GADGET_DIVINE_SYMBOL",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Divine rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "immortalsymbol_perfect_balance",
+   "name": "Perfect Balance Divine Symbol",
+   "category": "GADGET_DIVINE_SYMBOL",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Divine rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "immortalsymbol_hazardous_material",
+   "name": "Hazardous Material Divine Symbol",
+   "category": "GADGET_DIVINE_SYMBOL",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Divine rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "immortalsymbol_musically_inclined",
+   "name": "Musically Inclined Divine Symbol",
+   "category": "GADGET_DIVINE_SYMBOL",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Divine rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "immortalsymbol_heart",
+   "name": "Heart Divine Symbol",
+   "category": "GADGET_DIVINE_SYMBOL",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Divine rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "immortalsymbol_shooting_star",
+   "name": "Shooting Star Divine Symbol",
+   "category": "GADGET_DIVINE_SYMBOL",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Divine rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "immortalsymbol_beautiful_flower",
+   "name": "Beautiful Flower Divine Symbol",
+   "category": "GADGET_DIVINE_SYMBOL",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Divine rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "immortalsymbol_cat_face",
+   "name": "Cat Face Divine Symbol",
+   "category": "GADGET_DIVINE_SYMBOL",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Divine rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_staff_builder",
+   "name": "Are Angry Birds Nice Birds?",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Builder rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_staff_trainee",
+   "name": "Choo Choo",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Trainee rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_staff_moderator",
+   "name": "My name isn't mod",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Mod rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_staff_srmod",
+   "name": "Staff Team Best Team",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Sr.Mod rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_staff_creator",
+   "name": "I make \"Quality Content\"",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Content rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_staff_developer",
+   "name": "claude.MakeNoMistakes(true);",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Developer rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_staff_qa",
+   "name": "It works on my machine",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "QA rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_staff_qa_dev",
+   "name": "@Dev I need you on this one",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "QA rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_staff_qamanager",
+   "name": "QA Manager",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "QAManager rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_staff_gi",
+   "name": "Perfectly Balanced",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "GI rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_staff_admin",
+   "name": "The Owner is my best friend",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Admin rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_staff_media",
+   "name": "whats artist rank?",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Media rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_staff_eventsquad",
+   "name": "Professional Server Crashersâ¢",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "EventSquad rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_ayyye",
+   "name": "Ayyye",
+   "category": "TITLE",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_ameno",
+   "name": "Ameno",
+   "category": "TITLE",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_shrug",
+   "name": "Shrug",
+   "category": "TITLE",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_tableflip",
+   "name": "Tableflip",
+   "category": "TITLE",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_tablerespecter",
+   "name": "Table Respecter",
+   "category": "TITLE",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_tableflip_disgusted",
+   "name": "Disgusted Flip",
+   "category": "TITLE",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_tableflip_riot",
+   "name": "Rioting Flip",
+   "category": "TITLE",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_magician",
+   "name": "Magician",
+   "category": "TITLE",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_teddy_bear",
+   "name": "Teddy Bear",
+   "category": "TITLE",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_disgust",
+   "name": "Disgust",
+   "category": "TITLE",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_old_man",
+   "name": "Old Man",
+   "category": "TITLE",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_jake",
+   "name": "Jake",
+   "category": "TITLE",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_finn",
+   "name": "Finn",
+   "category": "TITLE",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_finn_and_jake",
+   "name": "Finn 'n' Jake",
+   "category": "TITLE",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_boxer",
+   "name": "Boxer",
+   "category": "TITLE",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_zoidberg",
+   "name": "Zoidberg",
+   "category": "TITLE",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_fireball",
+   "name": "Fireball",
+   "category": "TITLE",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_stardust",
+   "name": "Stardust",
+   "category": "TITLE",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_magic_missile",
+   "name": "Magic Missile",
+   "category": "TITLE",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_pewpewpew",
+   "name": "PEWPEWPEW",
+   "category": "TITLE",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cool_guy",
+   "name": "Cool Guy",
+   "category": "TITLE",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_party_time",
+   "name": "Party Time",
+   "category": "TITLE",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_deal_with_it",
+   "name": "Deal With It",
+   "category": "TITLE",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_lalala",
+   "name": "La La La",
+   "category": "TITLE",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_gotta_go",
+   "name": "Gotta Go",
+   "category": "TITLE",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_whaaat",
+   "name": "Whaaaaaaat?",
+   "category": "TITLE",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_gem_collector",
+   "name": "Gem Collector",
+   "category": "TITLE",
+   "rarity": "TRACKS",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_community_tournament_winner",
+   "name": "Community Tournament Winner",
+   "category": "TITLE",
+   "rarity": "TRACKS",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_community_tournament_king",
+   "name": "Community Tournament King",
+   "category": "TITLE",
+   "rarity": "TRACKS",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_event_winner",
+   "name": "Event Winner",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_leveler",
+   "name": "Keep it 100",
+   "category": "TITLE",
+   "rarity": "TRACKS",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_mineplex_mastery",
+   "name": "Mineplex Mastery",
+   "category": "TITLE",
+   "rarity": "TRACKS",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_perfectionist",
+   "name": "Perfectionist",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_treasure_hunter",
+   "name": "Treasure Hunter",
+   "category": "TITLE",
+   "rarity": "TRACKS",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_warrior",
+   "name": "Warrior",
+   "category": "TITLE",
+   "rarity": "TRACKS",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_peaceful",
+   "name": "Peaceful",
+   "category": "TITLE",
+   "rarity": "TRACKS",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_survivor",
+   "name": "Survivor",
+   "category": "TITLE",
+   "rarity": "TRACKS",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_lucky",
+   "name": "Lucky",
+   "category": "TITLE",
+   "rarity": "TRACKS",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_unlucky",
+   "name": "Unlucky",
+   "category": "TITLE",
+   "rarity": "TRACKS",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_party_animal",
+   "name": "Party Animal",
+   "category": "TITLE",
+   "rarity": "TRACKS",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_holiday_cheer",
+   "name": "Holiday Cheer",
+   "category": "TITLE",
+   "rarity": "TRACKS",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_sweet_tooth",
+   "name": "Sweet Tooth",
+   "category": "TITLE",
+   "rarity": "TRACKS",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_kit_collector",
+   "name": "Kit Collector",
+   "category": "TITLE",
+   "rarity": "TRACKS",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_undead_ghoul",
+   "name": "Ghoul",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_undead_grave_robber",
+   "name": "Grave Robber",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_undead_bone_collector",
+   "name": "Bone Collector",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_undead_plague_bearer",
+   "name": "Plague Bearer",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_undead_wraith",
+   "name": "Wraith",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_undead_banshee",
+   "name": "Banshee",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_undead_necromancer",
+   "name": "Necromancer",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_undead_revenant",
+   "name": "Revenant",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_undead_death_knight",
+   "name": "Death Knight",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_undead_lich",
+   "name": "Lich",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_undead_lich_king",
+   "name": "Lich King",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_undead_dread_emperor",
+   "name": "Dread Emperor",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_defender_royal_guard",
+   "name": "Defender Royal Guard",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_defender_crownkeeper",
+   "name": "Defender Crownkeeper",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_defender_baron",
+   "name": "Defender Baron",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_defender_lord",
+   "name": "Defender Lord",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_defender_duke",
+   "name": "Defender Duke",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_defender_regent",
+   "name": "Defender Regent",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_defender_crown_prince",
+   "name": "Defender Crown Prince",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_defender_monarch",
+   "name": "Defender Monarch",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_defender_sovereign",
+   "name": "Defender Sovereign",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_defender_king",
+   "name": "Defender King",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_defender_high_king",
+   "name": "Defender High King",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_cs_defender_emperor",
+   "name": "Defender Emperor",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_tnt_visualizer",
+   "name": "TNT Visualizer",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_you_lost_to_a_block_hunter",
+   "name": "You Lost to a Block Hunter",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_get_over_it",
+   "name": "Get Over It",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_piece_of_cake",
+   "name": "Piece of Cake",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_peoples_champ",
+   "name": "The People's Champion",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_graveyard_shift",
+   "name": "Graveyard Shift",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_spray_and_pray",
+   "name": "Spray and Pray",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_short_attention_span",
+   "name": "Short Attention Span",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_one_and_only",
+   "name": "One and Only",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_in_my_element",
+   "name": "In My Element",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_ctrl_c_ctrl_v",
+   "name": "Ctrl + C / Ctrl + V",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_new_mob_new_tricks",
+   "name": "New Mob New Tricks",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_final_tribute",
+   "name": "The Final Tribute",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_borderline_obsessive",
+   "name": "Borderline Obsessive",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_going_ham",
+   "name": "Going Ham",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_short_fuse",
+   "name": "Short Fuse",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_never_skips_cardio",
+   "name": "Never Skips Cardio",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_bird_and_plane",
+   "name": "It's a Bird, It's a Plane",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_escape_artist",
+   "name": "Escape Artist",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_apex_predator",
+   "name": "Apex Predator",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_1v1_me_bro",
+   "name": "1v1 Me Bro",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_blink_and_miss_it",
+   "name": "Blink And You'll Miss It",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_all_over_the_place",
+   "name": "All Over The Place",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_levels_to_this",
+   "name": "There's Levels To This",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_baaad_to_the_bone",
+   "name": "Baaa-d To The Bone",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_long_story_short",
+   "name": "Long Story Short",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_hiding_in_plain_sight",
+   "name": "Hiding In Plain Sight",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_i_know_ball",
+   "name": "I Know Ball",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_watch_your_step",
+   "name": "Watch Your Step",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_pumpkin_slayer",
+   "name": "Pumpkin Slayer",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_santas_favorite",
+   "name": "Santa's Favorite",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_head_chef",
+   "name": "Head Chef",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_lobby_explorer",
+   "name": "Lobby Explorer",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_paradise_city",
+   "name": "Paradise City",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_wanted_dead_or_alive",
+   "name": "WANTED: Dead or Alive",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_the_legendary",
+   "name": "The Legendary",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_the_unchained",
+   "name": "The Unchained",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "pet_pig",
+   "name": "Pig",
+   "category": "PET",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "pet_sheep",
+   "name": "Sheep",
+   "category": "PET",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "pet_cow",
+   "name": "Cow",
+   "category": "PET",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "pet_chicken",
+   "name": "Chicken",
+   "category": "PET",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "pet_wolf",
+   "name": "Dog",
+   "category": "PET",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "pet_ocelot",
+   "name": "Cat",
+   "category": "PET",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "pet_mushroom_cow",
+   "name": "Mooshroom",
+   "category": "PET",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "pet_wither",
+   "name": "Widder",
+   "category": "PET",
+   "rarity": "COMMON",
+   "consumable": false,
+   "source": "Mythic rank",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "pet_skeleton",
+   "name": "Guardian",
+   "category": "PET",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "pet_rabbit",
+   "name": "Baby Zombie",
+   "category": "PET",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "pet_black_cat",
+   "name": "Black Cat",
+   "category": "PET",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "pet_elf_helper",
+   "name": "Elf Helper",
+   "category": "PET",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Festive event",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "pet_present_pal",
+   "name": "Present Pal",
+   "category": "PET",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Festive event",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "pet_bat",
+   "name": "Bat",
+   "category": "PET",
+   "rarity": "UNCOMMON",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "pet_hype_cart",
+   "name": "Hype Cart",
+   "category": "PET",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Hype Train",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "pet_creaking",
+   "name": "Creaking",
+   "category": "PET",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": "Plex Pass season 1",
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_clans_clansman",
+   "name": "Clansman",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_clans_raider",
+   "name": "Raider",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_clans_warlord",
+   "name": "Warlord",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  },
+  {
+   "id": "title_clans_master",
+   "name": "Clans Master",
+   "category": "TITLE",
+   "rarity": "SPECIAL",
+   "consumable": false,
+   "source": null,
+   "defaultUnlocked": false
+  }
+ ]
+}

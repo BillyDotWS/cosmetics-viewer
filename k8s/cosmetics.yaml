@@ -1,0 +1,102 @@
+# cosmetics.billy.ws on the home k3s cluster. Reached only through the Cloudflare tunnel
+# (cloudflared runs in the finance namespace); there is no Ingress or NodePort.
+# The API key lives in Secret cosmetics-env (MINEPLEX_API_KEY), created by hand:
+#   kubectl -n cosmetics create secret generic cosmetics-env --from-literal=MINEPLEX_API_KEY=mpk_...
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: cosmetics-data
+  namespace: cosmetics
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cosmetics
+  namespace: cosmetics
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate # RWO volume holds the owner-count and name caches
+  selector:
+    matchLabels:
+      app: cosmetics
+  template:
+    metadata:
+      labels:
+        app: cosmetics
+    spec:
+      imagePullSecrets:
+        - name: ghcr
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: cosmetics
+          image: IMAGE
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: cosmetics-env
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8080 }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /healthz, port: 8080 }
+            periodSeconds: 30
+          resources:
+            requests: { cpu: 20m, memory: 96Mi }
+            limits: { memory: 384Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: cosmetics-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cosmetics
+  namespace: cosmetics
+spec:
+  selector:
+    app: cosmetics
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: cosmetics-from-tunnel
+  namespace: cosmetics
+spec:
+  podSelector:
+    matchLabels:
+      app: cosmetics
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: finance
+          podSelector:
+            matchLabels:
+              app: cloudflared
+      ports:
+        - port: 8080

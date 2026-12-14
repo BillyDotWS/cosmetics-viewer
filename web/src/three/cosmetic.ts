@@ -1,0 +1,359 @@
+import * as THREE from "three";
+import type { Cosmetic, Visual } from "../catalog";
+import { assetIndex, blockFaces, blockMesh, entityModel, itemMesh, loadImage, material, pixelTexture, skullMesh, skinUrl } from "./assets";
+import { buildGeo, type GeoModel } from "./geo";
+import { particleEffect, type Shape } from "./particles";
+
+export interface Built {
+  object: THREE.Object3D;
+  update(t: number, dt: number): void;
+  /** True when the scene keeps moving (particles), so stills should advance time first. */
+  animated: boolean;
+}
+
+export const CHAT_COLORS: Record<string, string> = {
+  black: "#000000", dark_blue: "#0000aa", dark_green: "#00aa00", dark_aqua: "#00aaaa",
+  dark_red: "#aa0000", dark_purple: "#aa00aa", gold: "#ffaa00", gray: "#aaaaaa",
+  dark_gray: "#555555", blue: "#5555ff", green: "#55ff55", aqua: "#55ffff",
+  red: "#ff5555", light_purple: "#ff55ff", yellow: "#ffff55", white: "#ffffff",
+};
+
+const DYES: Record<string, string> = {
+  white: "#f9fffe", orange: "#f9801d", magenta: "#c74ebd", light_blue: "#3ab3da",
+  yellow: "#fed83d", lime: "#80c71f", pink: "#f38baa", gray: "#474f52",
+  light_gray: "#9d9d97", cyan: "#169c9c", purple: "#8932b8", blue: "#3c44aa",
+  brown: "#835432", green: "#5e7c16", red: "#b02e26", black: "#1d1d21",
+};
+
+// Java entity ids that Bedrock files under another name.
+const ENTITY_ALIASES: Record<string, string> = {
+  zombified_piglin: "zombie_pigman",
+  evoker: "evocation_illager",
+  end_crystal: "ender_crystal",
+  experience_orb: "xp_orb",
+  snowman: "snow_golem",
+  mushroom_cow: "mooshroom",
+  pig_zombie: "zombie_pigman",
+};
+
+const still = (object: THREE.Object3D): Built => ({ object, update() {}, animated: false });
+const strip = (key?: string) => (key ?? "").replace(/^minecraft:/, "");
+
+/** Scales and centres an object so its largest side is `size` and it stands on y = 0. */
+export function fit(object: THREE.Object3D, size = 2): THREE.Object3D {
+  const box = new THREE.Box3().setFromObject(object);
+  const dims = box.getSize(new THREE.Vector3());
+  const scale = size / Math.max(dims.x, dims.y, dims.z, 0.001);
+  const wrap = new THREE.Group();
+  object.position.sub(box.getCenter(new THREE.Vector3())).add(new THREE.Vector3(0, dims.y / 2, 0));
+  wrap.add(object);
+  wrap.scale.setScalar(scale);
+  return wrap;
+}
+
+async function iconObject(icon: string | undefined, tint?: string): Promise<THREE.Object3D | null> {
+  const id = strip(icon);
+  if (!id || id === "air") return null;
+  const { java } = await assetIndex();
+  if (java.has(`item/${id}`)) return itemMesh(`item/${id}`, tint);
+  const faces = await blockFaces(id);
+  if (faces) return blockMesh(faces);
+  if (java.has(`block/${id}`)) return itemMesh(`block/${id}`, tint);
+  return null;
+}
+
+async function entityObject(entity: string, variant?: string): Promise<THREE.Object3D | null> {
+  const { entities } = await assetIndex();
+  let name = strip(entity);
+  name = ENTITY_ALIASES[name] ?? name;
+  const v = (variant ?? "").toLowerCase();
+  if (entities.has(v)) name = v;
+  if (!entities.has(name)) return null;
+  const model = await entityModel(name);
+  if (v.includes("baby")) model.scale.setScalar(0.6);
+  return model;
+}
+
+export async function mannequin(skin?: string): Promise<THREE.Group> {
+  return entityModel("player", skin ? skinUrl(skin) : "/mc/java/entity/player/wide/steve.png");
+}
+
+async function tintedTexture(path: string, color: string, overlay?: string): Promise<THREE.Texture> {
+  const img = await loadImage(`/mc/java/${path}.png`);
+  const c = document.createElement("canvas");
+  c.width = img.width;
+  c.height = img.height;
+  const ctx = c.getContext("2d")!;
+  ctx.drawImage(img, 0, 0);
+  ctx.globalCompositeOperation = "multiply";
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.globalCompositeOperation = "destination-in";
+  ctx.drawImage(img, 0, 0);
+  ctx.globalCompositeOperation = "source-over";
+  if (overlay) ctx.drawImage(await loadImage(`/mc/java/${overlay}.png`), 0, 0);
+  return pixelTexture(c);
+}
+
+const ARMOR_CUBES: Record<string, GeoModel["bones"]> = {
+  helmet: [{ name: "head", pivot: [0, 24, 0], cubes: [{ origin: [-4, 24, -4], size: [8, 8, 8], uv: [0, 0], inflate: 1 }] }],
+  chestplate: [
+    { name: "body", pivot: [0, 24, 0], cubes: [{ origin: [-4, 12, -2], size: [8, 12, 4], uv: [16, 16], inflate: 1 }] },
+    { name: "rightArm", pivot: [-5, 22, 0], cubes: [{ origin: [-8, 12, -2], size: [4, 12, 4], uv: [40, 16], inflate: 1 }] },
+    { name: "leftArm", pivot: [5, 22, 0], mirror: true, cubes: [{ origin: [4, 12, -2], size: [4, 12, 4], uv: [40, 16], inflate: 1 }] },
+  ],
+  leggings: [
+    { name: "body", pivot: [0, 24, 0], cubes: [{ origin: [-4, 12, -2], size: [8, 12, 4], uv: [16, 16], inflate: 0.5 }] },
+    { name: "rightLeg", pivot: [-1.9, 12, 0], cubes: [{ origin: [-3.9, 0, -2], size: [4, 12, 4], uv: [0, 16], inflate: 0.5 }] },
+    { name: "leftLeg", pivot: [1.9, 12, 0], mirror: true, cubes: [{ origin: [-0.1, 0, -2], size: [4, 12, 4], uv: [0, 16], inflate: 0.5 }] },
+  ],
+  boots: [
+    { name: "rightLeg", pivot: [-1.9, 12, 0], cubes: [{ origin: [-3.9, 0, -2], size: [4, 12, 4], uv: [0, 16], inflate: 1 }] },
+    { name: "leftLeg", pivot: [1.9, 12, 0], mirror: true, cubes: [{ origin: [-0.1, 0, -2], size: [4, 12, 4], uv: [0, 16], inflate: 1 }] },
+  ],
+};
+
+async function costume(visual: Visual): Promise<THREE.Object3D | null> {
+  const armor = visual.armor;
+  if (!armor) return null;
+  const body = await mannequin();
+  if (armor.slot === "helmet" && visual.skull) {
+    const head = await skullMesh(visual.skull);
+    head.scale.setScalar(1.18);
+    head.position.y = 1.5 - 0.29;
+    body.add(head);
+    return body;
+  }
+  const leggings = armor.slot === "leggings";
+  const path = leggings ? "entity/equipment/humanoid_leggings/leather" : "entity/equipment/humanoid/leather";
+  const tex = await tintedTexture(path, armor.color ?? "#a06540", leggings ? "entity/equipment/humanoid_leggings/leather_overlay" : "entity/equipment/humanoid/leather_overlay");
+  const bones = ARMOR_CUBES[armor.slot] ?? ARMOR_CUBES.chestplate;
+  body.add(buildGeo({ w: 64, h: 32, bones }, material(tex)));
+  return body;
+}
+
+async function banner(visual: NonNullable<Visual["banner"]>): Promise<THREE.Object3D> {
+  const c = document.createElement("canvas");
+  c.width = 20;
+  c.height = 40;
+  const ctx = c.getContext("2d")!;
+  const layer = async (pattern: string, color: string) => {
+    const img = await loadImage(`/mc/java/entity/banner/${pattern}.png`);
+    const tmp = document.createElement("canvas");
+    tmp.width = 20;
+    tmp.height = 40;
+    const t = tmp.getContext("2d")!;
+    t.drawImage(img, 1, 1, 20, 40, 0, 0, 20, 40);
+    t.globalCompositeOperation = "multiply";
+    t.fillStyle = DYES[color] ?? color;
+    t.fillRect(0, 0, 20, 40);
+    t.globalCompositeOperation = "destination-in";
+    t.drawImage(img, 1, 1, 20, 40, 0, 0, 20, 40);
+    ctx.drawImage(tmp, 0, 0);
+  };
+  await layer("base", visual.base ?? "white");
+  for (const p of visual.patterns ?? []) {
+    try {
+      await layer(strip(p.pattern), p.color);
+    } catch {
+      // pattern texture missing in this version
+    }
+  }
+  const group = new THREE.Group();
+  const cloth = new THREE.Mesh(new THREE.BoxGeometry(1, 2, 0.06), material(pixelTexture(c)));
+  cloth.position.y = 1.3;
+  const wood = new THREE.MeshLambertMaterial({ color: "#6b4a2b" });
+  const pole = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.8, 0.12), wood);
+  pole.position.set(0, 1.4, -0.1);
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.12, 0.12), wood);
+  bar.position.set(0, 2.36, -0.04);
+  group.add(cloth, pole, bar);
+  return group;
+}
+
+let fontReady: Promise<unknown> | null = null;
+
+/** Text drawn the way Minecraft draws a name above a player. */
+export async function nameTag(text: string, colors: string[] = ["white"], height = 0.32): Promise<THREE.Mesh> {
+  fontReady ??= document.fonts.load('32px "Pixelify Sans"');
+  await fontReady;
+  const px = 32;
+  const c = document.createElement("canvas");
+  const ctx = c.getContext("2d")!;
+  ctx.font = `${px}px "Pixelify Sans"`;
+  const w = Math.ceil(ctx.measureText(text).width) + 24;
+  c.width = w;
+  c.height = px + 16;
+  ctx.font = `${px}px "Pixelify Sans"`;
+  ctx.fillStyle = "rgba(0,0,0,0.32)";
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.textBaseline = "middle";
+  const hexes = colors.map((col) => CHAT_COLORS[col] ?? col);
+  let x = 12;
+  [...text].forEach((ch, i) => {
+    const color = hexes[Math.floor((i / text.length) * hexes.length)] ?? "#ffffff";
+    ctx.fillStyle = "rgba(0,0,0,0.6)";
+    ctx.fillText(ch, x + 3, c.height / 2 + 3);
+    ctx.fillStyle = color;
+    ctx.fillText(ch, x, c.height / 2);
+    x += ctx.measureText(ch).width;
+  });
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.minFilter = THREE.LinearFilter;
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry((height * c.width) / c.height, height),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }),
+  );
+  return mesh;
+}
+
+function particleShape(item: Cosmetic, visual: Visual): Shape {
+  if (visual.shape) {
+    const s = visual.shape.toLowerCase();
+    if (s.includes("wing")) return "wings";
+    if (s.includes("halo") || s.includes("ring") || s.includes("crown")) return "halo";
+    if (s.includes("helix") || s.includes("spiral")) return "helix";
+    if (s.includes("cloud")) return "cloud";
+  }
+  switch (item.category) {
+    case "GADGET_ARROW_TRAIL":
+      return "trail";
+    case "GADGET_DOUBLE_JUMP":
+      return "fountain";
+    case "GADGET_DEATH":
+    case "GADGET_WIN_EFFECT":
+      return "burst";
+    default:
+      return "aura";
+  }
+}
+
+async function withParticles(base: THREE.Object3D, item: Cosmetic, visual: Visual): Promise<Built> {
+  const shape = particleShape(item, visual);
+  const effect = await particleEffect(visual.particles ?? [], shape, visual.dust);
+  const group = new THREE.Group();
+  group.add(base, effect.object);
+  if (shape === "trail") {
+    const arrow = await iconObject("minecraft:arrow");
+    if (arrow) {
+      arrow.rotation.z = -Math.PI / 4;
+      arrow.scale.setScalar(0.7);
+      group.add(arrow);
+      base.visible = false;
+      return {
+        object: group,
+        animated: true,
+        update(t, dt) {
+          const x = ((t * 1.6) % 3) - 1.5;
+          arrow.position.set(x, 1.2 + Math.sin(x * 1.5) * 0.3, 0);
+          arrow.rotation.z = -Math.PI / 4 - Math.cos(x * 1.5) * 0.4;
+          effect.update(t, dt);
+        },
+      };
+    }
+  }
+  return { object: group, animated: true, update: effect.update };
+}
+
+/** Builds the 3D scene for one cosmetic. Always resolves; unknown visuals fall back to a tag. */
+export async function buildCosmetic(item: Cosmetic): Promise<Built> {
+  const visual: Visual = item.visual ?? {};
+  try {
+    switch (item.category) {
+      case "GADGET_MORPH":
+      case "PET":
+      case "GADGET_MOUNT": {
+        if (visual.skin) return still(await mannequin(visual.skin));
+        if (visual.entity) {
+          const mob = await entityObject(visual.entity, visual.variant);
+          if (mob) return still(fit(mob, 2));
+        }
+        if (visual.block) {
+          const obj = await iconObject(visual.block);
+          if (obj) return still(fit(obj, 1.4));
+        }
+        break;
+      }
+      case "GADGET_BALLOON": {
+        let obj: THREE.Object3D | null = null;
+        if (visual.entity) obj = await entityObject(visual.entity, visual.variant);
+        if (!obj && visual.skull) obj = await skullMesh(visual.skull);
+        if (!obj) obj = await iconObject(visual.block ?? visual.icon);
+        if (obj) {
+          const balloon = fit(obj, 1);
+          balloon.position.y = 1.4;
+          const lead = new THREE.Mesh(new THREE.BoxGeometry(0.03, 1.4, 0.03), new THREE.MeshLambertMaterial({ color: "#5b4632" }));
+          lead.position.y = 0.7;
+          const group = new THREE.Group();
+          group.add(balloon, lead);
+          return {
+            object: group,
+            animated: true,
+            update(t) {
+              balloon.position.y = 1.4 + Math.sin(t * 1.6) * 0.06;
+              balloon.rotation.y = Math.sin(t * 0.7) * 0.25;
+            },
+          };
+        }
+        break;
+      }
+      case "GADGET_HAT": {
+        if (visual.skull) return still(await skullMesh(visual.skull));
+        break;
+      }
+      case "GADGET_COSTUME": {
+        const obj = await costume(visual);
+        if (obj) return still(obj);
+        break;
+      }
+      case "GADGET_FLAG": {
+        if (visual.banner) return still(await banner(visual.banner));
+        break;
+      }
+      case "GADGET_PARTICLE":
+      case "GADGET_ARROW_TRAIL":
+      case "GADGET_DOUBLE_JUMP":
+      case "GADGET_DEATH":
+      case "GADGET_WIN_EFFECT": {
+        if (visual.particles?.length || visual.shape) return withParticles(await mannequin(), item, visual);
+        break;
+      }
+      case "TITLE":
+      case "GADGET_LEVEL_PREFIX":
+      case "GADGET_DIVINE_SYMBOL":
+      case "GADGET_WEAPON_NAME": {
+        const text = visual.title?.text ?? item.name;
+        const tag = await nameTag(text, visual.title?.colors ?? ["gold"]);
+        const group = new THREE.Group();
+        if (item.category === "GADGET_WEAPON_NAME") {
+          const sword = await iconObject(visual.icon ?? "minecraft:diamond_sword");
+          if (sword) {
+            sword.position.y = 1;
+            sword.rotation.z = Math.PI / 4;
+            group.add(sword);
+          }
+          tag.position.y = 1.9;
+        } else {
+          group.add(await mannequin());
+          tag.position.y = 2.25;
+        }
+        group.add(tag);
+        return {
+          object: group,
+          animated: false,
+          update(_t, _dt) {
+            tag.quaternion.copy(group.parent?.userData.camera?.quaternion ?? tag.quaternion);
+          },
+        };
+      }
+    }
+    if (visual.skull) return still(await skullMesh(visual.skull));
+    const icon = await iconObject(visual.icon);
+    if (icon) return still(icon);
+  } catch (err) {
+    console.warn(`3D view for ${item.id} fell back`, err);
+  }
+  const tag = await nameTag(item.name, ["white"], 0.4);
+  return still(tag);
+}
