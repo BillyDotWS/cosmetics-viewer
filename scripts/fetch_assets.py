@@ -292,6 +292,70 @@ def add_segments(name: str, bones: list[dict]) -> list[dict]:
     return bones
 
 
+# Bones the game parents in code, not in the geometry: child -> parent. A child's pivot and cubes
+# are written as if its parent's pivot sat at the model origin (0, 24, 0), as in Java's ModelDragon.
+HIERARCHY = {
+    "ender_dragon": {
+        "wingtip": "wing", "wingtip1": "wing1",
+        "frontlegtip": "frontleg", "frontfoot": "frontlegtip",
+        "frontlegtip1": "frontleg1", "frontfoot1": "frontlegtip1",
+        "rearlegtip": "rearleg", "rearfoot": "rearlegtip",
+        "rearlegtip1": "rearleg1", "rearfoot1": "rearlegtip1",
+    },
+}
+
+# Bones the game draws as a mirror image of another (Java renders the dragon's wings twice,
+# the second time scaled by -1 on x): bone -> the bone it copies the pose of.
+MIRRORED = {
+    "ender_dragon": {"wing1": "wing", "wingtip1": "wingtip"},
+}
+
+
+def fix_hierarchy(name: str, bones: list[dict]) -> None:
+    parents = HIERARCHY.get(name, {})
+    by_name = {b["name"]: b for b in bones}
+
+    def shift(bone: dict, d: list[float]) -> None:
+        bone["pivot"] = [bone.get("pivot", [0, 0, 0])[i] + d[i] for i in range(3)]
+        for cube in bone.get("cubes", []):
+            cube["origin"] = [cube["origin"][i] + d[i] for i in range(3)]
+            if "pivot" in cube:
+                cube["pivot"] = [cube["pivot"][i] + d[i] for i in range(3)]
+
+    done: set[str] = set()
+
+    def place(child: str) -> None:
+        if child in done or child not in by_name or parents.get(child) not in by_name:
+            return
+        parent = parents[child]
+        place(parent)  # a foot moves with its leg tip, which first moves with its leg
+        pivot = by_name[parent].get("pivot", [0, 0, 0])
+        shift(by_name[child], [pivot[0], pivot[1] - 24, pivot[2]])
+        by_name[child]["parent"] = parent
+        done.add(child)
+
+    for child in parents:
+        place(child)
+
+    mirrored = MIRRORED.get(name, {})
+    for bone_name, source in mirrored.items():
+        bone, src = by_name.get(bone_name), by_name.get(source)
+        if not bone or not src:
+            continue
+        # Mirror across the plane x = (the mirrored subtree's root pivot x).
+        root = bone
+        while root.get("parent") in mirrored:
+            root = by_name[root["parent"]]
+        x0 = root["pivot"][0]
+        bone["pivot"] = [2 * x0 - bone["pivot"][0], *bone["pivot"][1:]]
+        for cube in bone.get("cubes", []):
+            cube["origin"] = [2 * x0 - cube["origin"][0] - cube["size"][0], *cube["origin"][1:]]
+            cube["mirror"] = not cube.get("mirror", False)
+        # A mirror image turns the other way about y and z.
+        rot = src.get("rotation") or [0, 0, 0]
+        bone["rotation"] = [rot[0], -rot[1], -rot[2]]
+
+
 def pose_bones(bones: list[dict], desc: dict, animations: dict, controllers: dict) -> None:
     """Bakes the mob's resting animations into its bones: rotations onto `rotation`, moves into `offset`.
 
@@ -397,6 +461,7 @@ def entities() -> None:
         if name != "player":  # the player is posed by the viewer around the skin it is given
             bones = add_segments(name, bones)
             pose_bones(bones, desc, animations, controllers)
+            fix_hierarchy(name, bones)
         if name != "player":  # player skins are swapped in later and use the overlay layers
             drop_empty_cubes(bones, png, geo["w"], geo["h"])
         model = {"w": geo["w"], "h": geo["h"], "bones": bones}
