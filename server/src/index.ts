@@ -253,6 +253,16 @@ app.use("/assets/*", async (c, next) => {
   await next();
   if (c.res.status === 200) c.header("Cache-Control", "public, max-age=31536000, immutable");
 });
+// Game models and textures keep their names across builds: revalidate them (a cheap 304), or
+// browsers guess a lifetime from Last-Modified and keep showing a model after it is fixed.
+app.use("/mc/*", async (c, next) => {
+  await next();
+  if (c.res.status === 200) c.header("Cache-Control", "no-cache");
+});
+app.use("/models/*", async (c, next) => {
+  await next();
+  if (c.res.status === 200) c.header("Cache-Control", "no-cache");
+});
 app.use("/*", serveStatic({ root: webRoot }));
 const shell = () => readFileSync(`${webRoot}/index.html`, "utf8");
 app.get("*", (c) => c.html(shell()));
