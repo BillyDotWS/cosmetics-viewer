@@ -92,6 +92,7 @@ ENTITIES: dict[str, list[tuple[str, str, str | None]]] = {
     "villager": [("villager#main", "entity/villager/villager", "npc.VillagerModel")],
     "villager_baby": [("villager_baby#main", "entity/villager/villager_baby", "npc.BabyVillagerModel")],
     "wither": [("wither#main", "entity/wither/wither", "monster.wither.WitherBossModel")],
+    "wither_skull": [("wither_skull#main", "entity/wither/wither", None)],
     "wither_skeleton": [("wither_skeleton#main", "entity/skeleton/wither_skeleton", "monster.skeleton.SkeletonModel")],
     "wolf": [("wolf#main", "entity/wolf/wolf", "animal.wolf.AdultWolfModel")],
     "wolf_baby": [("wolf_baby#main", "entity/wolf/wolf_baby", "animal.wolf.BabyWolfModel")],

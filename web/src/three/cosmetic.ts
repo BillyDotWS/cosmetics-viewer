@@ -3,7 +3,8 @@ import type { Cosmetic, Visual } from "../catalog";
 import { assetIndex, blockFaces, blockMesh, entityModel, itemMesh, loadImage, material, modelLayer, pixelTexture, skullMesh, skinUrl } from "./assets";
 import { customModel } from "./bbmodel";
 import { itemObject } from "./itemModel";
-import { particleEffect, pixelArtEffect, type Effect, type Shape } from "./particles";
+import { particleEffect, particleField, pixelArtEffect, type Effect, type Shape } from "./particles";
+import { winScene, type Kit } from "./wineffects";
 
 export interface Built {
   object: THREE.Object3D;
@@ -119,6 +120,53 @@ const ARMOR_PARTS: Record<string, ReadonlySet<string>> = {
   chestplate: new Set(["body", "right_arm", "left_arm"]),
   leggings: new Set(["body", "right_leg", "left_leg"]),
   boots: new Set(["right_leg", "left_leg"]),
+};
+
+/** Puts a full set of armour on a player-shaped model: a vanilla material, or leather dyed `color`. */
+async function dress(body: THREE.Object3D, kind: string, color?: string, slots = ["helmet", "chestplate", "leggings", "boots"]) {
+  for (const slot of slots) {
+    const leggings = slot === "leggings";
+    const dir = leggings ? "entity/equipment/humanoid_leggings" : "entity/equipment/humanoid";
+    const tex = kind === "leather"
+      ? await tintedTexture(`${dir}/leather`, color ?? "#a06540", `${dir}/leather_overlay`)
+      : `/mc/java/${dir}/${kind}.png`;
+    body.children[0].add(await modelLayer(`player_${slot}`, tex, ARMOR_PARTS[slot]));
+  }
+}
+
+const blockCache = new Map<string, Promise<THREE.Object3D>>();
+
+/** Everything a win-effect scene builds with. */
+const kit: Kit = {
+  block(id) {
+    const key = strip(id);
+    let hit = blockCache.get(key);
+    if (!hit) {
+      hit = (async () => {
+        const faces = await blockFaces(key);
+        if (faces) return blockMesh(faces);
+        const icon = await iconObject(key);
+        return icon ?? new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ color: "#888888" }));
+      })();
+      blockCache.set(key, hit);
+    }
+    return hit.then((proto) => proto.clone());
+  },
+  item: (id) => iconObject(id),
+  mob: (entity, variant) => entityObject(entity, variant),
+  async player(skin) {
+    if (!skin) return mannequin();
+    if (skin.startsWith("/")) return entityModel("player", skin);
+    return mannequin(skin);
+  },
+  skull: (url) => skullMesh(url),
+  particles: (ids) => particleField(ids),
+  text: (text, colors) => nameTag(text, colors),
+  banner: (visual) => banner(visual),
+  armor: (body, kind, color, slots) => dress(body, kind, color, slots),
+  async model(name, height) {
+    return fit(await customModel(name), height);
+  },
 };
 
 async function costume(visual: Visual): Promise<THREE.Object3D | null> {
@@ -387,11 +435,27 @@ export async function buildCosmetic(item: Cosmetic): Promise<Built> {
         if (visual.banner) return still(await banner(visual.banner));
         break;
       }
+      case "GADGET_WIN_EFFECT": {
+        const scene = await winScene(item.id, kit);
+        if (scene) {
+          return {
+            object: scene.object,
+            animated: true,
+            bounds: scene.bounds,
+            stillTime: scene.still,
+            fromBehind: scene.fromBehind,
+            update: (t, dt) => scene.update(t % scene.length, dt),
+          };
+        }
+        if (visual.particles?.length || visual.image || visual.items?.length) {
+          return withParticles(await mannequin(), item, visual);
+        }
+        break;
+      }
       case "GADGET_PARTICLE":
       case "GADGET_ARROW_TRAIL":
       case "GADGET_DOUBLE_JUMP":
-      case "GADGET_DEATH":
-      case "GADGET_WIN_EFFECT": {
+      case "GADGET_DEATH": {
         if (visual.particles?.length || visual.image || visual.items?.length) {
           return withParticles(await mannequin(), item, visual);
         }
