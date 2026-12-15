@@ -92,6 +92,8 @@ ENTITIES: dict[str, list[tuple[str, str, str | None]]] = {
     "villager": [("villager#main", "entity/villager/villager", "npc.VillagerModel")],
     "villager_baby": [("villager_baby#main", "entity/villager/villager_baby", "npc.BabyVillagerModel")],
     "wither": [("wither#main", "entity/wither/wither", "monster.wither.WitherBossModel")],
+    # Exported unposed: its setupAnim hides the arms for a default (armless) stand.
+    "armor_stand": [("armor_stand#main", "entity/armorstand/armorstand", None)],
     "wither_skull": [("wither_skull#main", "entity/wither/wither", None)],
     "wither_skeleton": [("wither_skeleton#main", "entity/skeleton/wither_skeleton", "monster.skeleton.SkeletonModel")],
     "wolf": [("wolf#main", "entity/wolf/wolf", "animal.wolf.AdultWolfModel")],
@@ -156,6 +158,26 @@ def textures(jar: zipfile.ZipFile) -> set[str]:
     (OUT / "java" / "VERSION").write_text(VERSION)
     print(f"java {VERSION}: {len(written)} textures")
     return written
+
+
+ROOMS = Path(__file__).resolve().parent.parent / "web" / "public" / "rooms"
+
+
+def bake_rooms(jar: zipfile.ZipFile) -> None:
+    """Bakes every block state the win-effect rooms use into mc/blockmodels.json (see blockmodels.py)."""
+    from blockmodels import Baker
+
+    blockstates, models = {}, {}
+    for name in jar.namelist():
+        if name.startswith("assets/minecraft/blockstates/") and name.endswith(".json"):
+            blockstates[name.rsplit("/", 1)[1][:-5]] = json.loads(jar.read(name))
+        elif name.startswith("assets/minecraft/models/") and name.endswith(".json"):
+            models[name[len("assets/minecraft/models/"):-5]] = json.loads(jar.read(name))
+    states = sorted({s for f in ROOMS.glob("*.json") for s in json.loads(f.read_text(encoding="utf-8"))["palette"]})
+    baker = Baker(blockstates, models)
+    baked = {s: baker.bake(s) for s in states}
+    (OUT / "blockmodels.json").write_text(json.dumps(baked, separators=(",", ":")))
+    print(f"blockmodels: {len(baked)} states" + (f", missing {sorted(baker.missing)}" if baker.missing else ""))
 
 
 class ItemModels:
@@ -372,5 +394,6 @@ if __name__ == "__main__":
     client = fetch(meta["downloads"]["client"]["url"], meta["downloads"]["client"]["sha1"])
     jar = zipfile.ZipFile(io.BytesIO(client))
     available = textures(jar)
+    bake_rooms(jar)
     write_index(available, ItemModels(jar).write_all(OUT / "items"))
     export_models(client, meta)

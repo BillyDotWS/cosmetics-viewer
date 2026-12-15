@@ -5,6 +5,7 @@ import { customModel } from "./bbmodel";
 import { itemObject } from "./itemModel";
 import { particleEffect, particleField, pixelArtEffect, type Effect, type Shape } from "./particles";
 import { winScene, type Kit } from "./wineffects";
+import type { View } from "./render";
 
 export interface Built {
   object: THREE.Object3D;
@@ -17,6 +18,8 @@ export interface Built {
   wearer?: THREE.Object3D;
   /** The box the camera frames, for scenes whose pieces move (win effects). */
   bounds?: THREE.Box3;
+  /** A fixed camera (win rooms: where the players stand). */
+  view?: View;
   /** Seconds into the loop the album still shows. */
   stillTime?: number;
 }
@@ -154,12 +157,17 @@ const kit: Kit = {
   },
   item: (id) => iconObject(id),
   mob: (entity, variant) => entityObject(entity, variant),
+  // A skin that fails to load (the texture server is down, say) falls back to Steve rather than
+  // taking the whole scene down with it.
   async player(skin) {
     if (!skin) return mannequin();
-    if (skin.startsWith("/")) return entityModel("player", skin);
-    return mannequin(skin);
+    try {
+      return await (skin.startsWith("/") ? entityModel("player", skin) : mannequin(skin));
+    } catch {
+      return mannequin();
+    }
   },
-  skull: (url) => skullMesh(url),
+  skull: (url) => skullMesh(url).catch(() => skullMesh("/mc/java/entity/player/wide/steve.png")),
   particles: (ids) => particleField(ids),
   text: (text, colors) => nameTag(text, colors),
   banner: (visual) => banner(visual),
@@ -442,6 +450,7 @@ export async function buildCosmetic(item: Cosmetic): Promise<Built> {
             object: scene.object,
             animated: true,
             bounds: scene.bounds,
+            view: scene.view,
             stillTime: scene.still,
             fromBehind: scene.fromBehind,
             update: (t, dt) => scene.update(t % scene.length, dt),

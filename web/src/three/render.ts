@@ -83,6 +83,25 @@ export function frame(camera: THREE.PerspectiveCamera, object: THREE.Object3D | 
   camera.updateProjectionMatrix();
 }
 
+/** Where a scene wants its camera: the game's own view, eye position and the point it looks at. */
+export interface View {
+  from: THREE.Vector3;
+  at: THREE.Vector3;
+  /** Vertical field of view in degrees; the game's default is 70. */
+  fov?: number;
+}
+
+export function aim(camera: THREE.PerspectiveCamera, view: View, target: THREE.Vector3) {
+  camera.fov = view.fov ?? 70;
+  camera.position.copy(view.from);
+  target.copy(view.at);
+  const dist = view.from.distanceTo(view.at);
+  camera.near = Math.max(0.05, dist / 100);
+  camera.far = dist * 30 + 200;
+  camera.lookAt(target);
+  camera.updateProjectionMatrix();
+}
+
 // Stills for the album: one hidden renderer, a queue, a cache.
 
 const SIZE = 256;
@@ -125,7 +144,8 @@ async function renderStill(item: Cosmetic): Promise<string> {
   // Effects are framed on the wearer plus a margin, so every particle tile shows the player at
   // the same size; the particles' own bounds swing widely between effects and frames.
   const subject = built.bounds ?? (built.wearer ? new THREE.Box3().setFromObject(built.wearer).expandByVector(new THREE.Vector3(0.25, 0.15, 0.25)) : built.object);
-  frame(camera, subject, target, 1, built.fromBehind);
+  if (built.view) aim(camera, built.view, target);
+  else frame(camera, subject, target, 1, built.fromBehind);
   if (built.stillTime === undefined) built.update(2.6, 0);
   if (built.wearer) emphasiseEffect(built);
   const r = getRenderer();

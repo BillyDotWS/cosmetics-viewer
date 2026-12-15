@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import type { Cosmetic } from "../catalog";
 import { buildCosmetic } from "../three/cosmetic";
-import { frame, lights } from "../three/render";
+import { aim, frame, lights } from "../three/render";
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -51,7 +51,15 @@ export function Stage({ item }: { item: Cosmetic }) {
         if (disposed) return;
         scene.add(built.object);
         if (built.animated && !built.bounds) for (let i = 0; i < 40; i++) built.update(i / 30, 1 / 30);
-        frame(camera, built.bounds ?? built.object, controls.target, 1.05, built.fromBehind, true);
+        if (built.view) {
+          // A win room is built to be seen from where the players stand; keep the turn small.
+          aim(camera, built.view, controls.target);
+          controls.autoRotate = false;
+          const offset = camera.position.clone().sub(controls.target);
+          const az = Math.atan2(offset.x, offset.z);
+          controls.minAzimuthAngle = az - 0.6;
+          controls.maxAzimuthAngle = az + 0.6;
+        } else frame(camera, built.bounds ?? built.object, controls.target, 1.05, built.fromBehind, true);
         controls.minDistance = camera.position.distanceTo(controls.target) * 0.45;
         controls.maxDistance = camera.position.distanceTo(controls.target) * 2.2;
         update = built.update;

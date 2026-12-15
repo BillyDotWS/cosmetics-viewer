@@ -4,7 +4,9 @@ FROM python:3.13-slim AS assets
 COPY --from=eclipse-temurin:25-jdk /opt/java/openjdk /opt/java/openjdk
 ENV PATH=/opt/java/openjdk/bin:$PATH
 WORKDIR /src
-COPY scripts/fetch_assets.py scripts/ExportModels.java scripts/
+COPY scripts/fetch_assets.py scripts/ExportModels.java scripts/blockmodels.py scripts/
+# The rooms' block states are baked into block models from the client jar.
+COPY web/public/rooms web/public/rooms
 RUN mkdir -p web/public && python scripts/fetch_assets.py
 
 FROM node:22-alpine AS web
