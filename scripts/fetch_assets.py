@@ -27,6 +27,11 @@ from pathlib import Path
 
 # Pinned so a new Minecraft release cannot change the models under a deployed site.
 VERSION = "26.4"
+# The build runs the client's code, so the version's files are pinned here, not only checked
+# against the manifest they came from. The version JSON lists every library's SHA-1, so pinning
+# it pins those too. Update all three together.
+VERSION_JSON_SHA1 = "bd4b52d05a8ff49bef228d21b9ea5f60fda1d70a"
+CLIENT_SHA1 = "4c2bf9e253762186ec9d85a4583ace96caa2a82e"
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "web" / "public" / "mc"
@@ -390,8 +395,8 @@ if __name__ == "__main__":
     entry = next((v for v in manifest["versions"] if v["id"] == VERSION), None)
     if entry is None:
         sys.exit(f"version {VERSION} is not in the manifest")
-    meta = json.loads(fetch(entry["url"], entry["sha1"]))
-    client = fetch(meta["downloads"]["client"]["url"], meta["downloads"]["client"]["sha1"])
+    meta = json.loads(fetch(entry["url"], VERSION_JSON_SHA1))
+    client = fetch(meta["downloads"]["client"]["url"], CLIENT_SHA1)
     jar = zipfile.ZipFile(io.BytesIO(client))
     available = textures(jar)
     bake_rooms(jar)

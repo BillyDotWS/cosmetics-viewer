@@ -200,30 +200,56 @@ const LEGACY_COPIES: ReadonlyArray<readonly [number, number, number, number, num
   [40, 20, 0, 32, 4, 12], [44, 20, -8, 32, 4, 12], [48, 20, -16, 32, 4, 12], [52, 20, -8, 32, 4, 12],
 ];
 
-/** A legacy 64x32 skin in the 64x64 layout, its left limbs mirrored from the right ones. */
-function modernSkin(legacy: HTMLImageElement | HTMLCanvasElement): HTMLCanvasElement {
-  const s = legacy.width / 64;
+/**
+ * A skin as SkinTextureDownloader.processLegacySkin leaves it: a legacy 64x32 skin moved to the
+ * 64x64 layout with its left limbs mirrored from the right ones, and the base layer (head, body,
+ * limbs) forced opaque so stray clear pixels show no holes. A legacy skin's hat layer, if it has
+ * no clear pixel at all, was painted solid by old editors and is cleared instead.
+ */
+function processSkin(skin: HTMLImageElement | HTMLCanvasElement): HTMLCanvasElement {
+  const legacy = skin.height * 2 === skin.width;
+  const s = skin.width / 64;
   const c = document.createElement("canvas");
-  c.width = legacy.width;
-  c.height = legacy.width;
-  const ctx = c.getContext("2d");
+  c.width = skin.width;
+  c.height = skin.width;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
   if (!ctx) throw new Error("2D canvas unavailable");
   ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(legacy, 0, 0);
-  for (const [x, y, dx, dy, w, h] of LEGACY_COPIES) {
-    ctx.save();
-    ctx.translate((x + dx + w) * s, (y + dy) * s);
-    ctx.scale(-1, 1);
-    ctx.drawImage(legacy, x * s, y * s, w * s, h * s, 0, 0, w * s, h * s);
-    ctx.restore();
+  ctx.drawImage(skin, 0, 0);
+  if (legacy) {
+    for (const [x, y, dx, dy, w, h] of LEGACY_COPIES) {
+      ctx.save();
+      ctx.translate((x + dx + w) * s, (y + dy) * s);
+      ctx.scale(-1, 1);
+      ctx.drawImage(skin, x * s, y * s, w * s, h * s, 0, 0, w * s, h * s);
+      ctx.restore();
+    }
   }
+  const data = ctx.getImageData(0, 0, c.width, c.height);
+  /** Runs `fn` on the alpha index of every pixel in [x0, x1) x [y0, y1), in 64-wide skin units. */
+  const each = (x0: number, y0: number, x1: number, y1: number, fn: (i: number) => void) => {
+    for (let y = y0 * s; y < y1 * s; y++) for (let x = x0 * s; x < x1 * s; x++) fn((y * c.width + x) * 4 + 3);
+  };
+  const opaque = (x0: number, y0: number, x1: number, y1: number) => each(x0, y0, x1, y1, (i) => (data.data[i] = 255));
+  opaque(0, 0, 32, 16);
+  if (legacy) {
+    let anyClear = false;
+    each(32, 0, 64, 32, (i) => (anyClear ||= data.data[i] < 128));
+    if (!anyClear) each(32, 0, 64, 32, (i) => (data.data[i] = 0));
+  }
+  opaque(0, 16, 64, 32);
+  opaque(16, 48, 48, 64);
+  ctx.putImageData(data, 0, 0);
   return c;
 }
+
+/** Layers drawn with a player's skin, which the game processes on download. */
+const SKINNED = new Set(["player", "player_head"]);
 
 /** A model layer textured with an image URL or a drawn canvas; `parts` limits it to those top-level parts. */
 export async function modelLayer(name: string, texture: string | HTMLCanvasElement, parts?: ReadonlySet<string>): Promise<THREE.Group> {
   const [model, loaded] = await Promise.all([loadModel(name), typeof texture === "string" ? loadImage(texture) : texture]);
-  const img = model.w === model.h && loaded.width === loaded.height * 2 ? modernSkin(loaded) : loaded;
+  const img = SKINNED.has(name) ? processSkin(loaded) : loaded;
   return buildLayer(model, img, pixelTexture(img), parts);
 }
 

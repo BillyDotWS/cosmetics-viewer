@@ -143,6 +143,9 @@ public class ExportModels {
         return array;
     }
 
+    // ModelPart keeps its cubes and children in private fields with no getters. Reading them by
+    // name on the concrete class only holds for the pinned client (fetch_assets.py VERSION); a new
+    // pin must check that ModelPart still has fields named "cubes" and "children".
     private static Object read(Object owner, String field) throws ReflectiveOperationException {
         Field f = owner.getClass().getDeclaredField(field);
         f.setAccessible(true);
