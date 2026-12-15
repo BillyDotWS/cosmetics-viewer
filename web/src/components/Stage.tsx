@@ -51,7 +51,7 @@ export function Stage({ item }: { item: Cosmetic }) {
         if (disposed) return;
         scene.add(built.object);
         if (built.animated && !built.bounds) for (let i = 0; i < 40; i++) built.update(i / 30, 1 / 30);
-        frame(camera, built.bounds ?? built.object, controls.target, 1.05, built.fromBehind);
+        frame(camera, built.bounds ?? built.object, controls.target, 1.05, built.fromBehind, true);
         controls.minDistance = camera.position.distanceTo(controls.target) * 0.45;
         controls.maxDistance = camera.position.distanceTo(controls.target) * 2.2;
         update = built.update;
