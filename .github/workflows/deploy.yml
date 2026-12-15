@@ -30,8 +30,23 @@ jobs:
       - run: npm ci && npx tsc --noEmit
         working-directory: server
 
+  # The asset step exports entity models by running the pinned client jar, which needs Java 25;
+  # the image bundles that JDK, but only main builds the image, so check the export here.
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python scripts/fetch_assets.py
+
   build-deploy:
-    needs: check
+    needs: [check, assets]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
