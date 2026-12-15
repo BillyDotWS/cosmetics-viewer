@@ -12,15 +12,70 @@ export function lights(scene: THREE.Scene) {
   scene.add(rim);
 }
 
-/** Points the camera at an object's bounding box from a three-quarter front view. */
-export function frame(camera: THREE.PerspectiveCamera, object: THREE.Object3D | THREE.Box3, target: THREE.Vector3, distanceScale = 1, fromBehind = false) {
-  const box = object instanceof THREE.Box3 ? object.clone() : new THREE.Box3().setFromObject(object);
-  if (box.isEmpty()) box.set(new THREE.Vector3(-1, 0, -1), new THREE.Vector3(1, 2, 1));
-  const size = box.getSize(new THREE.Vector3());
-  box.getCenter(target);
-  const radius = Math.max(size.x, size.y, size.z, 0.8) * 0.62;
-  const dist = (radius / Math.tan((camera.fov * Math.PI) / 360)) * 1.12 * distanceScale;
+/** World-space points that outline an object: its vertices, or a box's corners. */
+function outline(object: THREE.Object3D | THREE.Box3): THREE.Vector3[] {
+  if (object instanceof THREE.Box3) {
+    const { min, max } = object;
+    return [0, 1, 2, 3, 4, 5, 6, 7].map(
+      (i) => new THREE.Vector3(i & 1 ? max.x : min.x, i & 2 ? max.y : min.y, i & 4 ? max.z : min.z),
+    );
+  }
+  object.updateWorldMatrix(true, true);
+  const points: THREE.Vector3[] = [];
+  object.traverseVisible((o) => {
+    const geo = (o as THREE.Mesh | THREE.Points).geometry as THREE.BufferGeometry | undefined;
+    const pos = geo?.getAttribute("position");
+    if (!geo || !pos) return;
+    // Particle buffers hold unused slots past their draw range.
+    const end = Math.min(pos.count, geo.drawRange.start + geo.drawRange.count);
+    for (let i = geo.drawRange.start; i < end; i++) points.push(new THREE.Vector3().fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld));
+  });
+  return points;
+}
+
+/**
+ * How far from `centre` along `dir` the camera must stand for every point to be in view, with
+ * perspective. With `spin`, for every angle the stage's turntable will show.
+ */
+function fitDistance(points: THREE.Vector3[], centre: THREE.Vector3, dir: THREE.Vector3, camera: THREE.PerspectiveCamera, spin: boolean): number {
+  const tanV = Math.tan((camera.fov * Math.PI) / 360);
+  const tanH = tanV * camera.aspect;
+  const right = new THREE.Vector3().crossVectors(camera.up, dir).normalize();
+  const up = new THREE.Vector3().crossVectors(dir, right);
+  const steps = spin ? 36 : 1;
+  const p = new THREE.Vector3();
+  let need = 0;
+  for (let k = 0; k < steps; k++) {
+    const a = (k / steps) * Math.PI * 2;
+    const cos = Math.cos(a);
+    const sin = Math.sin(a);
+    for (const q of points) {
+      const x = q.x - centre.x;
+      const z = q.z - centre.z;
+      p.set(x * cos + z * sin, q.y - centre.y, z * cos - x * sin);
+      // A point at depth d toward the camera needs dist >= d + offset / tan(half-angle).
+      const depth = p.dot(dir);
+      need = Math.max(need, depth + Math.abs(p.dot(right)) / tanH, depth + Math.abs(p.dot(up)) / tanV);
+    }
+  }
+  return need;
+}
+
+/** Room left around every object, so each one's widest extent sits at the same place in the frame. */
+const PADDING = 1.0;
+
+/**
+ * Points the camera at an object from a three-quarter front view, sized by its actual shape:
+ * a long, low dragon and a cube both reach the same margin. With `spin` the object stays in
+ * view at every angle of the stage's turntable.
+ */
+export function frame(camera: THREE.PerspectiveCamera, object: THREE.Object3D | THREE.Box3, target: THREE.Vector3, distanceScale = 1, fromBehind = false, spin = false) {
+  let points = outline(object);
+  if (!points.length) points = outline(new THREE.Box3(new THREE.Vector3(-1, 0, -1), new THREE.Vector3(1, 2, 1)));
+  new THREE.Box3().setFromPoints(points).getCenter(target);
   const dir = new THREE.Vector3(0.62, 0.32, fromBehind ? -1 : 1).normalize();
+  const minimum = 0.4 / Math.tan((camera.fov * Math.PI) / 360);
+  const dist = Math.max(fitDistance(points, target, dir, camera, spin), minimum) * PADDING * distanceScale;
   camera.position.copy(target).addScaledVector(dir, dist);
   camera.near = dist / 50;
   camera.far = dist * 20;

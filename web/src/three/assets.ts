@@ -1,13 +1,30 @@
 import * as THREE from "three";
-import { buildGeo, type GeoModel } from "./geo";
+import { buildLayer, type JavaModel } from "./javaModel";
 
 const MC = "/mc";
 
-let indexPromise: Promise<{ java: Set<string>; entities: Set<string> }> | null = null;
-export function assetIndex() {
+/** One model layer of an entity and the Java texture path drawn on it. */
+interface EntityLayer {
+  model: string;
+  texture: string;
+}
+
+interface AssetIndex {
+  java: Set<string>;
+  /** Items with a shape from the jar's item models (see itemModel.ts). */
+  items: Set<string>;
+  entities: Map<string, EntityLayer[]>;
+}
+
+let indexPromise: Promise<AssetIndex> | null = null;
+export function assetIndex(): Promise<AssetIndex> {
   indexPromise ??= fetch(`${MC}/index.json`)
     .then((r) => r.json())
-    .then((d: { java: string[]; entities: string[] }) => ({ java: new Set(d.java), entities: new Set(d.entities) }));
+    .then((d: { java: string[]; items: string[]; entities: Record<string, EntityLayer[]> }) => ({
+      java: new Set(d.java),
+      items: new Set(d.items),
+      entities: new Map(Object.entries(d.entities)),
+    }));
   return indexPromise;
 }
 
@@ -50,20 +67,47 @@ export function material(tex: THREE.Texture, opts: Partial<THREE.MeshLambertMate
   return new THREE.MeshLambertMaterial({ map: tex, transparent: true, alphaTest: 0.1, side: THREE.DoubleSide, ...opts });
 }
 
-/** A flat item sprite extruded one pixel deep, the way Minecraft draws held items. */
-export async function itemMesh(path: string, tint?: string): Promise<THREE.Object3D> {
-  const img = firstFrame(await loadImage(`${MC}/java/${path}.png`));
-  const w = img.width;
-  const h = img.height;
+/** One sprite of a generated item model, with the tint the item gives it. */
+export interface SpriteLayer {
+  texture: string;
+  tint?: string | null;
+}
+
+/**
+ * Stacks an item's sprite layers into one RGBA buffer, each tinted, later layers on top: how
+ * Java bakes a generated item model (a dyed helmet under its undyed overlay).
+ */
+async function spritePixels(layers: SpriteLayer[]): Promise<{ w: number; h: number; data: Uint8ClampedArray }> {
+  const images = await Promise.all(layers.map(async (l) => firstFrame(await loadImage(`${MC}/java/${l.texture}.png`))));
+  const w = images[0].width;
+  const h = images[0].height;
   const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
-  const ctx = canvas.getContext("2d")!;
-  ctx.drawImage(img, 0, 0);
-  const data = ctx.getImageData(0, 0, w, h).data;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
+  const out = new Uint8ClampedArray(w * h * 4);
+  layers.forEach((layer, n) => {
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(images[n], 0, 0, w, h);
+    const px = ctx.getImageData(0, 0, w, h).data;
+    // Java multiplies the tint into the sRGB texel values, so read it back in sRGB too.
+    const tint = layer.tint ? new THREE.Color(layer.tint).getRGB({ r: 0, g: 0, b: 0 }, THREE.SRGBColorSpace) : null;
+    for (let i = 0; i < px.length; i += 4) {
+      if (px[i + 3] <= 24) continue;
+      out[i] = tint ? px[i] * tint.r : px[i];
+      out[i + 1] = tint ? px[i + 1] * tint.g : px[i + 1];
+      out[i + 2] = tint ? px[i + 2] * tint.b : px[i + 2];
+      out[i + 3] = px[i + 3];
+    }
+  });
+  return { w, h, data: out };
+}
+
+/** A flat item sprite extruded one pixel deep, the way Minecraft draws held items. */
+export async function itemMesh(layers: SpriteLayer[]): Promise<THREE.Object3D> {
+  const { w, h, data } = await spritePixels(layers);
   const solid = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < h && data[(y * w + x) * 4 + 3] > 24;
 
-  const tintColor = tint ? new THREE.Color(tint) : null;
   const positions: number[] = [];
   const colors: number[] = [];
   const normals: number[] = [];
@@ -84,7 +128,6 @@ export async function itemMesh(path: string, tint?: string): Promise<THREE.Objec
       if (!solid(x, y)) continue;
       const i = (y * w + x) * 4;
       color.setRGB(data[i] / 255, data[i + 1] / 255, data[i + 2] / 255, THREE.SRGBColorSpace);
-      if (tintColor) color.multiply(tintColor);
       const x0 = x * s - 0.5;
       const x1 = x0 + s;
       const y1 = 0.5 - y * s;
@@ -136,34 +179,97 @@ export async function blockMesh(faces: string[], size = 1): Promise<THREE.Object
   return new THREE.Mesh(new THREE.BoxGeometry(size, size, size), mats);
 }
 
-const geoCache = new Map<string, Promise<GeoModel>>();
-// Bedrock textures that are only a dye mask, tinted by the game at runtime, drawn instead from
-// Java's textures, whose layout the Bedrock geometry shares (each layer at its v offset).
-const JAVA_LAYERS: Record<string, Array<[path: string, v: number]>> = {
-  sheep: [["entity/sheep/sheep", 0], ["entity/sheep/sheep_wool", 32]],
-};
+const modelCache = new Map<string, Promise<JavaModel>>();
+function loadModel(name: string): Promise<JavaModel> {
+  let hit = modelCache.get(name);
+  if (!hit) {
+    hit = fetch(`${MC}/models/${name}.json`).then((r) => {
+      if (!r.ok) throw new Error(`model ${name}: ${r.status}`);
+      return r.json();
+    });
+    modelCache.set(name, hit);
+  }
+  return hit;
+}
 
-async function layered(layers: Array<[string, number]>): Promise<HTMLCanvasElement> {
-  const images = await Promise.all(layers.map(([path]) => loadImage(`${MC}/java/${path}.png`)));
+// SkinTextureDownloader.processLegacySkin: a 64x32 skin has no left limbs, so the game mirrors
+// the right arm and leg into the left-limb regions of a 64x64 skin. [x, y, dx, dy, w, h]
+const LEGACY_COPIES: ReadonlyArray<readonly [number, number, number, number, number, number]> = [
+  [4, 16, 16, 32, 4, 4], [8, 16, 16, 32, 4, 4], [0, 20, 24, 32, 4, 12], [4, 20, 16, 32, 4, 12],
+  [8, 20, 8, 32, 4, 12], [12, 20, 16, 32, 4, 12], [44, 16, -8, 32, 4, 4], [48, 16, -8, 32, 4, 4],
+  [40, 20, 0, 32, 4, 12], [44, 20, -8, 32, 4, 12], [48, 20, -16, 32, 4, 12], [52, 20, -8, 32, 4, 12],
+];
+
+/**
+ * A skin as SkinTextureDownloader.processLegacySkin leaves it: a legacy 64x32 skin moved to the
+ * 64x64 layout with its left limbs mirrored from the right ones, and the base layer (head, body,
+ * limbs) forced opaque so stray clear pixels show no holes. A legacy skin's hat layer, if it has
+ * no clear pixel at all, was painted solid by old editors and is cleared instead.
+ */
+function processSkin(skin: HTMLImageElement | HTMLCanvasElement): HTMLCanvasElement {
+  const legacy = skin.height * 2 === skin.width;
+  const s = skin.width / 64;
   const c = document.createElement("canvas");
-  c.width = images[0].width;
-  c.height = Math.max(...images.map((img, i) => layers[i][1] + img.height));
-  const ctx = c.getContext("2d")!;
-  images.forEach((img, i) => ctx.drawImage(img, 0, layers[i][1]));
+  c.width = skin.width;
+  c.height = skin.width;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  if (!ctx) throw new Error("2D canvas unavailable");
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(skin, 0, 0);
+  if (legacy) {
+    for (const [x, y, dx, dy, w, h] of LEGACY_COPIES) {
+      ctx.save();
+      ctx.translate((x + dx + w) * s, (y + dy) * s);
+      ctx.scale(-1, 1);
+      ctx.drawImage(skin, x * s, y * s, w * s, h * s, 0, 0, w * s, h * s);
+      ctx.restore();
+    }
+  }
+  const data = ctx.getImageData(0, 0, c.width, c.height);
+  /** Runs `fn` on the alpha index of every pixel in [x0, x1) x [y0, y1), in 64-wide skin units. */
+  const each = (x0: number, y0: number, x1: number, y1: number, fn: (i: number) => void) => {
+    for (let y = y0 * s; y < y1 * s; y++) for (let x = x0 * s; x < x1 * s; x++) fn((y * c.width + x) * 4 + 3);
+  };
+  const opaque = (x0: number, y0: number, x1: number, y1: number) => each(x0, y0, x1, y1, (i) => (data.data[i] = 255));
+  opaque(0, 0, 32, 16);
+  if (legacy) {
+    let anyClear = false;
+    each(32, 0, 64, 32, (i) => (anyClear ||= data.data[i] < 128));
+    if (!anyClear) each(32, 0, 64, 32, (i) => (data.data[i] = 0));
+  }
+  opaque(0, 16, 64, 32);
+  opaque(16, 48, 48, 64);
+  ctx.putImageData(data, 0, 0);
   return c;
 }
 
+/** Layers drawn with a player's skin, which the game processes on download. */
+const SKINNED = new Set(["player", "player_head"]);
+
+/** A model layer textured with an image URL or a drawn canvas; `parts` limits it to those top-level parts. */
+export async function modelLayer(name: string, texture: string | HTMLCanvasElement, parts?: ReadonlySet<string>): Promise<THREE.Group> {
+  const [model, loaded] = await Promise.all([loadModel(name), typeof texture === "string" ? loadImage(texture) : texture]);
+  const img = SKINNED.has(name) ? processSkin(loaded) : loaded;
+  return buildLayer(model, img, pixelTexture(img), parts);
+}
+
+/**
+ * An entity with all its layers (a sheep's wool, a slime's outer jelly). `textureUrl`
+ * replaces the first layer's texture: a player's skin, a cat's coat.
+ *
+ * The result's only child holds the layers; add further layers (armour) to that child so they
+ * share the turn towards the camera.
+ */
 export async function entityModel(name: string, textureUrl?: string): Promise<THREE.Group> {
-  let model = geoCache.get(name);
-  if (!model) {
-    model = fetch(`${MC}/entities/${name}.json`).then((r) => r.json());
-    geoCache.set(name, model);
-  }
-  const layers = !textureUrl ? JAVA_LAYERS[name] : undefined;
-  const [geo, img] = await Promise.all([model, layers ? layered(layers) : loadImage(textureUrl ?? `${MC}/entities/${name}.png`)]);
-  const mob = buildGeo(geo, material(pixelTexture(img)));
-  // Bedrock models face -Z; turn them to face the camera, which looks from +Z.
+  const layers = (await assetIndex()).entities.get(name);
+  if (!layers) throw new Error(`no model for entity ${name}`);
+  const built = await Promise.all(
+    layers.map((l, i) => modelLayer(l.model, i === 0 && textureUrl ? textureUrl : `${MC}/java/${l.texture}.png`)),
+  );
+  // Java models face -Z; turn them to face the camera, which looks from +Z.
+  const mob = new THREE.Group();
   mob.rotation.y = Math.PI;
+  mob.add(...built);
   const wrap = new THREE.Group();
   wrap.add(mob);
   return wrap;
@@ -176,25 +282,18 @@ export function skinUrl(textureUrl: string): string {
   return `/api/skin/${hash}`;
 }
 
-/** A player head: 8x8x8 head plus the 9x9x9 hat layer, from a 64x64 skin. */
-export async function skullMesh(textureUrl: string): Promise<THREE.Object3D> {
-  const img = await loadImage(skinUrl(textureUrl));
-  const model: GeoModel = {
-    w: 64,
-    h: img.height,
-    bones: [
-      {
-        name: "head",
-        pivot: [0, 0, 0],
-        cubes: [
-          { origin: [-4, 0, -4], size: [8, 8, 8], uv: [0, 0] },
-          { origin: [-4, 0, -4], size: [8, 8, 8], uv: [32, 0], inflate: 0.5 },
-        ],
-      },
-    ],
-  };
-  const group = buildGeo(model, material(pixelTexture(img)));
-  group.position.y = -0.25;
+/** A head from one of the skull models, centred on the origin and facing the camera. */
+export async function headMesh(model: string, textureUrl: string): Promise<THREE.Object3D> {
+  const head = await modelLayer(model, textureUrl);
+  // Skulls are drawn without the entity layer's flip-and-lift offset; centre the head on the origin.
+  head.position.y = -new THREE.Box3().setFromObject(head).getCenter(new THREE.Vector3()).y;
+  const group = new THREE.Group();
   group.rotation.y = Math.PI;
+  group.add(head);
   return group;
+}
+
+/** A player head with its hat layer, from the player's skin. */
+export function skullMesh(textureUrl: string): Promise<THREE.Object3D> {
+  return headMesh("player_head", skinUrl(textureUrl));
 }

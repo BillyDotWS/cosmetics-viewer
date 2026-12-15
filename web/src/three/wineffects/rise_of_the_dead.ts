@@ -1,6 +1,5 @@
 import * as THREE from "three";
-import { blockMesh, loadImage, material, pixelTexture } from "../assets";
-import { buildGeo } from "../geo";
+import { blockMesh, modelLayer } from "../assets";
 import { DEG, TICK, box, crossed, lightning, loadRoom, puff, seeded, v3, type Builder, type Kit, type View } from "./lib";
 
 // LegacyEngine's WinEffectRiseOfTheDead, on RiseOfTheDeadRoom, at midnight, 12 s.
@@ -118,32 +117,31 @@ function holeWalls(cells: Set<string>, solid: (x: number, y: number, z: number) 
   return new THREE.Mesh(g, mat);
 }
 
-/** Sets the pose of every bone of this name (the stand's own and its armour's), Bukkit EulerAngle degrees. */
+/**
+ * Sets the pose of every bone of this name (the stand's own and its armour's), Bukkit EulerAngle
+ * degrees, which ArmorStandModel copies straight into the Java part's rotation.
+ */
 function standPose(model: THREE.Object3D, bone: string, x: number, y = 0, z = 0) {
   model.traverse((o) => {
-    if (o.name.toLowerCase() === bone) o.rotation.set(-x * DEG, -y * DEG, z * DEG, "ZYX");
+    if (o.name.replaceAll("_", "") === bone) o.rotation.set(x * DEG, y * DEG, z * DEG, "ZYX");
   });
 }
 
 /** An armour stand (arms, no base plate) in a zombie head and dyed leather. */
 async function undead(kit: Kit) {
   const stand = (await kit.mob("armor_stand")) ?? (await kit.player());
-  const plate = stand.getObjectByName("baseplate");
-  if (plate?.children[0]) plate.children[0].visible = false;
+  const plate = stand.getObjectByName("base_plate");
+  if (plate) plate.visible = false;
   await kit.armor(stand, "leather", "#375f37", ["chestplate"]);
   await kit.armor(stand, "leather", "#2d3264", ["leggings"]);
   await kit.armor(stand, "leather", "#3c2d1e", ["boots"]);
   const head = stand.getObjectByName("head");
   if (head) {
-    const skull = buildGeo(
-      {
-        w: 64,
-        h: 32,
-        bones: [{ name: "skull", pivot: [0, 0, 0], cubes: [{ origin: [-4, 0, -4], size: [8, 8, 8], uv: [0, 0] }, { origin: [-4, 0, -4], size: [8, 8, 8], uv: [32, 0], inflate: 0.5 }] }],
-      },
-      material(pixelTexture(await loadImage("/mc/entities/zombie.png")), { transparent: false, alphaTest: 0.5 }),
-    );
-    skull.scale.setScalar(1.1875);
+    // The zombie head's parts, without the entity layer's flip: the stand's head is already in the
+    // Java frame, and a worn skull is drawn 1.1875 times its size (CustomHeadLayer).
+    const layer = await modelLayer("zombie_head", "/mc/java/entity/zombie/zombie.png");
+    const skull = layer.children[0];
+    skull.scale.multiplyScalar(1.1875);
     head.add(skull);
   }
   return stand;
@@ -344,7 +342,7 @@ const build: Builder = async (kit) => {
         const risen = k >= RISE + 1;
         standPose(z, "leftarm", risen ? -90 : -160, 0, risen ? 0 : -10);
         standPose(z, "rightarm", risen ? -90 : -160, 0, risen ? 0 : 10);
-        z.getObjectByName("head")?.rotation.set(-a.hx, 0, a.hz, "ZYX");
+        z.getObjectByName("head")?.rotation.set(a.hx, 0, a.hz, "ZYX");
         // Dirt kicked up every 4 ticks while it climbs.
         if (!risen && crossed(tick, dt * 20, Math.floor(tick / 4) * 4)) puff(field, "block", z.position.clone().add(v3(0, 1, 0)), 6, v3(0.3, 0.2, 0.3), 0.05, "#6b4a2f");
       });
@@ -360,14 +358,15 @@ const build: Builder = async (kit) => {
         const dir = path[i + 1].clone().sub(path[i]);
         bat.rotation.y = Math.atan2(dir.x, dir.z);
         const flap = Math.cos((tick + j * 7) * 1.3) * Math.PI * 0.25;
+        // Java bat parts; Y turns the other way in the flipped Java frame.
         const set = (n: string, y: number) => {
           const o = bat.getObjectByName(n);
-          if (o) o.rotation.y = y;
+          if (o) o.rotation.y = -y;
         };
-        set("rightWing", flap);
-        set("leftWing", -flap);
-        set("rightWingTip", flap * 0.5);
-        set("leftWingTip", -flap * 0.5);
+        set("right_wing", flap);
+        set("left_wing", -flap);
+        set("right_wing_tip", flap * 0.5);
+        set("left_wing_tip", -flap * 0.5);
       });
       field.update(dt);
     },

@@ -16,7 +16,7 @@ Live at **https://cosmetics.billy.ws**. Not run by or affiliated with Mineplex.
 web/      Vite + React + three.js single-page app
 server/   Hono on Node: holds the API key, caches, serves the app
 data/     catalog.json, generated from the game's cosmetic enum
-scripts/  extract_catalog.py, extract_visuals.py, fetch_assets.py
+scripts/  extract_catalog.py, extract_visuals.py, fetch_assets.py, ExportModels.java
 k8s/      Deployment on a home k3s cluster behind a Cloudflare tunnel
 ```
 
@@ -24,12 +24,12 @@ All player and ownership data comes from the [Mineplex Public API](https://api.m
 
 The API has no list of cosmetics, so `data/catalog.json` is generated from the game's source (`scripts/extract_catalog.py`). Cosmetics that the game marks `@PublicHide` are left out, and they are filtered out of vaults too.
 
-The 3D models are built in the browser from Minecraft's own assets: Bedrock entity geometry for mobs, extruded item sprites, block textures, player skins for heads and disguises, and the particle sprites for effects. `scripts/fetch_assets.py` downloads them from Mojang when the image is built. They are not stored in this repository.
+The 3D models are built in the browser from Minecraft Java Edition's own assets: mob models, extruded item sprites, block textures, player skins for heads and disguises, and the particle sprites for effects. `scripts/fetch_assets.py` downloads the client jar of one pinned version from Mojang when the image is built. Java keeps mob models in code rather than data files, so `scripts/ExportModels.java` runs the jar's model code and writes each model's parts, resting pose and textured faces to JSON. None of this is stored in this repository.
 
 ## Running it locally
 
 ```sh
-python scripts/fetch_assets.py           # Minecraft textures into web/public/mc
+python scripts/fetch_assets.py           # Minecraft textures and models into web/public/mc (needs Java 25+)
 cd server && npm install
 MINEPLEX_API_KEY=mpk_... PORT=8787 npx tsx src/index.ts
 cd ../web && npm install && npm run dev   # proxies /api to :8787

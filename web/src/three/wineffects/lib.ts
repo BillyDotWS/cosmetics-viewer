@@ -89,10 +89,41 @@ export function face(obj: THREE.Object3D, dx: number, dz: number) {
   obj.rotation.y = Math.atan2(dx, dz);
 }
 
-/** Sets a bone's rotation in degrees. +x swings a limb forward. */
-export function pose(model: THREE.Object3D, bone: string, x = 0, y = 0, z = 0) {
-  const b = model.getObjectByName(bone);
-  if (b) b.rotation.set(x * DEG, y * DEG, z * DEG, "ZYX");
+// The scenes name bones as Bedrock models do; the models are Java Edition layers (javaModel.ts).
+const JAVA_BONES: Record<string, string> = {
+  rightArm: "right_arm",
+  leftArm: "left_arm",
+  rightLeg: "right_leg",
+  leftLeg: "left_leg",
+  leg0: "right_hind_leg",
+  leg1: "left_hind_leg",
+  leg2: "right_front_leg",
+  leg3: "left_front_leg",
+  wing: "right_wing",
+  wing0: "right_wing",
+  wing1: "left_wing",
+  wingtip: "right_wing_tip",
+  wingtip1: "left_wing_tip",
+};
+
+const missingBones = new Set<string>();
+
+/** A model's bone by the scenes' name, or its Java name; warns once per name that is not there. */
+export function bone(model: THREE.Object3D, name: string): THREE.Object3D | undefined {
+  const found = model.getObjectByName(JAVA_BONES[name] ?? name);
+  if (!found && !missingBones.has(name)) {
+    missingBones.add(name);
+    console.warn(`win effect: no bone "${name}" on ${model.name || "a model"}`);
+  }
+  return found;
+}
+
+/**
+ * Sets a bone's rotation in degrees. +x swings a limb forward, +z turns it toward the model's left.
+ * Java layers are drawn flipped on X and Y, so X and Y turn the other way in the bone's own frame.
+ */
+export function pose(model: THREE.Object3D, name: string, x = 0, y = 0, z = 0) {
+  bone(model, name)?.rotation.set(-x * DEG, -y * DEG, z * DEG, "ZYX");
 }
 
 /** The main-arm swing, a third of a second from `t0`. */
@@ -106,8 +137,13 @@ export function stride(model: THREE.Object3D, t: number, speed = 10, amount = 40
   const a = Math.sin(t * speed) * amount;
   pose(model, "rightLeg", a);
   pose(model, "leftLeg", -a);
-  pose(model, "leg0", a);
-  pose(model, "leg1", -a);
+  // Four-legged mobs walk on diagonals, as QuadrupedModel: each front leg with the opposite hind one.
+  if (model.getObjectByName("right_hind_leg")) {
+    pose(model, "leg0", a);
+    pose(model, "leg1", -a);
+    pose(model, "leg2", -a);
+    pose(model, "leg3", a);
+  }
   pose(model, "rightArm", -a * 0.8);
   pose(model, "leftArm", a * 0.8);
 }
@@ -307,14 +343,27 @@ export function puff(field: ParticleField, id: string, at: THREE.Vector3, count:
   }
 }
 
-/** Puts `child` in a model's hand (the bone the game holds items in). */
+/**
+ * Where an item sits in the right hand, in the arm's own frame, as the game draws it:
+ * ItemInHandLayer turns the pose -90° about X and 180° about Y and moves it (1/16, 2/16, -10/16)
+ * blocks; the item model's third-person right-hand display (item/handheld.json: translation
+ * [0, 4, 0.5] px, rotation [0, -90, 55]°, scale 0.85) is applied on top. Item meshes here are
+ * centred on their origin, as the game's item models are once it moves them half a block.
+ */
+const HAND = new THREE.Matrix4()
+  .makeRotationX(-Math.PI / 2)
+  .multiply(new THREE.Matrix4().makeRotationY(Math.PI))
+  .multiply(new THREE.Matrix4().makeTranslation(1 / 16, 2 / 16, -10 / 16))
+  .multiply(new THREE.Matrix4().makeTranslation(0, 4 / 16, 0.5 / 16))
+  .multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(0, -90 * DEG, 55 * DEG, "XYZ")))
+  .multiply(new THREE.Matrix4().makeScale(0.85, 0.85, 0.85));
+
+/** Puts `child` in a model's right hand. */
 export function hold(model: THREE.Object3D, child: THREE.Object3D) {
-  const hand = model.getObjectByName("rightItem") ?? model.getObjectByName("rightArm");
-  if (!hand) return;
-  child.scale.setScalar(0.7);
-  child.position.set(0, -0.05, -0.25);
-  child.rotation.set(-Math.PI / 2, Math.PI / 2, 0);
-  hand.add(child);
+  const arm = bone(model, "rightArm");
+  if (!arm) return;
+  HAND.decompose(child.position, child.quaternion, child.scale);
+  arm.add(child);
 }
 
 

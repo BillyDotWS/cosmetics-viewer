@@ -1,8 +1,8 @@
 import * as THREE from "three";
 import type { Cosmetic, Visual } from "../catalog";
-import { assetIndex, blockFaces, blockMesh, entityModel, itemMesh, loadImage, material, pixelTexture, skullMesh, skinUrl } from "./assets";
+import { assetIndex, blockFaces, blockMesh, entityModel, itemMesh, loadImage, material, modelLayer, pixelTexture, skullMesh, skinUrl } from "./assets";
 import { customModel } from "./bbmodel";
-import { buildGeo, type GeoModel } from "./geo";
+import { itemObject } from "./itemModel";
 import { particleEffect, particleField, pixelArtEffect, type Effect, type Shape } from "./particles";
 import { winScene, type Kit } from "./wineffects";
 import type { View } from "./render";
@@ -38,17 +38,6 @@ const DYES: Record<string, string> = {
   brown: "#835432", green: "#5e7c16", red: "#b02e26", black: "#1d1d21",
 };
 
-// Java entity ids that Bedrock files under another name.
-const ENTITY_ALIASES: Record<string, string> = {
-  zombified_piglin: "zombie_pigman",
-  evoker: "evocation_illager",
-  end_crystal: "ender_crystal",
-  experience_orb: "xp_orb",
-  snowman: "snow_golem",
-  mushroom_cow: "mooshroom",
-  pig_zombie: "zombie_pigman",
-};
-
 const still = (object: THREE.Object3D): Built => ({ object, update() {}, animated: false });
 const strip = (key?: string) => (key ?? "").replace(/^minecraft:/, "");
 
@@ -64,10 +53,10 @@ export function fit(object: THREE.Object3D, size = 2): THREE.Object3D {
   return wrap;
 }
 
-async function iconObject(icon: string | undefined, tint?: string): Promise<THREE.Object3D | null> {
+async function iconObject(icon: string | undefined): Promise<THREE.Object3D | null> {
   const id = strip(icon);
   if (!id || id === "air") return null;
-  const { java } = await assetIndex();
+  const { java, items } = await assetIndex();
   if (id.endsWith("_carpet")) {
     const wool = await blockFaces(id.replace("_carpet", "_wool"));
     if (wool) {
@@ -76,26 +65,31 @@ async function iconObject(icon: string | undefined, tint?: string): Promise<THRE
       return slab;
     }
   }
-  if (java.has(`item/${id}`)) return itemMesh(`item/${id}`, tint);
+  if (items.has(id)) return itemObject(id);
+  // Items Java draws with special renderers instead of models (banners, shields, shulker boxes):
+  // approximate them from their textures.
+  if (java.has(`item/${id}`)) return itemMesh([{ texture: `item/${id}` }]);
   const faces = await blockFaces(id);
   if (faces) return blockMesh(faces);
-  if (java.has(`block/${id}`)) return itemMesh(`block/${id}`, tint);
+  if (java.has(`block/${id}`)) return itemMesh([{ texture: `block/${id}` }]);
   return null;
 }
 
 async function entityObject(entity: string, variant?: string): Promise<THREE.Object3D | null> {
-  const { entities } = await assetIndex();
+  const { entities, java } = await assetIndex();
   let name = strip(entity);
-  name = ENTITY_ALIASES[name] ?? name;
   const v = (variant ?? "").toLowerCase();
   if (entities.has(v)) name = v;
   if (!entities.has(name)) return null;
-  // Cats name their coat ("cat type black"); the Java texture of that name fits the same model.
+  // Java draws babies with their own model and texture where it has one.
+  const baby = v.includes("baby");
+  const babyModel = baby && entities.has(`${name}_baby`);
+  // Cats name their coat ("cat type black"); Java has a texture of that name for each model.
   const coat = name === "cat" ? /cat type (\w+)/.exec(v)?.[1] : undefined;
-  const { java } = await assetIndex();
-  const texture = coat && java.has(`entity/cat/cat_${coat}`) ? `/mc/java/entity/cat/cat_${coat}.png` : undefined;
-  const model = await entityModel(name, texture);
-  if (v.includes("baby")) model.scale.setScalar(0.6);
+  const coatPath = coat && `entity/cat/cat_${coat}${babyModel ? "_baby" : ""}`;
+  const texture = coatPath && java.has(coatPath) ? `/mc/java/${coatPath}.png` : undefined;
+  const model = await entityModel(babyModel ? `${name}_baby` : name, texture);
+  if (baby && !babyModel) model.scale.setScalar(0.6);
   return model;
 }
 
@@ -106,7 +100,7 @@ export async function mannequin(skin?: string): Promise<THREE.Group> {
   return entityModel("player", skin ? skinUrl(skin) : "/mc/java/entity/player/wide/steve.png");
 }
 
-async function tintedTexture(path: string, color: string, overlay?: string): Promise<THREE.Texture> {
+async function tintedTexture(path: string, color: string, overlay?: string): Promise<HTMLCanvasElement> {
   const img = await loadImage(`/mc/java/${path}.png`);
   const c = document.createElement("canvas");
   c.width = img.width;
@@ -120,25 +114,15 @@ async function tintedTexture(path: string, color: string, overlay?: string): Pro
   ctx.drawImage(img, 0, 0);
   ctx.globalCompositeOperation = "source-over";
   if (overlay) ctx.drawImage(await loadImage(`/mc/java/${overlay}.png`), 0, 0);
-  return pixelTexture(c);
+  return c;
 }
 
-const ARMOR_CUBES: Record<string, GeoModel["bones"]> = {
-  helmet: [{ name: "head", pivot: [0, 24, 0], cubes: [{ origin: [-4, 24, -4], size: [8, 8, 8], uv: [0, 0], inflate: 1 }] }],
-  chestplate: [
-    { name: "body", pivot: [0, 24, 0], cubes: [{ origin: [-4, 12, -2], size: [8, 12, 4], uv: [16, 16], inflate: 1 }] },
-    { name: "rightArm", pivot: [-5, 22, 0], cubes: [{ origin: [-8, 12, -2], size: [4, 12, 4], uv: [40, 16], inflate: 1 }] },
-    { name: "leftArm", pivot: [5, 22, 0], mirror: true, cubes: [{ origin: [4, 12, -2], size: [4, 12, 4], uv: [40, 16], inflate: 1 }] },
-  ],
-  leggings: [
-    { name: "body", pivot: [0, 24, 0], cubes: [{ origin: [-4, 12, -2], size: [8, 12, 4], uv: [16, 16], inflate: 0.5 }] },
-    { name: "rightLeg", pivot: [-1.9, 12, 0], cubes: [{ origin: [-3.9, 0, -2], size: [4, 12, 4], uv: [0, 16], inflate: 0.5 }] },
-    { name: "leftLeg", pivot: [1.9, 12, 0], mirror: true, cubes: [{ origin: [-0.1, 0, -2], size: [4, 12, 4], uv: [0, 16], inflate: 0.5 }] },
-  ],
-  boots: [
-    { name: "rightLeg", pivot: [-1.9, 12, 0], cubes: [{ origin: [-3.9, 0, -2], size: [4, 12, 4], uv: [0, 16], inflate: 1 }] },
-    { name: "leftLeg", pivot: [1.9, 12, 0], mirror: true, cubes: [{ origin: [-0.1, 0, -2], size: [4, 12, 4], uv: [0, 16], inflate: 1 }] },
-  ],
+// The parts of the player's armour layers each slot shows, as HumanoidArmorLayer does.
+const ARMOR_PARTS: Record<string, ReadonlySet<string>> = {
+  helmet: new Set(["head"]),
+  chestplate: new Set(["body", "right_arm", "left_arm"]),
+  leggings: new Set(["body", "right_leg", "left_leg"]),
+  boots: new Set(["right_leg", "left_leg"]),
 };
 
 /** Puts a full set of armour on a player-shaped model: a vanilla material, or leather dyed `color`. */
@@ -148,8 +132,8 @@ async function dress(body: THREE.Object3D, kind: string, color?: string, slots =
     const dir = leggings ? "entity/equipment/humanoid_leggings" : "entity/equipment/humanoid";
     const tex = kind === "leather"
       ? await tintedTexture(`${dir}/leather`, color ?? "#a06540", `${dir}/leather_overlay`)
-      : pixelTexture(await loadImage(`/mc/java/${dir}/${kind}.png`));
-    body.children[0].add(buildGeo({ w: 64, h: 32, bones: ARMOR_CUBES[slot] }, material(tex)));
+      : `/mc/java/${dir}/${kind}.png`;
+    body.children[0].add(await modelLayer(`player_${slot}`, tex, ARMOR_PARTS[slot]));
   }
 }
 
@@ -207,9 +191,9 @@ async function costume(visual: Visual): Promise<THREE.Object3D | null> {
   const leggings = armor.slot === "leggings";
   const path = leggings ? "entity/equipment/humanoid_leggings/leather" : "entity/equipment/humanoid/leather";
   const tex = await tintedTexture(path, armor.color ?? "#a06540", leggings ? "entity/equipment/humanoid_leggings/leather_overlay" : "entity/equipment/humanoid/leather_overlay");
-  const bones = ARMOR_CUBES[armor.slot] ?? ARMOR_CUBES.chestplate;
+  const slot = armor.slot in ARMOR_PARTS ? armor.slot : "chestplate";
   // The mannequin's inner group carries the turn to face the camera; armour rides on it.
-  body.children[0].add(buildGeo({ w: 64, h: 32, bones }, material(tex)));
+  body.children[0].add(await modelLayer(`player_${slot}`, tex, ARMOR_PARTS[slot]));
   return body;
 }
 

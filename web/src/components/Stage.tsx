@@ -59,7 +59,7 @@ export function Stage({ item }: { item: Cosmetic }) {
           const az = Math.atan2(offset.x, offset.z);
           controls.minAzimuthAngle = az - 0.6;
           controls.maxAzimuthAngle = az + 0.6;
-        } else frame(camera, built.bounds ?? built.object, controls.target, 1.05, built.fromBehind);
+        } else frame(camera, built.bounds ?? built.object, controls.target, 1.05, built.fromBehind, true);
         controls.minDistance = camera.position.distanceTo(controls.target) * 0.45;
         controls.maxDistance = camera.position.distanceTo(controls.target) * 2.2;
         update = built.update;
