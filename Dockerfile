@@ -1,8 +1,11 @@
 # Minecraft textures and mob models are fetched from Mojang at build time, never committed.
+# The models are exported by running the client jar's own code, which needs Java 25.
 FROM python:3.13-slim AS assets
+COPY --from=eclipse-temurin:25-jdk /opt/java/openjdk /opt/java/openjdk
+ENV PATH=/opt/java/openjdk/bin:$PATH
 WORKDIR /src
-COPY scripts/fetch_assets.py scripts/molang.py scripts/
-RUN pip install --no-cache-dir pillow==11.* && mkdir -p web/public && python scripts/fetch_assets.py
+COPY scripts/fetch_assets.py scripts/ExportModels.java scripts/
+RUN mkdir -p web/public && python scripts/fetch_assets.py
 
 FROM node:22-alpine AS web
 WORKDIR /src/web

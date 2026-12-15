@@ -1,49 +1,146 @@
 """Downloads the Minecraft textures and mob models the 3D viewer needs.
 
 Mojang's assets are not redistributed in this repository; they are pulled at
-build time into web/public/mc/ (git-ignored).
+build time into web/public/mc/ (git-ignored), all from the Java client of one
+pinned version:
 
-  java/     item, block, entity, particle textures from the Java client jar
-  bedrock/  entity geometry (.geo.json), entity definitions and textures from
-            Mojang/bedrock-samples
+  java/     item, block, entity, particle textures from the client jar
+  models/   entity models, exported by running the jar's own model code
+            (scripts/ExportModels.java; needs Java 25+ on PATH)
+  items/    per item, its shape from the jar's item and block models
+  index.json  texture list, items with shapes and, per entity, its model layers and textures
 
-Usage: python scripts/fetch_assets.py [minecraft version, default latest release]
+Usage: python scripts/fetch_assets.py
 """
 
+import hashlib
 import io
 import json
-import re
+import os
 import shutil
-import struct
+import subprocess
 import sys
+import tempfile
 import urllib.request
 import zipfile
-import zlib
 from pathlib import Path
 
-from molang import Molang
+# Pinned so a new Minecraft release cannot change the models under a deployed site.
+VERSION = "26.4"
 
-OUT = Path(__file__).resolve().parent.parent / "web" / "public" / "mc"
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "web" / "public" / "mc"
+EXPORTER = ROOT / "scripts" / "ExportModels.java"
 MANIFEST = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
-BEDROCK_ZIP = "https://codeload.github.com/Mojang/bedrock-samples/zip/refs/heads/main"
 JAVA_DIRS = ("item/", "block/", "entity/", "particle/", "misc/")
-BEDROCK_DIRS = ("resource_pack/animations/", "resource_pack/animation_controllers/", "resource_pack/models/mobs.json", "resource_pack/models/entity/", "resource_pack/entity/", "resource_pack/textures/entity/")
+
+# Model classes, relative to net.minecraft.client.model. Their setupAnim() is run with a
+# default render state, which places parts the layer leaves at the origin (the dragon's neck
+# and tail, the blaze's rods) exactly as the game does for an idle mob.
+M = "net.minecraft.client.model."
+
+# Each entity is one or more layers drawn on top of each other: (layer, texture, model class).
+# Java renderers pick textures in code, so this table names them; layers and textures are
+# checked against the jar when the assets are built.
+ENTITIES: dict[str, list[tuple[str, str, str | None]]] = {
+    "bat": [("bat#main", "entity/bat/bat", "ambient.BatModel")],
+    "blaze": [("blaze#main", "entity/blaze/blaze", "monster.blaze.BlazeModel")],
+    "cat": [("cat#main", "entity/cat/cat_tabby", "animal.feline.AdultCatModel")],
+    "cat_baby": [("cat_baby#main", "entity/cat/cat_tabby_baby", "animal.feline.BabyCatModel")],
+    "chest_minecart": [("chest_minecart#main", "entity/minecart/minecart", "object.cart.MinecartModel")],
+    "chicken": [("chicken#main", "entity/chicken/chicken_temperate", "animal.chicken.AdultChickenModel")],
+    "chicken_baby": [("chicken_baby#main", "entity/chicken/chicken_temperate_baby", "animal.chicken.BabyChickenModel")],
+    "cow": [("cow#main", "entity/cow/cow_temperate", "animal.cow.CowModel")],
+    "cow_baby": [("cow_baby#main", "entity/cow/cow_temperate_baby", "animal.cow.BabyCowModel")],
+    "creeper": [("creeper#main", "entity/creeper/creeper", "monster.creeper.CreeperModel")],
+    "elder_guardian": [("elder_guardian#main", "entity/guardian/guardian_elder", "monster.guardian.GuardianModel")],
+    "ender_dragon": [("ender_dragon#main", "entity/enderdragon/dragon", "monster.dragon.EnderDragonModel")],
+    "enderman": [("enderman#main", "entity/enderman/enderman", "monster.enderman.EndermanModel")],
+    "ghast": [("ghast#main", "entity/ghast/ghast", "monster.ghast.GhastModel")],
+    "guardian": [("guardian#main", "entity/guardian/guardian", "monster.guardian.GuardianModel")],
+    "horse": [("horse#main", "entity/horse/horse_brown", "animal.equine.HorseModel")],
+    "magma_cube": [("magma_cube#main", "entity/slime/magmacube", "monster.slime.MagmaCubeModel")],
+    "minecart": [("minecart#main", "entity/minecart/minecart", "object.cart.MinecartModel")],
+    "mooshroom": [("mooshroom#main", "entity/cow/mooshroom_red", "animal.cow.CowModel")],
+    "mooshroom_baby": [("mooshroom_baby#main", "entity/cow/mooshroom_red_baby", "animal.cow.BabyCowModel")],
+    "mule": [("mule#main", "entity/horse/mule", "animal.equine.DonkeyModel")],
+    "ocelot": [("ocelot#main", "entity/cat/ocelot", "animal.feline.AdultOcelotModel")],
+    "ocelot_baby": [("ocelot_baby#main", "entity/cat/ocelot_baby", "animal.feline.BabyOcelotModel")],
+    "pig": [("pig#main", "entity/pig/pig_temperate", "animal.pig.PigModel")],
+    "pig_baby": [("pig_baby#main", "entity/pig/pig_temperate_baby", "animal.pig.BabyPigModel")],
+    "sheep": [
+        ("sheep#main", "entity/sheep/sheep", "animal.sheep.SheepModel"),
+        ("sheep#wool", "entity/sheep/sheep_wool", "animal.sheep.SheepFurModel"),
+    ],
+    "sheep_baby": [
+        ("sheep_baby#main", "entity/sheep/sheep_baby", "animal.sheep.BabySheepModel"),
+        ("sheep_baby#wool", "entity/sheep/sheep_wool_baby", "animal.sheep.SheepFurModel"),
+    ],
+    "silverfish": [("silverfish#main", "entity/silverfish/silverfish", "monster.silverfish.SilverfishModel")],
+    "skeleton": [("skeleton#main", "entity/skeleton/skeleton", "monster.skeleton.SkeletonModel")],
+    "slime": [
+        ("slime#main", "entity/slime/slime", "monster.slime.SlimeModel"),
+        ("slime#outer", "entity/slime/slime", "monster.slime.SlimeModel"),
+    ],
+    "spider": [("spider#main", "entity/spider/spider", "monster.spider.SpiderModel")],
+    "squid": [("squid#main", "entity/squid/squid", "animal.squid.SquidModel")],
+    "squid_baby": [("squid_baby#main", "entity/squid/squid_baby", "animal.squid.BabySquidModel")],
+    "stray": [
+        ("stray#main", "entity/skeleton/stray", "monster.skeleton.SkeletonModel"),
+        ("stray#outer", "entity/skeleton/stray_overlay", "monster.skeleton.SkeletonModel"),
+    ],
+    "villager": [("villager#main", "entity/villager/villager", "npc.VillagerModel")],
+    "villager_baby": [("villager_baby#main", "entity/villager/villager_baby", "npc.BabyVillagerModel")],
+    "wither": [("wither#main", "entity/wither/wither", "monster.wither.WitherBossModel")],
+    "wither_skeleton": [("wither_skeleton#main", "entity/skeleton/wither_skeleton", "monster.skeleton.SkeletonModel")],
+    "wolf": [("wolf#main", "entity/wolf/wolf", "animal.wolf.AdultWolfModel")],
+    "wolf_baby": [("wolf_baby#main", "entity/wolf/wolf_baby", "animal.wolf.BabyWolfModel")],
+    "zombie": [("zombie#main", "entity/zombie/zombie", "monster.zombie.ZombieModel")],
+    "zombie_baby": [("zombie_baby#main", "entity/zombie/zombie_baby", "monster.zombie.BabyZombieModel")],
+    "zombified_piglin": [("zombified_piglin#main", "entity/piglin/zombified_piglin", "monster.piglin.AdultZombifiedPiglinModel")],
+    "player": [("player#main", "entity/player/wide/steve", None)],
+}
+
+# Mob heads drawn as items ("minecraft:head" special item models), by the item's head kind:
+# the skull layer and the texture HeadRenderer gives it.
+HEADS: dict[str, tuple[str, str]] = {
+    "skeleton": ("skeleton_skull#main", "entity/skeleton/skeleton"),
+    "wither_skeleton": ("wither_skeleton_skull#main", "entity/skeleton/wither_skeleton"),
+    "zombie": ("zombie_head#main", "entity/zombie/zombie"),
+    "creeper": ("creeper_head#main", "entity/creeper/creeper"),
+    "piglin": ("piglin_head#main", "entity/piglin/piglin"),
+    "dragon": ("dragon_skull#main", "entity/enderdragon/dragon"),
+    "player": ("player_head#main", "entity/player/wide/steve"),
+}
+
+# Layers the viewer textures itself: player heads with a skin, armour with dyed leather.
+EXTRA_LAYERS = ["player#helmet", "player#chestplate", "player#leggings", "player#boots"]
+EXTRA_LAYERS += [layer for layer, _ in HEADS.values()]
+
+# Biome tints item models ask for; the viewer shows the plains colours.
+GRASS_TINT = "#91bd59"
+FOLIAGE_TINT = "#77ab2f"
 
 
-def fetch(url: str) -> bytes:
+def fetch(url: str, sha1: str | None = None) -> bytes:
+    """Downloads a file; with `sha1`, refuses one whose hash differs, since the build runs the jars."""
     req = urllib.request.Request(url, headers={"User-Agent": "cosmetics-viewer-build"})
     with urllib.request.urlopen(req, timeout=120) as r:
-        return r.read()
+        data = r.read()
+    if sha1 is not None and hashlib.sha1(data).hexdigest() != sha1:
+        sys.exit(f"{url}: sha1 mismatch, expected {sha1}")
+    return data
 
 
-def java(version: str | None) -> None:
-    manifest = json.loads(fetch(MANIFEST))
-    version = version or manifest["latest"]["release"]
-    entry = next(v for v in manifest["versions"] if v["id"] == version)
-    client = json.loads(fetch(entry["url"]))["downloads"]["client"]["url"]
-    jar = zipfile.ZipFile(io.BytesIO(fetch(client)))
+def model_name(layer: str) -> str:
+    """File name of an exported layer: "sheep#main" -> "sheep", "sheep#wool" -> "sheep_wool"."""
+    entity, _, part = layer.removeprefix("minecraft:").partition("#")
+    return entity if part == "main" else f"{entity}_{part}"
+
+
+def textures(jar: zipfile.ZipFile) -> set[str]:
     prefix = "assets/minecraft/textures/"
-    count = 0
+    written = set()
     for name in jar.namelist():
         if not name.startswith(prefix) or not name.endswith((".png", ".mcmeta")):
             continue
@@ -53,372 +150,226 @@ def java(version: str | None) -> None:
         dest = OUT / "java" / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(jar.read(name))
-        count += 1
-    (OUT / "java" / "VERSION").write_text(version)
-    print(f"java {version}: {count} files")
+        if rel.endswith(".png"):
+            written.add(rel[:-4])
+    (OUT / "java" / "VERSION").write_text(VERSION)
+    print(f"java {VERSION}: {len(written)} textures")
+    return written
 
 
-def bedrock() -> None:
-    archive = zipfile.ZipFile(io.BytesIO(fetch(BEDROCK_ZIP)))
-    root = archive.namelist()[0].split("/")[0] + "/"
-    count = 0
-    for name in archive.namelist():
-        rel = name[len(root):]
-        if name.endswith("/") or not rel.startswith(BEDROCK_DIRS):
-            continue
-        if not rel.endswith((".json", ".png", ".tga")):
-            continue
-        dest = OUT / "bedrock" / rel[len("resource_pack/"):]
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(archive.read(name))
-        count += 1
-    print(f"bedrock: {count} files")
+class ItemModels:
+    """Resolves the jar's item definitions (assets/minecraft/items) to drawable shapes.
 
-
-def read_json(path: Path):
-    text = path.read_text(encoding="utf-8-sig")
-    text = re.sub(r"^\s*//.*$", "", text, flags=re.M)
-    return json.loads(text)
-
-
-def cube_count(geo: dict) -> int:
-    return sum(len(b.get("cubes", [])) for b in geo["bones"])
-
-
-def geometry_index(models: Path, *extra: Path) -> dict[str, dict]:
-    """Every geometry definition by id, with `parent` set for old-style inheritance.
-
-    Some ids are defined in more than one file (an armour or attachment file reusing the
-    mob's id); the fullest definition wins.
+    Every item names a model; models inherit from parents, ending in either a list of cuboid
+    elements (blocks, rails, torches) or builtin/generated (a flat sprite, extruded when drawn).
+    The result per item is written for the viewer so it never guesses a shape from a texture.
     """
-    found: dict[str, dict] = {}
 
-    def keep(name: str, geo: dict) -> None:
-        if name not in found or cube_count(geo) > cube_count(found[name]):
-            found[name] = geo
+    # Face UVs Java derives from the element's bounds when a face gives none.
+    DEFAULT_UV = {
+        "down": lambda f, t: [f[0], 16 - t[2], t[0], 16 - f[2]],
+        "up": lambda f, t: [f[0], f[2], t[0], t[2]],
+        "north": lambda f, t: [16 - t[0], 16 - t[1], 16 - f[0], 16 - f[1]],
+        "south": lambda f, t: [f[0], 16 - t[1], t[0], 16 - f[1]],
+        "west": lambda f, t: [f[2], 16 - t[1], t[2], 16 - f[1]],
+        "east": lambda f, t: [16 - t[2], 16 - t[1], 16 - f[2], 16 - f[1]],
+    }
 
-    for f in [*extra, *sorted(models.glob("*.json"))]:
-        if not f.exists():
-            continue
-        try:
-            data = read_json(f)
-        except ValueError:
-            continue
-        for key, value in data.items():
-            if key.startswith("geometry.") and isinstance(value, dict):
-                name, _, parent = key.partition(":")
-                keep(name, {
-                    "parent": parent or None,
-                    "w": value.get("texturewidth", 64),
-                    "h": value.get("textureheight", 64),
-                    "bones": value.get("bones", []),
-                })
-        for value in data.get("minecraft:geometry", []):
-            desc = value.get("description", {})
-            keep(desc.get("identifier"), {
-                "parent": None,
-                "w": desc.get("texture_width", 64),
-                "h": desc.get("texture_height", 64),
-                "bones": value.get("bones", []),
-            })
-    return found
+    def __init__(self, jar: zipfile.ZipFile):
+        self.jar = jar
+        self.names = set(jar.namelist())
 
+    def _json(self, path: str) -> dict | None:
+        name = f"assets/minecraft/{path}.json"
+        return json.loads(self.jar.read(name)) if name in self.names else None
 
-def resolve_geometry(index: dict[str, dict], name: str, depth: int = 0) -> dict | None:
-    geo = index.get(name)
-    if geo is None or depth > 8:
-        return None
-    if not geo["parent"]:
-        return geo
-    base = resolve_geometry(index, geo["parent"], depth + 1)
-    if base is None:
-        return geo
-    bones = {b["name"]: b for b in base["bones"]}
-    for bone in geo["bones"]:
-        parent = bones.get(bone["name"], {})
-        merged = {**parent, **bone}
-        # A child that only adds an inflated shell over a plain parent bone is a second layer
-        # (the sheep's wool over its shorn body): keep both, or the face and body vanish.
-        if parent.get("cubes") and bone.get("cubes") and is_overlay(bone) and not is_overlay(parent):
-            merged["cubes"] = [*parent["cubes"], *({**c, "inflate": c.get("inflate", bone.get("inflate", 0))} for c in bone["cubes"])]
-            merged.pop("inflate", None)
-        bones[bone["name"]] = merged
-    return {"w": geo["w"], "h": geo["h"], "bones": list(bones.values())}
+    @staticmethod
+    def _id(ref: str) -> str:
+        return ref.removeprefix("minecraft:")
 
+    @staticmethod
+    def _tint(source: dict) -> str | None:
+        kind = ItemModels._id(source.get("type", ""))
+        if kind == "grass":
+            return GRASS_TINT
+        if kind == "foliage":
+            return FOLIAGE_TINT
+        value = source.get("value", source.get("default"))
+        return f"#{value & 0xFFFFFF:06x}" if isinstance(value, int) else None
 
-def is_overlay(bone: dict) -> bool:
-    return all((c.get("inflate") or bone.get("inflate") or 0) > 0 for c in bone["cubes"])
+    def _pick(self, node: dict) -> dict:
+        """The plain or special model an item shows by default, without any in-game state."""
+        kind = self._id(node.get("type", ""))
+        if kind == "select":
+            return self._pick(node.get("fallback") or node["cases"][0]["model"])
+        if kind == "range_dispatch":
+            return self._pick(node.get("fallback") or node["entries"][0]["model"])
+        if kind == "condition":
+            return self._pick(node["on_false"])
+        if kind == "composite":
+            return self._pick(node["models"][0])
+        return node
 
+    def _model(self, ref: str) -> tuple[dict, list | None, bool]:
+        """Textures, elements and whether the model is a generated sprite, through its parents."""
+        textures: dict = {}
+        elements = None
+        path = self._id(ref)
+        for _ in range(16):
+            if path == "builtin/generated":
+                return textures, None, True
+            model = self._json(f"models/{path}")
+            if model is None:
+                break
+            textures = {**model.get("textures", {}), **textures}
+            if elements is None and "elements" in model:
+                elements = model["elements"]
+            if "parent" not in model:
+                break
+            path = self._id(model["parent"])
+        return textures, elements, False
 
-def tga_to_png(data: bytes) -> bytes:
-    """Decodes uncompressed or RLE true-colour TGA and re-encodes it as PNG."""
-    id_len, _, kind = data[0], data[1], data[2]
-    w, h, bpp, desc = struct.unpack("<HHBB", data[12:18])
-    if kind not in (2, 10) or bpp not in (24, 32):
-        raise ValueError("unsupported tga")
-    step = bpp // 8
-    pos = 18 + id_len
-    pixels = bytearray()
-    total = w * h * step
-    if kind == 2:
-        pixels = bytearray(data[pos:pos + total])
-    else:
-        while len(pixels) < total:
-            head = data[pos]
-            pos += 1
-            count = (head & 0x7F) + 1
-            if head & 0x80:
-                pixels += data[pos:pos + step] * count
-                pos += step
-            else:
-                pixels += data[pos:pos + step * count]
-                pos += step * count
-    rows = []
-    for y in range(h):
-        src_y = y if desc & 0x20 else h - 1 - y
-        row = bytearray(1)
-        for x in range(w):
-            i = (src_y * w + x) * step
-            b, g, r = pixels[i], pixels[i + 1], pixels[i + 2]
-            a = pixels[i + 3] if step == 4 else 255
-            row += bytes((r, g, b, a))
-        rows.append(bytes(row))
-
-    def chunk(tag: bytes, body: bytes) -> bytes:
-        return struct.pack(">I", len(body)) + tag + body + struct.pack(">I", zlib.crc32(tag + body))
-
-    ihdr = struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)
-    signature = bytes([0x89]) + b"PNG" + bytes([13, 10, 26, 10])
-    return signature + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(b"".join(rows), 9)) + chunk(b"IEND", b"")
-
-
-def load_animations(src: Path) -> tuple[dict, dict]:
-    """Every animation and animation controller, by id."""
-    animations, controllers = {}, {}
-    for folder, key, into in (("animations", "animations", animations), ("animation_controllers", "animation_controllers", controllers)):
-        for f in sorted((src / folder).glob("*.json")):
-            try:
-                into.update(read_json(f).get(key, {}))
-            except ValueError:
-                continue
-    return animations, controllers
-
-
-# Animation controller states that show a mob standing, best first.
-STANDING_STATES = ("default", "walking", "walk", "standing", "idle", "moving", "move")
-
-# Resting values for the queries mobs read when posing: standing still on the ground, adult.
-RESTING = {"is_on_ground": 1, "is_alive": 1, "health": 20, "max_health": 20, "scale": 1}
-
-
-def keyframe(channel, t: float):
-    """A channel's value at time t: an expression, a vector, or keyframes by time."""
-    if isinstance(channel, dict):
-        frames = sorted(((float(k), v) for k, v in channel.items() if re.fullmatch(r"[0-9.]+", k)), key=lambda kv: kv[0])
-        if not frames:
-            return None
-        value = frames[0][1]
-        for time, frame in frames:
-            if time <= t:
-                value = frame
-        if isinstance(value, dict):
-            value = value.get("post", value.get("pre"))
-        return value
-    return channel
-
-
-def vector(value, this: list[float], env: Molang) -> list[float] | None:
-    if value is None:
-        return None
-    if not isinstance(value, list):
-        value = [value, value, value]
-    try:
-        return [env.run(value[i], this[i]) for i in range(3)]
-    except (ValueError, IndexError):
+    @staticmethod
+    def _texture(textures: dict, ref: str | dict) -> str | None:
+        """Follows "#name" references to a texture path; entries may be {"sprite": path, ...}."""
+        for _ in range(16):
+            if isinstance(ref, dict):
+                ref = ref.get("sprite", "")
+            if not ref:
+                return None
+            if not ref.startswith("#"):
+                return ItemModels._id(ref)
+            ref = textures.get(ref[1:], "")
         return None
 
-
-def active_animations(desc: dict, animations: dict, controllers: dict, env: Molang) -> list[str]:
-    """Animation ids the client plays on a mob at rest: its animate list, through controllers' first states."""
-    short = desc.get("animations", {})
-    scripts = desc.get("scripts", {}) or {}
-    # Old-format mobs (the blaze) list their controllers on the description instead.
-    names: list = list(scripts.get("animate", []))
-    names += [ctrl for entry in desc.get("animation_controllers", []) for ctrl in (entry.values() if isinstance(entry, dict) else [entry])]
-    if "setup" in short and "setup" not in names:
-        names.insert(0, "setup")
-    out: list[str] = []
-
-    def add(entry, depth=0):
-        if depth > 4:
-            return
-        if isinstance(entry, dict):
-            for name, cond in entry.items():
-                try:
-                    if env.run(cond):
-                        add(name, depth)
-                except ValueError:
+    def _elements(self, elements: list, textures: dict, tints: list[str | None]) -> list[dict]:
+        out = []
+        for e in elements:
+            faces = {}
+            for side, face in e.get("faces", {}).items():
+                tex = self._texture(textures, face.get("texture", ""))
+                if tex is None:
                     continue
-            return
-        target = short.get(entry, entry)
-        if target in animations:
-            out.append(target)
-        elif target in controllers:
-            ctrl = controllers[target]
-            states = ctrl.get("states", {})
-            # Transitions often hang on variables only the server sets (a cat's `variable.state`),
-            # so take the standing state when there is one rather than following them.
-            pick = next((n for n in STANDING_STATES if n in states), ctrl.get("initial_state", "default"))
-            state = states.get(pick, {})
-            for sub in state.get("animations", []):
-                add(sub, depth + 1)
-
-    for name in names:
-        add(name)
-    return out
-
-
-# The game draws some mobs' repeated parts from one bone; its animations then place each copy.
-# The ender dragon's neck piece is drawn five times for the neck and twelve for the tail.
-SEGMENTS = {
-    "ender_dragon": {"neck": [*(f"neck{i}" for i in range(1, 6)), *(f"tail{i}" for i in range(1, 13))]},
-}
-
-def add_segments(name: str, bones: list[dict]) -> list[dict]:
-    for stem, copies in SEGMENTS.get(name, {}).items():
-        base = next((b for b in bones if b["name"] == stem), None)
-        if base:
-            bones = [b for b in bones if b is not base] + [{**base, "name": copy} for copy in copies]
-    return bones
-
-
-def pose_bones(bones: list[dict], desc: dict, animations: dict, controllers: dict) -> None:
-    """Bakes the mob's resting animations into its bones: rotations onto `rotation`, moves into `offset`.
-
-    Bone names match case-insensitively, as in the game. In a position channel `this` is the
-    bone's rest position: from its parent's pivot, or for a root bone from the model origin at
-    y = 24, where Java models put it. Legacy mobs (wolf, guardian, ender dragon) write their
-    channels as `<java position> - this`.
-    """
-    env = Molang(RESTING)
-    scripts = desc.get("scripts", {}) or {}
-    for key in ("initialize", "pre_animation"):
-        for line in scripts.get(key, []):
-            try:
-                env.run(line)
-            except ValueError:
-                pass
-    by_name = {b["name"].lower(): b for b in bones}
-    pivots = {b["name"]: b.get("pivot") or [0, 0, 0] for b in bones}
-
-    def local(bone: dict) -> list[float]:
-        """The bone's resting position in its parent, which is `this` in a position channel."""
-        parent = pivots.get(bone.get("parent") or "", [0, 24, 0])
-        own = pivots[bone["name"]]
-        return [own[i] - parent[i] for i in range(3)]
-
-    for anim_id in active_animations(desc, animations, controllers, env):
-        for bone_name, channels in (animations[anim_id].get("bones") or {}).items():
-            bone = by_name.get(bone_name.lower())
-            if not bone or not isinstance(channels, dict):
-                continue
-            base = bone.get("rotation") or [0, 0, 0]
-            rot = vector(keyframe(channels.get("rotation"), 0), base, env)
+                tint = face.get("tintindex")
+                faces[side] = {
+                    "uv": face.get("uv") or self.DEFAULT_UV[side](e["from"], e["to"]),
+                    "texture": tex,
+                    "rotation": face.get("rotation", 0),
+                    "tint": tints[tint] if isinstance(tint, int) and tint < len(tints) else None,
+                }
+            element = {"from": e["from"], "to": e["to"], "faces": faces}
+            rot = e.get("rotation")
             if rot:
-                bone["rotation"] = [base[i] + rot[i] for i in range(3)]
-            offset = bone.get("offset") or [0, 0, 0]
-            rest = local(bone)
-            pos = vector(keyframe(channels.get("position"), 0), [rest[i] + offset[i] for i in range(3)], env)
-            if pos:
-                bone["offset"] = [offset[i] + pos[i] for i in range(3)]
+                if "axis" in rot:
+                    angles = [rot["angle"] if rot["axis"] == a else 0 for a in "xyz"]
+                else:
+                    angles = [rot.get(a, 0) for a in "xyz"]
+                element["rotation"] = {"origin": rot["origin"], "angles": angles, "rescale": bool(rot.get("rescale"))}
+            out.append(element)
+        return out
 
+    def resolve(self, item: str) -> dict | None:
+        definition = self._json(f"items/{item}")
+        if definition is None:
+            return None
+        node = self._pick(definition["model"])
+        kind = self._id(node.get("type", ""))
+        if kind == "special":
+            special = node.get("model", {})
+            special_type = self._id(special.get("type", ""))
+            head_kind = "player" if special_type == "player_head" else special.get("kind", "") if special_type == "head" else ""
+            head = HEADS.get(head_kind)
+            if head:
+                return {"type": "head", "model": model_name(head[0]), "texture": head[1]}
+            return None  # banners, shields, shulker boxes: drawn by renderers we do not export
+        if kind != "model":
+            return None
+        tints = [self._tint(t) for t in node.get("tints", [])]
+        textures, elements, generated = self._model(node["model"])
+        if generated:
+            layers = []
+            for i in range(8):
+                tex = textures.get(f"layer{i}")
+                if tex is None:
+                    break
+                layers.append({"texture": self._texture(textures, tex), "tint": tints[i] if i < len(tints) else None})
+            return {"type": "sprite", "layers": layers} if layers else None
+        if elements:
+            return {"type": "elements", "elements": self._elements(elements, textures, tints)}
+        return None
 
-def drop_empty_cubes(bones: list[dict], png: bytes, w: int, h: int) -> None:
-    """Remove cubes whose whole texture area is transparent (unused overlay layers).
-
-    Drawn anyway, their edges pick up neighbouring texels and show as stray lines.
-    """
-    try:
-        from PIL import Image
-    except ImportError:
-        return
-    image = Image.open(io.BytesIO(png)).convert("RGBA")
-    sx, sy = image.width / w, image.height / h
-    for bone in bones:
-        kept = []
-        for cube in bone.get("cubes", []):
-            uv = cube.get("uv")
-            if isinstance(uv, list) and len(uv) == 2:
-                dx, dy, dz = (abs(v) for v in cube["size"])
-                box = (uv[0] * sx, uv[1] * sy, (uv[0] + 2 * (dz + dx)) * sx, (uv[1] + dz + dy) * sy)
-                box = tuple(int(round(v)) for v in box)
-                if box[2] > box[0] and box[3] > box[1] and image.crop(box).getextrema()[3][1] == 0:
-                    continue
-            kept.append(cube)
-        if "cubes" in bone:
-            bone["cubes"] = kept
-
-
-def entities() -> None:
-    """One JSON per entity: resolved bones plus a PNG texture, ready for the viewer."""
-    src = OUT / "bedrock"
-    dest = OUT / "entities"
-    dest.mkdir(parents=True, exist_ok=True)
-    index = geometry_index(src / "models" / "entity", src / "models" / "mobs.json")
-    animations, controllers = load_animations(src)
-    written = []
-    # Variant files (pig.v1.0.entity.json) share the id; read them first so the main one wins.
-    files = sorted((src / "entity").glob("*.json"), key=lambda f: (f.name.count("."), f.name), reverse=True)
-    for f in files:
-        try:
-            desc = read_json(f)["minecraft:client_entity"]["description"]
-        except (ValueError, KeyError):
-            continue
-        name = desc["identifier"].split(":")[-1]
-        textures = desc.get("textures", {})
-        geometries = desc.get("geometry", {})
-        tex_path = textures.get("default") or next(iter(textures.values()), None)
-        geo_name = geometries.get("default") or next(iter(geometries.values()), None)
-        geo = resolve_geometry(index, geo_name) if geo_name else None
-        if not tex_path or not geo:
-            continue
-        base = src / tex_path
-        if base.with_suffix(".png").exists():
-            png = base.with_suffix(".png").read_bytes()
-        elif base.with_suffix(".tga").exists():
-            try:
-                png = tga_to_png(base.with_suffix(".tga").read_bytes())
-            except ValueError:
+    def write_all(self, dest: Path) -> list[str]:
+        """Writes one shape file per item that has one; returns those items' ids."""
+        dest.mkdir(parents=True, exist_ok=True)
+        prefix = "assets/minecraft/items/"
+        written = []
+        for name in sorted(self.names):
+            if not name.startswith(prefix) or not name.endswith(".json"):
                 continue
-        else:
+            item = name[len(prefix):-len(".json")]
+            shape = self.resolve(item)
+            if shape is not None:
+                (dest / f"{item}.json").write_text(json.dumps(shape, separators=(",", ":")))
+                written.append(item)
+        print(f"items: {len(written)} shapes")
+        return written
+
+
+def libraries(meta: dict, dest: Path) -> None:
+    """The jars the client's code needs to run; native libraries are left out, nothing is drawn."""
+    dest.mkdir()
+    for lib in meta["libraries"]:
+        artifact = lib.get("downloads", {}).get("artifact")
+        if not artifact or "natives" in artifact["path"]:
             continue
-        (dest / f"{name}.png").write_bytes(png)
-        bones = [dict(b) for b in geo["bones"]]
-        if name != "player":  # the player is posed by the viewer around the skin it is given
-            bones = add_segments(name, bones)
-            pose_bones(bones, desc, animations, controllers)
-        if name != "player":  # player skins are swapped in later and use the overlay layers
-            drop_empty_cubes(bones, png, geo["w"], geo["h"])
-        model = {"w": geo["w"], "h": geo["h"], "bones": bones}
-        (dest / f"{name}.json").write_text(json.dumps(model, separators=(",", ":")))
-        written.append(name)
-    shutil.rmtree(src)
-    print(f"entities: {len(written)}")
+        (dest / artifact["path"].rsplit("/", 1)[-1]).write_bytes(fetch(artifact["url"], artifact["sha1"]))
 
 
-def texture_index() -> None:
-    names = sorted(
-        str(p.relative_to(OUT / "java")).replace("\\", "/")[:-4]
-        for p in (OUT / "java").rglob("*.png")
-    )
-    ents = sorted(p.stem for p in (OUT / "entities").glob("*.json"))
-    (OUT / "index.json").write_text(json.dumps({"java": names, "entities": ents}, separators=(",", ":")))
+def export_models(client: bytes, meta: dict) -> None:
+    java = shutil.which("java")
+    if java is None:
+        sys.exit("java not found: Java 25+ is needed to export the entity models")
+    spec: dict[str, dict] = {}
+    for layers in ENTITIES.values():
+        for layer, _, model in layers:
+            spec[model_name(layer)] = {"layer": f"minecraft:{layer}", **({"model": M + model} if model else {})}
+    for layer in EXTRA_LAYERS:
+        spec[model_name(layer)] = {"layer": f"minecraft:{layer}"}
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        (work / "client.jar").write_bytes(client)
+        libraries(meta, work / "libs")
+        (work / "spec.json").write_text(json.dumps(spec))
+        classpath = os.pathsep.join([str(work / "client.jar"), str(work / "libs" / "*")])
+        subprocess.run(
+            [java, "-cp", classpath, str(EXPORTER), "export", str(work / "spec.json"), str(OUT / "models")],
+            cwd=work,  # the game's bootstrap writes logs to the working directory
+            check=True,
+        )
+
+
+def write_index(available: set[str], items: list[str]) -> None:
+    missing = [tex for layers in ENTITIES.values() for _, tex, _ in layers if tex not in available]
+    if missing:
+        sys.exit(f"textures missing from {VERSION}: {', '.join(missing)}")
+    entities = {
+        name: [{"model": model_name(layer), "texture": tex} for layer, tex, _ in layers]
+        for name, layers in ENTITIES.items()
+    }
+    index = {"java": sorted(available), "items": items, "entities": entities}
+    (OUT / "index.json").write_text(json.dumps(index, separators=(",", ":")))
 
 
 if __name__ == "__main__":
     if OUT.exists():
         shutil.rmtree(OUT)
-    java(sys.argv[1] if len(sys.argv) > 1 else None)
-    bedrock()
-    entities()
-    texture_index()
+    manifest = json.loads(fetch(MANIFEST))
+    entry = next((v for v in manifest["versions"] if v["id"] == VERSION), None)
+    if entry is None:
+        sys.exit(f"version {VERSION} is not in the manifest")
+    meta = json.loads(fetch(entry["url"], entry["sha1"]))
+    client = fetch(meta["downloads"]["client"]["url"], meta["downloads"]["client"]["sha1"])
+    jar = zipfile.ZipFile(io.BytesIO(client))
+    available = textures(jar)
+    write_index(available, ItemModels(jar).write_all(OUT / "items"))
+    export_models(client, meta)
