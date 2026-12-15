@@ -25,6 +25,8 @@ const SPRITES: Record<string, { tex: string; tint?: string; size?: number }> = {
   crit: { tex: "critical_hit" },
   enchanted_hit: { tex: "enchanted_hit" },
   firework: { tex: "spark_3", tint: "#ffffff" },
+  // Win-effect firework bursts, drawn bigger so they read across a whole room.
+  spark: { tex: "spark_3", tint: "#ffffff", size: 1.7 },
   happy_villager: { tex: "glint", tint: "#4cd34c" },
   angry_villager: { tex: "angry" },
   witch: { tex: "spell_4", tint: "#a24ed1" },
