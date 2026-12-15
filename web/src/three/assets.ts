@@ -38,7 +38,7 @@ export function pixelTexture(image: HTMLImageElement | HTMLCanvasElement): THREE
 }
 
 // Animated textures (vertical strips) are cropped to their first frame.
-function firstFrame(img: HTMLImageElement): HTMLCanvasElement | HTMLImageElement {
+export function firstFrame(img: HTMLImageElement): HTMLCanvasElement | HTMLImageElement {
   if (img.height <= img.width) return img;
   const c = document.createElement("canvas");
   c.width = c.height = img.width;
@@ -171,6 +171,7 @@ export async function entityModel(name: string, textureUrl?: string): Promise<TH
 
 /** Player skins and skull textures go through our server: textures.minecraft.net sends no CORS headers. */
 export function skinUrl(textureUrl: string): string {
+  if (textureUrl.startsWith("/")) return textureUrl; // a bundled skin
   const hash = textureUrl.split("/").pop();
   return `/api/skin/${hash}`;
 }
