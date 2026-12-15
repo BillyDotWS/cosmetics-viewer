@@ -27,7 +27,7 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-from extract_catalog import enum_body, parse_constants, split_top
+from extract_catalog import enum_body, is_hidden, parse_constants, split_top
 
 UI_PKG = "src/main/java/com/mineplex/ui"
 COMMON_PKG = "src/main/java/com/mineplex/common/cosmetics"
@@ -39,7 +39,7 @@ GIT_PATHS = {
     "ui": [f"{UI_PKG}/cosmetics", f"{UI_PKG}/i18n/CosmeticsI18n.java",
            f"{UI_PKG}/menus/community/banner/BannerPattern.java"],
     "common": [COMMON_PKG],
-    "flint": [FLINT_PKG],
+    "flint": [FLINT_PKG, *(f"ModernEngine/src/main/resources/{d}" for d in ("bbmodels", "christmaschaos-bbmodels"))],
     "legacy": [PET_TYPE, SKIN_DATA],
 }
 REPOS = {"ui": "MineplexUI", "common": "Common", "flint": "Flint", "legacy": "LegacyEngine"}
@@ -440,7 +440,7 @@ def load_cosmetics(common: Path) -> dict[str, dict]:
         cosmetics[name] = {
             "id": unquote(args[1]),
             "category": category,
-            "hidden": "PublicHide" in ann or category in hidden_categories,
+            "hidden": is_hidden(ann, category, hidden_categories),
         }
     return cosmetics
 
@@ -740,6 +740,64 @@ def build(ui: Path, common: Path, flint_root: Path, legacy: Path | None) -> tupl
     return output, cosmetics
 
 
+MODEL_DIRS = ("ModernEngine/src/main/resources/bbmodels", "ModernEngine/src/main/resources/christmaschaos-bbmodels")
+MODELS_OUT = Path(__file__).resolve().parent.parent / "web" / "public" / "models"
+
+
+def slim_bbmodel(data: dict) -> dict:
+    """What the viewer needs from a Blockbench model: cubes, bone tree, embedded textures.
+
+    Animations and plugin fields make up most of the file and are dropped.
+    """
+    cube_keys = ("from", "to", "origin", "rotation", "inflate", "faces", "uuid", "visibility")
+    group_keys = ("name", "origin", "rotation", "uuid", "visibility", "children")
+
+    def group(node):
+        if isinstance(node, str):
+            return node
+        out = {k: node[k] for k in group_keys if k in node}
+        out["children"] = [group(c) for c in node.get("children", [])]
+        return out
+
+    elements = []
+    for e in data.get("elements", []):
+        if e.get("type", "cube") != "cube" or e.get("visibility") is False:
+            continue
+        cube = {k: e[k] for k in cube_keys if k in e}
+        cube["faces"] = {
+            side: {k: face[k] for k in ("uv", "texture", "rotation") if k in face}
+            for side, face in e.get("faces", {}).items()
+            if face.get("texture") is not None
+        }
+        elements.append(cube)
+    return {
+        "resolution": data.get("resolution", {"width": 16, "height": 16}),
+        "elements": elements,
+        "outliner": [group(n) for n in data.get("outliner", [])],
+        "textures": [
+            {k: t[k] for k in ("source", "width", "height", "uv_width", "uv_height") if k in t}
+            for t in data.get("textures", [])
+        ],
+    }
+
+
+def export_models(flint_root: Path, output: dict) -> None:
+    """Writes the Blockbench model of each cosmetic drawn with a custom model, and points its visual at it."""
+    MODELS_OUT.mkdir(parents=True, exist_ok=True)
+    for identifier, entry in output.items():
+        m = re.search(r"custom model (\w+)", entry.get("variant", ""))
+        if not m:
+            continue
+        name = m.group(1)
+        source = next((flint_root / d / f"{name}.bbmodel" for d in MODEL_DIRS if (flint_root / d / f"{name}.bbmodel").exists()), None)
+        if source is None:
+            print(f"  no bbmodel for {identifier} ({name})", file=sys.stderr)
+            continue
+        slim = slim_bbmodel(json.loads(source.read_text(encoding="utf-8")))
+        (MODELS_OUT / f"{name}.json").write_text(json.dumps(slim, separators=(",", ":")), encoding="utf-8")
+        entry["model"] = name
+
+
 def report(output: dict, cosmetics: dict) -> None:
     keys = ["icon", "description", "skull", "skullFrames", "banner", "entity", "skin", "block",
             "particles", "shape", "dust", "armor", "title"]
@@ -815,6 +873,7 @@ def main() -> None:
                 parser.error("give --ui, --common and --flint, or --from-git")
             roots = {"ui": args.ui, "common": args.common, "flint": args.flint, "legacy": args.legacy}
         output, cosmetics = build(roots["ui"], roots["common"], roots["flint"], roots.get("legacy"))
+        export_models(roots["flint"], output)
 
     args.out.parent.mkdir(exist_ok=True)
     args.out.write_text(json.dumps(output, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

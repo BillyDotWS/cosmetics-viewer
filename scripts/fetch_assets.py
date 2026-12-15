@@ -21,11 +21,13 @@ import zipfile
 import zlib
 from pathlib import Path
 
+from molang import Molang
+
 OUT = Path(__file__).resolve().parent.parent / "web" / "public" / "mc"
 MANIFEST = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
 BEDROCK_ZIP = "https://codeload.github.com/Mojang/bedrock-samples/zip/refs/heads/main"
 JAVA_DIRS = ("item/", "block/", "entity/", "particle/", "misc/")
-BEDROCK_DIRS = ("resource_pack/animations/", "resource_pack/models/mobs.json", "resource_pack/models/entity/", "resource_pack/entity/", "resource_pack/textures/entity/")
+BEDROCK_DIRS = ("resource_pack/animations/", "resource_pack/animation_controllers/", "resource_pack/models/mobs.json", "resource_pack/models/entity/", "resource_pack/entity/", "resource_pack/textures/entity/")
 
 
 def fetch(url: str) -> bytes:
@@ -133,8 +135,19 @@ def resolve_geometry(index: dict[str, dict], name: str, depth: int = 0) -> dict 
         return geo
     bones = {b["name"]: b for b in base["bones"]}
     for bone in geo["bones"]:
-        bones[bone["name"]] = {**bones.get(bone["name"], {}), **bone}
+        parent = bones.get(bone["name"], {})
+        merged = {**parent, **bone}
+        # A child that only adds an inflated shell over a plain parent bone is a second layer
+        # (the sheep's wool over its shorn body): keep both, or the face and body vanish.
+        if parent.get("cubes") and bone.get("cubes") and is_overlay(bone) and not is_overlay(parent):
+            merged["cubes"] = [*parent["cubes"], *({**c, "inflate": c.get("inflate", bone.get("inflate", 0))} for c in bone["cubes"])]
+            merged.pop("inflate", None)
+        bones[bone["name"]] = merged
     return {"w": geo["w"], "h": geo["h"], "bones": list(bones.values())}
+
+
+def is_overlay(bone: dict) -> bool:
+    return all((c.get("inflate") or bone.get("inflate") or 0) > 0 for c in bone["cubes"])
 
 
 def tga_to_png(data: bytes) -> bytes:
@@ -179,40 +192,145 @@ def tga_to_png(data: bytes) -> bytes:
     return signature + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(b"".join(rows), 9)) + chunk(b"IEND", b"")
 
 
-def pose_value(value, this: float) -> float | None:
-    """A static Molang rotation: a number, or arithmetic on `this` (the bone's own rotation)."""
-    if isinstance(value, (int, float)):
-        return float(value)
-    expr = str(value).lower().replace("this", f"({this})")
-    if not re.fullmatch(r"[0-9.+\-*/() ]+", expr):
+def load_animations(src: Path) -> tuple[dict, dict]:
+    """Every animation and animation controller, by id."""
+    animations, controllers = {}, {}
+    for folder, key, into in (("animations", "animations", animations), ("animation_controllers", "animation_controllers", controllers)):
+        for f in sorted((src / folder).glob("*.json")):
+            try:
+                into.update(read_json(f).get(key, {}))
+            except ValueError:
+                continue
+    return animations, controllers
+
+
+# Animation controller states that show a mob standing, best first.
+STANDING_STATES = ("default", "walking", "walk", "standing", "idle", "moving", "move")
+
+# Resting values for the queries mobs read when posing: standing still on the ground, adult.
+RESTING = {"is_on_ground": 1, "is_alive": 1, "health": 20, "max_health": 20, "scale": 1}
+
+
+def keyframe(channel, t: float):
+    """A channel's value at time t: an expression, a vector, or keyframes by time."""
+    if isinstance(channel, dict):
+        frames = sorted(((float(k), v) for k, v in channel.items() if re.fullmatch(r"[0-9.]+", k)), key=lambda kv: kv[0])
+        if not frames:
+            return None
+        value = frames[0][1]
+        for time, frame in frames:
+            if time <= t:
+                value = frame
+        if isinstance(value, dict):
+            value = value.get("post", value.get("pre"))
+        return value
+    return channel
+
+
+def vector(value, this: list[float], env: Molang) -> list[float] | None:
+    if value is None:
         return None
+    if not isinstance(value, list):
+        value = [value, value, value]
     try:
-        return float(eval(expr, {"__builtins__": {}}))
-    except (SyntaxError, ZeroDivisionError, TypeError):
+        return [env.run(value[i], this[i]) for i in range(3)]
+    except (ValueError, IndexError):
         return None
 
 
-def setup_poses(animations: Path) -> dict[str, dict[str, list]]:
-    """Static bone rotations from every animation, by animation id.
+def active_animations(desc: dict, animations: dict, controllers: dict, env: Molang) -> list[str]:
+    """Animation ids the client plays on a mob at rest: its animate list, through controllers' first states."""
+    short = desc.get("animations", {})
+    scripts = desc.get("scripts", {}) or {}
+    # Old-format mobs (the blaze) list their controllers on the description instead.
+    names: list = list(scripts.get("animate", []))
+    names += [ctrl for entry in desc.get("animation_controllers", []) for ctrl in (entry.values() if isinstance(entry, dict) else [entry])]
+    if "setup" in short and "setup" not in names:
+        names.insert(0, "setup")
+    out: list[str] = []
 
-    Old quadruped models stand their body upright and rely on a "setup" animation to
-    lay it flat; without it a pig renders as a pig-shaped tower.
+    def add(entry, depth=0):
+        if depth > 4:
+            return
+        if isinstance(entry, dict):
+            for name, cond in entry.items():
+                try:
+                    if env.run(cond):
+                        add(name, depth)
+                except ValueError:
+                    continue
+            return
+        target = short.get(entry, entry)
+        if target in animations:
+            out.append(target)
+        elif target in controllers:
+            ctrl = controllers[target]
+            states = ctrl.get("states", {})
+            # Transitions often hang on variables only the server sets (a cat's `variable.state`),
+            # so take the standing state when there is one rather than following them.
+            pick = next((n for n in STANDING_STATES if n in states), ctrl.get("initial_state", "default"))
+            state = states.get(pick, {})
+            for sub in state.get("animations", []):
+                add(sub, depth + 1)
+
+    for name in names:
+        add(name)
+    return out
+
+
+# The game draws some mobs' repeated parts from one bone; its animations then place each copy.
+# The ender dragon's neck piece is drawn five times for the neck and twelve for the tail.
+SEGMENTS = {
+    "ender_dragon": {"neck": [*(f"neck{i}" for i in range(1, 6)), *(f"tail{i}" for i in range(1, 13))]},
+}
+
+def add_segments(name: str, bones: list[dict]) -> list[dict]:
+    for stem, copies in SEGMENTS.get(name, {}).items():
+        base = next((b for b in bones if b["name"] == stem), None)
+        if base:
+            bones = [b for b in bones if b is not base] + [{**base, "name": copy} for copy in copies]
+    return bones
+
+
+def pose_bones(bones: list[dict], desc: dict, animations: dict, controllers: dict) -> None:
+    """Bakes the mob's resting animations into its bones: rotations onto `rotation`, moves into `offset`.
+
+    Bone names match case-insensitively, as in the game. In a position channel `this` is the
+    bone's rest position: from its parent's pivot, or for a root bone from the model origin at
+    y = 24, where Java models put it. Legacy mobs (wolf, guardian, ender dragon) write their
+    channels as `<java position> - this`.
     """
-    poses: dict[str, dict[str, list]] = {}
-    for f in sorted(animations.glob("*.json")):
-        try:
-            data = read_json(f)
-        except ValueError:
-            continue
-        for anim_id, anim in data.get("animations", {}).items():
-            bones = {}
-            for bone, channels in anim.get("bones", {}).items():
-                rot = channels.get("rotation") if isinstance(channels, dict) else None
-                if isinstance(rot, list) and len(rot) == 3:
-                    bones[bone] = rot
-            if bones:
-                poses[anim_id] = bones
-    return poses
+    env = Molang(RESTING)
+    scripts = desc.get("scripts", {}) or {}
+    for key in ("initialize", "pre_animation"):
+        for line in scripts.get(key, []):
+            try:
+                env.run(line)
+            except ValueError:
+                pass
+    by_name = {b["name"].lower(): b for b in bones}
+    pivots = {b["name"]: b.get("pivot") or [0, 0, 0] for b in bones}
+
+    def local(bone: dict) -> list[float]:
+        """The bone's resting position in its parent, which is `this` in a position channel."""
+        parent = pivots.get(bone.get("parent") or "", [0, 24, 0])
+        own = pivots[bone["name"]]
+        return [own[i] - parent[i] for i in range(3)]
+
+    for anim_id in active_animations(desc, animations, controllers, env):
+        for bone_name, channels in (animations[anim_id].get("bones") or {}).items():
+            bone = by_name.get(bone_name.lower())
+            if not bone or not isinstance(channels, dict):
+                continue
+            base = bone.get("rotation") or [0, 0, 0]
+            rot = vector(keyframe(channels.get("rotation"), 0), base, env)
+            if rot:
+                bone["rotation"] = [base[i] + rot[i] for i in range(3)]
+            offset = bone.get("offset") or [0, 0, 0]
+            rest = local(bone)
+            pos = vector(keyframe(channels.get("position"), 0), [rest[i] + offset[i] for i in range(3)], env)
+            if pos:
+                bone["offset"] = [offset[i] + pos[i] for i in range(3)]
 
 
 def drop_empty_cubes(bones: list[dict], png: bytes, w: int, h: int) -> None:
@@ -247,7 +365,7 @@ def entities() -> None:
     dest = OUT / "entities"
     dest.mkdir(parents=True, exist_ok=True)
     index = geometry_index(src / "models" / "entity", src / "models" / "mobs.json")
-    poses = setup_poses(src / "animations")
+    animations, controllers = load_animations(src)
     written = []
     # Variant files (pig.v1.0.entity.json) share the id; read them first so the main one wins.
     files = sorted((src / "entity").glob("*.json"), key=lambda f: (f.name.count("."), f.name), reverse=True)
@@ -276,16 +394,9 @@ def entities() -> None:
             continue
         (dest / f"{name}.png").write_bytes(png)
         bones = [dict(b) for b in geo["bones"]]
-        setup = poses.get(desc.get("animations", {}).get("setup", ""), {})
-        for bone in bones:
-            pose = setup.get(bone["name"])
-            if not pose:
-                continue
-            # `this` is the bone's own rotation; the bind pose stays as it is.
-            base = bone.get("rotation") or [0, 0, 0]
-            values = [pose_value(pose[i], base[i]) for i in range(3)]
-            if all(v is not None for v in values):
-                bone["rotation"] = [base[i] + values[i] for i in range(3)]
+        if name != "player":  # the player is posed by the viewer around the skin it is given
+            bones = add_segments(name, bones)
+            pose_bones(bones, desc, animations, controllers)
         if name != "player":  # player skins are swapped in later and use the overlay layers
             drop_empty_cubes(bones, png, geo["w"], geo["h"])
         model = {"w": geo["w"], "h": geo["h"], "bones": bones}

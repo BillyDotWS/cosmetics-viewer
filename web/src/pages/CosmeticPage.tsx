@@ -94,7 +94,7 @@ export function CosmeticPage({ catalog }: { catalog: Catalog }) {
               <dd>
                 {item.defaultUnlocked
                   ? "Everyone has it"
-                  : (item.source ?? "Treasure chests")}
+                  : (item.source ?? "Not known")}
               </dd>
             </div>
             {item.consumable && (
@@ -290,7 +290,7 @@ function OwnersLedger({ id, total }: { id: string; total?: number }) {
         {total === 0
           ? "Nobody owns this yet."
           : data?.firstDay
-            ? `Records begin ${date(`${RECORDS_BEGIN}T12:00:00Z`)}, and ${fmt(data.firstDay)} of ${fmt(data.total)} owners had it by the end of that first day.`
+            ? `Records begin ${date(`${RECORDS_BEGIN}T12:00:00Z`)}. ${fmt(data.firstDay)} players had it by the end of that day.`
             : `Records begin ${date(`${RECORDS_BEGIN}T12:00:00Z`)}.`}
       </p>
       {failed && (

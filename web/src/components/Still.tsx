@@ -30,6 +30,9 @@ export function Still({ item }: { item: Cosmetic }) {
   return <ModelStill item={item} />;
 }
 
+/** Effects worn by a player; their stills sit on a dark slot so pale particles show. */
+const EFFECTS = new Set(["GADGET_PARTICLE", "GADGET_ARROW_TRAIL", "GADGET_DOUBLE_JUMP", "GADGET_DEATH", "GADGET_WIN_EFFECT"]);
+
 function ModelStill({ item }: { item: Cosmetic }) {
   const ref = useRef<HTMLDivElement>(null);
   const [src, setSrc] = useState<string | null>(null);
@@ -55,7 +58,7 @@ function ModelStill({ item }: { item: Cosmetic }) {
   }, [item]);
 
   return (
-    <div className="still" ref={ref}>
+    <div className={EFFECTS.has(item.category) ? "still effect" : "still"} ref={ref}>
       {src && <img src={src} alt="" width={256} height={256} draggable={false} />}
     </div>
   );

@@ -9,6 +9,8 @@ export interface AlbumProps {
   owned?: Map<string, OwnedEntry>;
   /** In a vault, show only the spaces the player has filled. */
   ownedOnly?: boolean;
+  /** Search results: one grid, not a section per set. */
+  flat?: boolean;
 }
 
 export function groupByCategory(catalog: Catalog, items: Cosmetic[]) {
@@ -19,8 +21,12 @@ export function groupByCategory(catalog: Catalog, items: Cosmetic[]) {
     .filter((g) => g.items.length > 0);
 }
 
-export function Album({ catalog, items, owned, ownedOnly }: AlbumProps) {
-  const groups = groupByCategory(catalog, items);
+export function Album({ catalog, items, owned, ownedOnly, flat }: AlbumProps) {
+  const groups = flat
+    ? items.length > 0
+      ? [{ key: "RESULTS", label: items.length === 1 ? "1 match" : `${fmt(items.length)} matches`, items }]
+      : []
+    : groupByCategory(catalog, items);
   if (groups.length === 0) {
     return <p className="empty">No cosmetics match. Clear the search or pick another rarity.</p>;
   }
@@ -34,9 +40,9 @@ export function Album({ catalog, items, owned, ownedOnly }: AlbumProps) {
           <section className="page" key={group.key} id={group.key.toLowerCase()} aria-labelledby={`h-${group.key}`}>
             <header className="page-head">
               <h2 id={`h-${group.key}`}>{group.label}</h2>
-              <p className="page-count">
-                {have === null ? group.items.length : `${have} of ${group.items.length}`}
-              </p>
+              {!flat && (
+                <p className="page-count">{have === null ? group.items.length : `${have} of ${group.items.length}`}</p>
+              )}
             </header>
             <ul className="spaces">
               {shown.map((item, i) => (

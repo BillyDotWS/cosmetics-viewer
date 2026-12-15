@@ -15,6 +15,8 @@ export interface Visual {
   title?: { text: string; colors?: string[]; frames?: string[] };
   image?: Array<Array<string | null>>;
   items?: string[];
+  /** Mineplex's own Blockbench model, served from /models/<name>.json. */
+  model?: string;
 }
 
 export interface Cosmetic {
@@ -151,6 +153,7 @@ export const CATEGORY_SINGULAR: Record<string, string> = {
   GADGET_KIT_SELECTOR: "Kit selector",
   GADGET_FLAG: "Flag",
   GADGET_MOUNT: "Mount",
+  GADGET_COMPANION: "Companion",
   GADGET_WEAPON_NAME: "Weapon name",
   GADGET_LEVEL_PREFIX: "Level prefix",
   GADGET_DIVINE_SYMBOL: "Divine symbol",
@@ -161,7 +164,7 @@ export const CATEGORY_SINGULAR: Record<string, string> = {
 
 /** Category display order in the album: the things people show off first. */
 export const CATEGORY_ORDER = [
-  "GADGET_MOUNT", "PET", "GADGET_MORPH", "GADGET_PARTICLE", "GADGET_HAT", "GADGET_COSTUME",
+  "GADGET_MOUNT", "PET", "GADGET_COMPANION", "GADGET_MORPH", "GADGET_PARTICLE", "GADGET_HAT", "GADGET_COSTUME",
   "GADGET_BALLOON", "GADGET_ITEM", "GADGET_WIN_EFFECT", "GADGET_DEATH", "GADGET_DOUBLE_JUMP",
   "GADGET_ARROW_TRAIL", "GADGET_TAUNT", "GADGET_FLAG", "GADGET_MUSIC_DISC", "GADGET_KIT_SELECTOR",
   "GADGET_WEAPON_NAME", "GADGET_LEVEL_PREFIX", "GADGET_DIVINE_SYMBOL", "TITLE", "GADGET_MISC",

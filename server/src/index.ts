@@ -116,9 +116,9 @@ app.get("/api/catalog", (c) => {
 const RECORDS_NEXT_DAY = "2026-06-13";
 const firstDayMemo = new Memo<number>(24 * 3600_000, 1000);
 const firstDayDone = new Map<string, number>();
-function firstDay(id: string, total: number): number | null {
+async function firstDay(id: string, total: number): Promise<number | null> {
   if (firstDayDone.has(id)) return firstDayDone.get(id)!;
-  void firstDayMemo
+  const counting = firstDayMemo
     .get(id, async () => {
       let lo = 0;
       let hi = total;
@@ -130,9 +130,13 @@ function firstDay(id: string, total: number): number | null {
       }
       return lo;
     })
-    .then((n) => firstDayDone.set(id, n))
-    .catch(() => {});
-  return null;
+    .then((n) => {
+      firstDayDone.set(id, n);
+      return n;
+    })
+    .catch(() => null);
+  // Wait a moment so the first visit usually gets the count; otherwise it arrives next time.
+  return Promise.race([counting, new Promise<null>((r) => setTimeout(() => r(null), 4000))]);
 }
 
 app.get("/api/cosmetics/:id/owners", async (c) => {
@@ -149,7 +153,7 @@ app.get("/api/cosmetics/:id/owners", async (c) => {
       name: await nameOf(e.playerIdentifier),
     })),
   );
-  return c.json({ page, perPage, total: data.totalEntries, firstDay: firstDay(id, data.totalEntries), entries });
+  return c.json({ page, perPage, total: data.totalEntries, firstDay: await firstDay(id, data.totalEntries), entries });
 });
 
 // Skin texture hashes from Mojang's public profile service, for drawing the player on their vault.

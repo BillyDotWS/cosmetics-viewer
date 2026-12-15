@@ -1,7 +1,7 @@
 # Minecraft textures and mob models are fetched from Mojang at build time, never committed.
 FROM python:3.13-slim AS assets
 WORKDIR /src
-COPY scripts/fetch_assets.py scripts/
+COPY scripts/fetch_assets.py scripts/molang.py scripts/
 RUN pip install --no-cache-dir pillow==11.* && mkdir -p web/public && python scripts/fetch_assets.py
 
 FROM node:22-alpine AS web

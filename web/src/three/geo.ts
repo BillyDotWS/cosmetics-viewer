@@ -24,6 +24,8 @@ interface Bone {
   pivot?: Vec3;
   rotation?: Vec3;
   bind_pose_rotation?: Vec3;
+  /** Position from the mob's resting animations, baked in at build time. */
+  offset?: Vec3;
   mirror?: boolean;
   inflate?: number;
   cubes?: Cube[];
@@ -185,7 +187,7 @@ export function buildGeo(model: GeoModel, material: THREE.Material): THREE.Group
     const own = groups.get(bone.name)!;
     const parent = bone.parent ? groups.get(bone.parent) : undefined;
     const parentPivot = parent?.pivot ?? new THREE.Vector3();
-    own.group.position.copy(own.pivot).sub(parentPivot).multiplyScalar(PX);
+    own.group.position.copy(own.pivot).sub(parentPivot).add(toPivot(bone.offset)).multiplyScalar(PX);
     (parent?.group ?? root).add(own.group);
   }
   return root;

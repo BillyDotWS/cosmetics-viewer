@@ -305,3 +305,45 @@ export function pixelArtEffect(grid: Array<Array<string | null>>, shape: string)
     },
   };
 }
+
+const FALLING = new Set(["dripping_water", "falling_water", "dripping_lava", "lava", "splash", "block", "item", "item_snowball"]);
+
+/** Free-standing particles a scripted scene emits wherever it likes (win effects). */
+export interface ParticleField {
+  object: THREE.Object3D;
+  /** One particle of `id` (a Minecraft particle id, loaded up front) at `pos`. */
+  emit(id: string, pos: THREE.Vector3, vel?: THREE.Vector3, life?: number, color?: string): void;
+  update(dt: number): void;
+}
+
+export async function particleField(ids: string[]): Promise<ParticleField> {
+  const group = new THREE.Group();
+  const streams = new Map<string, Stream>();
+  await Promise.all(
+    [...new Set(ids)].map(async (id) => {
+      const sprite = SPRITES[id] ?? SPRITES.dust;
+      const tex = pixelTexture(await loadImage(`/mc/java/particle/${sprite.tex}.png`));
+      const stream = new Stream(tex, new THREE.Color(sprite.tint ?? "#ffffff"), sprite.size ?? 1, FALLING.has(id) ? 6 : 0);
+      streams.set(id, stream);
+      group.add(stream.points);
+    }),
+  );
+  const zero = new THREE.Vector3();
+  const colors = new Map<string, THREE.Color>();
+  return {
+    object: group,
+    emit(id, pos, vel = zero, life = 0.8, color) {
+      const stream = streams.get(id);
+      if (!stream) return;
+      let c: THREE.Color | undefined;
+      if (color) {
+        c = colors.get(color);
+        if (!c) colors.set(color, (c = new THREE.Color(color)));
+      }
+      stream.spawn(pos, vel, life, c);
+    },
+    update(dt) {
+      streams.forEach((s) => s.update(dt));
+    },
+  };
+}

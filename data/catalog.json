@@ -61,6 +61,10 @@
    "label": "Mounts"
   },
   {
+   "key": "GADGET_COMPANION",
+   "label": "Companions"
+  },
+  {
    "key": "GADGET_WEAPON_NAME",
    "label": "Weapon Names"
   },
@@ -124,7 +128,7 @@
    "category": "GADGET_ITEM",
    "rarity": "COMMON",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:ender_pearl",
@@ -140,7 +144,7 @@
    "category": "GADGET_ITEM",
    "rarity": "COMMON",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:firework_rocket",
@@ -156,7 +160,7 @@
    "category": "GADGET_ITEM",
    "rarity": "COMMON",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:tnt",
@@ -172,7 +176,7 @@
    "category": "GADGET_ITEM",
    "rarity": "COMMON",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:melon",
@@ -188,7 +192,7 @@
    "category": "GADGET_ITEM",
    "rarity": "COMMON",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:tripwire_hook",
@@ -205,7 +209,7 @@
    "category": "GADGET_ITEM",
    "rarity": "COMMON",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:golden_horse_armor",
@@ -220,7 +224,7 @@
    "category": "GADGET_ITEM",
    "rarity": "COMMON",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:iron_horse_armor",
@@ -236,7 +240,7 @@
    "category": "GADGET_ITEM",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Festive event",
+   "source": "Festive Chests (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:snowball",
@@ -316,7 +320,7 @@
    "category": "GADGET_ITEM",
    "rarity": "LEGENDARY",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:red_carpet",
@@ -337,7 +341,7 @@
    "category": "GADGET_ITEM",
    "rarity": "RARE",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:diamond_horse_armor",
@@ -357,7 +361,7 @@
    "category": "GADGET_ITEM",
    "rarity": "LEGENDARY",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:red_wool",
@@ -379,7 +383,7 @@
    "category": "GADGET_ITEM",
    "rarity": "RARE",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:slime_block",
@@ -397,7 +401,7 @@
    "category": "GADGET_ITEM",
    "rarity": "LEGENDARY",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:yellow_terracotta",
@@ -419,7 +423,7 @@
    "category": "GADGET_ITEM",
    "rarity": "RARE",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:purple_terracotta",
@@ -437,7 +441,7 @@
    "category": "GADGET_ITEM",
    "rarity": "RARE",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:bone",
@@ -454,7 +458,7 @@
    "category": "GADGET_ITEM",
    "rarity": "RARE",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:iron_horse_armor",
@@ -470,7 +474,7 @@
    "category": "GADGET_ITEM",
    "rarity": "LEGENDARY",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:diamond_hoe",
@@ -489,7 +493,7 @@
    "category": "GADGET_ITEM",
    "rarity": "RARE",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:iron_shovel",
@@ -504,7 +508,7 @@
    "category": "GADGET_ITEM",
    "rarity": "RARE",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:wooden_hoe",
@@ -521,7 +525,7 @@
    "category": "GADGET_ITEM",
    "rarity": "UNCOMMON",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:blaze_powder",
@@ -539,7 +543,7 @@
    "category": "GADGET_ITEM",
    "rarity": "UNCOMMON",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:iron_axe",
@@ -563,7 +567,7 @@
    "category": "GADGET_ITEM",
    "rarity": "UNCOMMON",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:bread",
@@ -578,7 +582,7 @@
    "category": "GADGET_ITEM",
    "rarity": "RARE",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:feather",
@@ -599,7 +603,7 @@
    "category": "GADGET_ITEM",
    "rarity": "RARE",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:slime_ball",
@@ -615,7 +619,7 @@
    "category": "GADGET_ITEM",
    "rarity": "LEGENDARY",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:arrow",
@@ -634,7 +638,7 @@
    "category": "GADGET_ITEM",
    "rarity": "LEGENDARY",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:stone",
@@ -650,7 +654,7 @@
    "category": "GADGET_ITEM",
    "rarity": "RARE",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:firework_rocket",
@@ -666,7 +670,7 @@
    "category": "GADGET_ITEM",
    "rarity": "UNCOMMON",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:blaze_rod",
@@ -687,7 +691,7 @@
    "category": "GADGET_ITEM",
    "rarity": "LEGENDARY",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:rabbit_foot",
@@ -704,7 +708,7 @@
    "category": "GADGET_ITEM",
    "rarity": "RARE",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:diamond",
@@ -723,7 +727,7 @@
    "category": "GADGET_ITEM",
    "rarity": "LEGENDARY",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:snow_block",
@@ -741,7 +745,7 @@
    "category": "GADGET_ITEM",
    "rarity": "UNCOMMON",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:lead",
@@ -760,7 +764,7 @@
    "category": "GADGET_ITEM",
    "rarity": "RARE",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:ender_eye",
@@ -784,7 +788,7 @@
    "category": "GADGET_ITEM",
    "rarity": "LEGENDARY",
    "consumable": true,
-   "source": null,
+   "source": "Treasure chests (gives ammo)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:baked_potato",
@@ -802,7 +806,7 @@
    "category": "GADGET_MORPH",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:emerald",
@@ -822,7 +826,7 @@
    "category": "GADGET_MORPH",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:leather",
@@ -840,7 +844,7 @@
    "category": "GADGET_MORPH",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:feather",
@@ -860,7 +864,7 @@
    "category": "GADGET_MORPH",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:emerald_block",
@@ -880,7 +884,7 @@
    "category": "GADGET_MORPH",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:ender_pearl",
@@ -899,7 +903,7 @@
    "category": "GADGET_MORPH",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:wither_skeleton_skull",
@@ -940,7 +944,7 @@
    "category": "GADGET_MORPH",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:creeper_head",
@@ -959,7 +963,7 @@
    "category": "GADGET_MORPH",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:blaze_powder",
@@ -997,7 +1001,7 @@
    "category": "GADGET_MORPH",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:slime_ball",
@@ -1020,7 +1024,7 @@
    "category": "GADGET_MORPH",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:prismarine_crystals",
@@ -1041,7 +1045,7 @@
    "category": "GADGET_MORPH",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:ink_sac",
@@ -1063,7 +1067,7 @@
    "category": "GADGET_MORPH",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:iron_ingot",
@@ -1085,7 +1089,7 @@
    "category": "GADGET_MORPH",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:egg",
@@ -1103,7 +1107,7 @@
    "category": "GADGET_MORPH",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:skeleton_skull",
@@ -1121,7 +1125,7 @@
    "category": "GADGET_MORPH",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:painting",
@@ -1150,7 +1154,7 @@
    "category": "GADGET_MORPH",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:melon_slice",
@@ -1172,7 +1176,7 @@
    "category": "GADGET_MORPH",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:player_head",
@@ -1192,7 +1196,7 @@
    "category": "GADGET_MORPH",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:skeleton_skull",
@@ -1211,7 +1215,7 @@
    "category": "GADGET_MORPH",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:ocelot_spawn_egg",
@@ -1228,7 +1232,7 @@
    "category": "GADGET_MORPH",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:bone",
@@ -1246,7 +1250,7 @@
    "category": "GADGET_MORPH",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:rotten_flesh",
@@ -1266,7 +1270,7 @@
    "category": "GADGET_MORPH",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:rabbit_hide",
@@ -1283,7 +1287,7 @@
    "category": "GADGET_MORPH",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:red_mushroom",
@@ -1300,7 +1304,7 @@
    "category": "GADGET_MORPH",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Festive event",
+   "source": "Festive Chests (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:coal_block",
@@ -1310,7 +1314,8 @@
      "your chains and leave them coal."
     ],
     "entity": "minecraft:wither_skeleton",
-    "variant": "custom model krampus"
+    "variant": "custom model krampus",
+    "model": "krampus"
    }
   },
   {
@@ -1332,7 +1337,8 @@
      "Christmas Chaos in Challenger Mode."
     ],
     "entity": "minecraft:stray",
-    "variant": "custom model marley"
+    "variant": "custom model marley",
+    "model": "marley"
    }
   },
   {
@@ -1341,7 +1347,7 @@
    "category": "GADGET_MORPH",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Festive event",
+   "source": "Festive Chests (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:player_head",
@@ -1352,7 +1358,8 @@
     ],
     "skull": "http://textures.minecraft.net/texture/88ede927d439ef39b31ac1dc2a8394fe79ace843270cbe1286dc7517f31a96",
     "entity": "minecraft:zombie",
-    "variant": "custom model grinch"
+    "variant": "custom model grinch",
+    "model": "grinch"
    }
   },
   {
@@ -1361,7 +1368,7 @@
    "category": "GADGET_MORPH",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:player_head",
@@ -1384,7 +1391,7 @@
    "category": "GADGET_MORPH",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:player_head",
@@ -1406,7 +1413,7 @@
    "category": "GADGET_MORPH",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:cactus",
@@ -1426,7 +1433,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: Undead level 50 (100,000 gems)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:rotten_flesh",
@@ -1455,7 +1462,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: Defender level 50 (100,000 gems)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:gold_ingot",
@@ -1483,7 +1490,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:leather_boots",
@@ -1508,7 +1515,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:emerald",
@@ -1529,7 +1536,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:lapis_lazuli",
@@ -1553,7 +1560,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:redstone",
@@ -1576,7 +1583,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:book",
@@ -1597,7 +1604,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_13",
@@ -1617,7 +1624,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Hype Train",
+   "source": "Hype Train carts",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:rail",
@@ -1643,7 +1650,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:firework_rocket",
@@ -1705,7 +1712,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_strad",
@@ -1727,7 +1734,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:golden_helmet",
@@ -1751,7 +1758,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:light_blue_dye",
@@ -1776,7 +1783,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:coal",
@@ -1804,7 +1811,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:magma_cream",
@@ -1829,7 +1836,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:nether_star",
@@ -1853,7 +1860,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:blaze_rod",
@@ -1874,7 +1881,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:blaze_powder",
@@ -1895,7 +1902,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_blocks",
@@ -1939,7 +1946,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:feather",
@@ -2430,7 +2437,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:cooked_chicken",
@@ -2843,7 +2850,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:dragon_egg",
@@ -3378,7 +3385,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:ocelot_spawn_egg",
@@ -3450,7 +3457,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:iron_ingot",
@@ -3600,7 +3607,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:white_banner",
@@ -3723,7 +3730,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:diamond_sword",
@@ -3941,7 +3948,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:wolf_spawn_egg",
@@ -4022,7 +4029,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:white_wool",
@@ -4041,7 +4048,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:potion",
@@ -4065,7 +4072,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:light_blue_dye",
@@ -4090,7 +4097,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:cobweb",
@@ -4115,7 +4122,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:ender_pearl",
@@ -4142,7 +4149,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Official Mineplex tournament winners",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:gold_block",
@@ -4168,7 +4175,7 @@
    "category": "GADGET_PARTICLE",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Festive event",
+   "source": "Festive Chests (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:prismarine_crystals",
@@ -4193,7 +4200,7 @@
    "category": "GADGET_MUSIC_DISC",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_13",
@@ -4208,7 +4215,7 @@
    "category": "GADGET_MUSIC_DISC",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_cat",
@@ -4223,7 +4230,7 @@
    "category": "GADGET_MUSIC_DISC",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_blocks",
@@ -4238,7 +4245,7 @@
    "category": "GADGET_MUSIC_DISC",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_chirp",
@@ -4253,7 +4260,7 @@
    "category": "GADGET_MUSIC_DISC",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_far",
@@ -4268,7 +4275,7 @@
    "category": "GADGET_MUSIC_DISC",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_mall",
@@ -4283,7 +4290,7 @@
    "category": "GADGET_MUSIC_DISC",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_mellohi",
@@ -4298,7 +4305,7 @@
    "category": "GADGET_MUSIC_DISC",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_stal",
@@ -4313,7 +4320,7 @@
    "category": "GADGET_MUSIC_DISC",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_strad",
@@ -4328,7 +4335,7 @@
    "category": "GADGET_MUSIC_DISC",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_ward",
@@ -4343,7 +4350,7 @@
    "category": "GADGET_MUSIC_DISC",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_wait",
@@ -4358,7 +4365,7 @@
    "category": "GADGET_MUSIC_DISC",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_13",
@@ -4374,7 +4381,7 @@
    "category": "GADGET_MUSIC_DISC",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Festive event",
+   "source": "Festive Chests (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_mellohi",
@@ -4390,7 +4397,7 @@
    "category": "GADGET_COSTUME",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:leather_helmet",
@@ -4413,7 +4420,7 @@
    "category": "GADGET_COSTUME",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:leather_chestplate",
@@ -4436,7 +4443,7 @@
    "category": "GADGET_COSTUME",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:leather_leggings",
@@ -4459,7 +4466,7 @@
    "category": "GADGET_COSTUME",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:leather_boots",
@@ -4482,7 +4489,7 @@
    "category": "GADGET_COSTUME",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:glass",
@@ -4504,7 +4511,7 @@
    "category": "GADGET_COSTUME",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:golden_chestplate",
@@ -4526,7 +4533,7 @@
    "category": "GADGET_COSTUME",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:golden_leggings",
@@ -4548,7 +4555,7 @@
    "category": "GADGET_COSTUME",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:golden_boots",
@@ -4570,7 +4577,7 @@
    "category": "GADGET_COSTUME",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:leather_helmet",
@@ -4594,7 +4601,7 @@
    "category": "GADGET_COSTUME",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:leather_chestplate",
@@ -4618,7 +4625,7 @@
    "category": "GADGET_COSTUME",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:leather_leggings",
@@ -4642,7 +4649,7 @@
    "category": "GADGET_COSTUME",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:leather_boots",
@@ -4687,7 +4694,7 @@
    "category": "GADGET_DOUBLE_JUMP",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:firework_rocket",
@@ -4707,7 +4714,7 @@
    "category": "GADGET_DOUBLE_JUMP",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:emerald",
@@ -4728,7 +4735,7 @@
    "category": "GADGET_DOUBLE_JUMP",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:coal",
@@ -4748,7 +4755,7 @@
    "category": "GADGET_DOUBLE_JUMP",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:book",
@@ -4769,7 +4776,7 @@
    "category": "GADGET_DOUBLE_JUMP",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:lapis_lazuli",
@@ -4789,7 +4796,7 @@
    "category": "GADGET_DOUBLE_JUMP",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:redstone",
@@ -4816,7 +4823,7 @@
    "category": "GADGET_DOUBLE_JUMP",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_13",
@@ -4837,7 +4844,7 @@
    "category": "GADGET_DOUBLE_JUMP",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Festive event",
+   "source": "Festive Chests (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:bell",
@@ -4912,7 +4919,7 @@
    "category": "GADGET_DOUBLE_JUMP",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_strad",
@@ -4934,7 +4941,7 @@
    "category": "GADGET_DOUBLE_JUMP",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Official Mineplex tournament winners",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:gold_block",
@@ -4959,7 +4966,7 @@
    "category": "GADGET_ARROW_TRAIL",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: Defender level 40 (75,000 gems)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:arrow",
@@ -5009,7 +5016,7 @@
    "category": "GADGET_ARROW_TRAIL",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Festive event",
+   "source": "Festive Chests (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:gold_nugget",
@@ -5035,7 +5042,7 @@
    "category": "GADGET_ARROW_TRAIL",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:firework_rocket",
@@ -5055,7 +5062,7 @@
    "category": "GADGET_ARROW_TRAIL",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:emerald",
@@ -5076,7 +5083,7 @@
    "category": "GADGET_ARROW_TRAIL",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:coal",
@@ -5097,7 +5104,7 @@
    "category": "GADGET_ARROW_TRAIL",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:book",
@@ -5117,7 +5124,7 @@
    "category": "GADGET_ARROW_TRAIL",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:lapis_lazuli",
@@ -5137,7 +5144,7 @@
    "category": "GADGET_ARROW_TRAIL",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:redstone",
@@ -5166,7 +5173,7 @@
    "category": "GADGET_ARROW_TRAIL",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_13",
@@ -5237,7 +5244,7 @@
    "category": "GADGET_ARROW_TRAIL",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_strad",
@@ -5259,7 +5266,7 @@
    "category": "GADGET_ARROW_TRAIL",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Official Mineplex tournament winners",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:gold_block",
@@ -5285,7 +5292,7 @@
    "category": "GADGET_DEATH",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: Undead level 15 (25,000 gems)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:bone",
@@ -5312,7 +5319,7 @@
    "category": "GADGET_DEATH",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: Defender level 15 (25,000 gems)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:iron_chestplate",
@@ -5364,7 +5371,7 @@
    "category": "GADGET_DEATH",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:firework_rocket",
@@ -5381,7 +5388,7 @@
    "category": "GADGET_DEATH",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:emerald",
@@ -5401,7 +5408,7 @@
    "category": "GADGET_DEATH",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:coal",
@@ -5421,7 +5428,7 @@
    "category": "GADGET_DEATH",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:book",
@@ -5444,7 +5451,7 @@
    "category": "GADGET_DEATH",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:lapis_lazuli",
@@ -5467,7 +5474,7 @@
    "category": "GADGET_DEATH",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:redstone",
@@ -5494,7 +5501,7 @@
    "category": "GADGET_DEATH",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_13",
@@ -5514,7 +5521,7 @@
    "category": "GADGET_DEATH",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Festive event",
+   "source": "Festive Chests (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:red_stained_glass",
@@ -5585,7 +5592,7 @@
    "category": "GADGET_DEATH",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:music_disc_strad",
@@ -5608,7 +5615,7 @@
    "category": "GADGET_DEATH",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Official Mineplex tournament winners",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:gold_block",
@@ -5628,7 +5635,7 @@
    "category": "GADGET_HAT",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:player_head",
@@ -5650,7 +5657,7 @@
    "category": "GADGET_HAT",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Festive event",
+   "source": "Festive Chests (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:sweet_berries",
@@ -5667,7 +5674,7 @@
    "category": "GADGET_HAT",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Level 100",
+   "source": "Level 100 reward",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:golden_helmet",
@@ -5700,7 +5707,7 @@
    "category": "GADGET_HAT",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Restaurant Rush: 100 Peppermint Parlor orders",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:player_head",
@@ -5716,7 +5723,7 @@
    "category": "GADGET_TAUNT",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:clock",
@@ -5738,7 +5745,7 @@
    "category": "GADGET_TAUNT",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Hype Train",
+   "source": "Hype Train carts",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:minecart",
@@ -5758,7 +5765,7 @@
    "category": "GADGET_TAUNT",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Festive event",
+   "source": "Festive Chests (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:writable_book",
@@ -5774,7 +5781,7 @@
    "category": "GADGET_TAUNT",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:cake",
@@ -5810,7 +5817,7 @@
    "category": "GADGET_TAUNT",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:player_head",
@@ -5828,7 +5835,7 @@
    "category": "GADGET_TAUNT",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:egg",
@@ -5848,7 +5855,7 @@
    "category": "GADGET_TAUNT",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:guardian_spawn_egg",
@@ -5868,7 +5875,7 @@
    "category": "GADGET_TAUNT",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:blaze_powder",
@@ -5884,7 +5891,7 @@
    "category": "GADGET_TAUNT",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:red_wool",
@@ -5903,7 +5910,7 @@
    "category": "GADGET_TAUNT",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Official Mineplex tournament winners",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:player_head",
@@ -5922,7 +5929,7 @@
    "category": "GADGET_TAUNT",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: Defender level 20 (35,000 gems)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:golden_helmet",
@@ -5945,7 +5952,7 @@
    "category": "GADGET_TAUNT",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: Undead level 20 (35,000 gems)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:tnt",
@@ -5968,7 +5975,7 @@
    "category": "GADGET_WIN_EFFECT",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: Undead level 30 (50,000 gems)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:mossy_cobblestone",
@@ -5999,7 +6006,7 @@
    "category": "GADGET_WIN_EFFECT",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: Defender level 30 (50,000 gems)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:beacon",
@@ -6029,7 +6036,7 @@
    "category": "GADGET_WIN_EFFECT",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Free for everyone",
    "defaultUnlocked": true,
    "visual": {
     "icon": "minecraft:diamond",
@@ -6046,7 +6053,7 @@
    "category": "GADGET_WIN_EFFECT",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:orange_wool",
@@ -6069,7 +6076,7 @@
    "category": "GADGET_WIN_EFFECT",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:iron_axe",
@@ -6086,7 +6093,7 @@
    "category": "GADGET_WIN_EFFECT",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:blaze_powder",
@@ -6105,7 +6112,7 @@
    "category": "GADGET_WIN_EFFECT",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Hype Train",
+   "source": "Hype Train carts",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:powered_rail",
@@ -6126,7 +6133,7 @@
    "category": "GADGET_WIN_EFFECT",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:snowball",
@@ -6146,7 +6153,7 @@
    "category": "GADGET_WIN_EFFECT",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:egg",
@@ -6169,7 +6176,7 @@
    "category": "GADGET_WIN_EFFECT",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:diamond_sword",
@@ -6196,7 +6203,7 @@
    "category": "GADGET_WIN_EFFECT",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:dark_prismarine",
@@ -6221,7 +6228,7 @@
    "category": "GADGET_WIN_EFFECT",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:lava_bucket",
@@ -6239,7 +6246,7 @@
    "category": "GADGET_WIN_EFFECT",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:diorite",
@@ -6256,7 +6263,7 @@
    "category": "GADGET_WIN_EFFECT",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:cake",
@@ -6271,7 +6278,7 @@
    "category": "GADGET_WIN_EFFECT",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Festive event",
+   "source": "Festive Chests (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:lightning_rod",
@@ -6301,7 +6308,7 @@
    "category": "GADGET_WIN_EFFECT",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:red_wool",
@@ -6383,7 +6390,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:cow_spawn_egg",
@@ -6401,7 +6408,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:pig_spawn_egg",
@@ -6419,7 +6426,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:zombie_spawn_egg",
@@ -6438,7 +6445,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:mooshroom_spawn_egg",
@@ -6457,7 +6464,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:ocelot_spawn_egg",
@@ -6476,7 +6483,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:wolf_spawn_egg",
@@ -6494,7 +6501,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:sheep_spawn_egg",
@@ -6512,7 +6519,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:villager_spawn_egg",
@@ -6531,7 +6538,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:slime_spawn_egg",
@@ -6548,7 +6555,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:squid_spawn_egg",
@@ -6565,7 +6572,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:bat_spawn_egg",
@@ -6582,7 +6589,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Hype Train",
+   "source": "Hype Train carts",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:minecart",
@@ -6600,7 +6607,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:silverfish_spawn_egg",
@@ -6617,7 +6624,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:guardian_spawn_egg",
@@ -6634,7 +6641,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:dragon_egg",
@@ -6651,7 +6658,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:diamond_block",
@@ -6669,7 +6676,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:iron_block",
@@ -6686,7 +6693,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:gold_block",
@@ -6703,7 +6710,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:emerald_block",
@@ -6721,7 +6728,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:red_terracotta",
@@ -6738,7 +6745,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:player_head",
@@ -6756,7 +6763,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:slime_block",
@@ -6773,7 +6780,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:magma_cream",
@@ -6790,7 +6797,7 @@
    "category": "GADGET_BALLOON",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Festive event",
+   "source": "Festive Chests (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:lead",
@@ -6806,7 +6813,7 @@
    "category": "GADGET_KIT_SELECTOR",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: Undead level 5 (10,000 gems)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:cobweb",
@@ -6825,7 +6832,7 @@
    "category": "GADGET_KIT_SELECTOR",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: Defender level 5 (10,000 gems)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:lapis_block",
@@ -6844,7 +6851,7 @@
    "category": "GADGET_KIT_SELECTOR",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:water_bucket",
@@ -6861,7 +6868,7 @@
    "category": "GADGET_KIT_SELECTOR",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:golden_helmet",
@@ -6876,7 +6883,7 @@
    "category": "GADGET_KIT_SELECTOR",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:pink_wool",
@@ -6892,7 +6899,7 @@
    "category": "GADGET_KIT_SELECTOR",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:potion",
@@ -6908,7 +6915,7 @@
    "category": "GADGET_KIT_SELECTOR",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:yellow_wool",
@@ -6924,7 +6931,7 @@
    "category": "GADGET_KIT_SELECTOR",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:pumpkin",
@@ -6939,7 +6946,7 @@
    "category": "GADGET_KIT_SELECTOR",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:emerald_block",
@@ -6955,7 +6962,7 @@
    "category": "GADGET_KIT_SELECTOR",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:poppy",
@@ -6971,7 +6978,7 @@
    "category": "GADGET_KIT_SELECTOR",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:blaze_powder",
@@ -6987,7 +6994,7 @@
    "category": "GADGET_KIT_SELECTOR",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:coal",
@@ -7002,7 +7009,7 @@
    "category": "GADGET_KIT_SELECTOR",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:splash_potion",
@@ -7018,7 +7025,7 @@
    "category": "GADGET_FLAG",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:white_banner",
@@ -7063,7 +7070,7 @@
    "category": "GADGET_FLAG",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Free with a level 9 community banner",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:white_banner",
@@ -7083,7 +7090,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:hay_block",
@@ -7100,7 +7107,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:dragon_egg",
@@ -7118,7 +7125,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:slime_ball",
@@ -7135,7 +7142,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:minecart",
@@ -7152,7 +7159,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:cobweb",
@@ -7192,7 +7199,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Festive 2026 bundle",
+   "source": "Festive 2026 bundle (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:carrot_on_a_stick",
@@ -7202,7 +7209,8 @@
      "Press jump to take to the sky!"
     ],
     "entity": "minecraft:horse",
-    "variant": "horse color brown, horse style none, custom model reindeer_rudolph"
+    "variant": "horse color brown, horse style none, custom model reindeer_rudolph",
+    "model": "reindeer_rudolph"
    }
   },
   {
@@ -7211,7 +7219,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:feather",
@@ -7230,7 +7238,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:cake",
@@ -7246,7 +7254,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:sheep_spawn_egg",
@@ -7263,7 +7271,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:porkchop",
@@ -7284,7 +7292,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:red_wool",
@@ -7303,7 +7311,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Hype Train",
+   "source": "Hype Train carts",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:minecart",
@@ -7321,7 +7329,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:wolf_spawn_egg",
@@ -7342,7 +7350,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:white_carpet",
@@ -7359,7 +7367,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:red_wool",
@@ -7375,7 +7383,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "RARE",
    "consumable": false,
-   "source": "Holiday Train Bundle",
+   "source": "Holiday Train Bundle (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:chest_minecart",
@@ -7394,7 +7402,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "RARE",
    "consumable": false,
-   "source": "Holiday Train Bundle",
+   "source": "Holiday Train Bundle (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:powered_rail",
@@ -7413,7 +7421,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "RARE",
    "consumable": false,
-   "source": "Holiday Train Bundle",
+   "source": "Holiday Train Bundle (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:furnace_minecart",
@@ -7432,7 +7440,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "RARE",
    "consumable": false,
-   "source": "Holiday Train Bundle",
+   "source": "Holiday Train Bundle (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:hopper_minecart",
@@ -7451,7 +7459,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "RARE",
    "consumable": false,
-   "source": "Holiday Train Bundle",
+   "source": "Holiday Train Bundle (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:detector_rail",
@@ -7470,7 +7478,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "RARE",
    "consumable": false,
-   "source": "Holiday Train Bundle",
+   "source": "Holiday Train Bundle (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:minecart",
@@ -7489,7 +7497,7 @@
    "category": "GADGET_MOUNT",
    "rarity": "RARE",
    "consumable": false,
-   "source": "Holiday Train Bundle",
+   "source": "Holiday Train Bundle (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:rail",
@@ -7572,7 +7580,7 @@
    "category": "GADGET_WEAPON_NAME",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "Trainee rank",
+   "source": "Staff rank: Trainee",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:golden_axe",
@@ -7620,7 +7628,7 @@
    "category": "GADGET_LEVEL_PREFIX",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "Level 80",
+   "source": "Level 80 reward",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:orange_dye",
@@ -7636,7 +7644,7 @@
    "category": "GADGET_LEVEL_PREFIX",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "Level 90",
+   "source": "Level 90 reward",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:red_dye",
@@ -7652,7 +7660,7 @@
    "category": "GADGET_LEVEL_PREFIX",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "Level 100",
+   "source": "Level 100 reward",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:cocoa_beans",
@@ -7668,7 +7676,7 @@
    "category": "GADGET_LEVEL_PREFIX",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "Level 70",
+   "source": "Level 70 reward",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:yellow_dye",
@@ -7684,7 +7692,7 @@
    "category": "GADGET_LEVEL_PREFIX",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "Level 50",
+   "source": "Level 50 reward",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:green_dye",
@@ -7700,7 +7708,7 @@
    "category": "GADGET_LEVEL_PREFIX",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "Level 30",
+   "source": "Level 30 reward",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:light_blue_dye",
@@ -7716,7 +7724,7 @@
    "category": "GADGET_LEVEL_PREFIX",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "Level 40",
+   "source": "Level 40 reward",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:cyan_dye",
@@ -7732,7 +7740,7 @@
    "category": "GADGET_LEVEL_PREFIX",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "Level 10",
+   "source": "Level 10 reward",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:bone_meal",
@@ -7748,7 +7756,7 @@
    "category": "GADGET_LEVEL_PREFIX",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "Level 20",
+   "source": "Level 20 reward",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:magenta_dye",
@@ -7764,7 +7772,7 @@
    "category": "GADGET_LEVEL_PREFIX",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "Level 60",
+   "source": "Level 60 reward",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:lime_dye",
@@ -7924,7 +7932,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "Builder rank",
+   "source": "Staff rank: Builder",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -7942,7 +7950,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "Trainee rank",
+   "source": "Staff rank: Trainee",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -7959,7 +7967,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "Mod rank",
+   "source": "Staff rank: Moderator",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -7976,7 +7984,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "Sr.Mod rank",
+   "source": "Staff rank: Sr. Moderator",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -7993,7 +8001,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "Content rank",
+   "source": "Staff rank: Content Creator",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8011,7 +8019,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "Developer rank",
+   "source": "Staff rank: Developer",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8032,7 +8040,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "QA rank",
+   "source": "Staff rank: QA",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8049,7 +8057,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "QA rank",
+   "source": "Staff rank: QA",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8067,7 +8075,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "QAManager rank",
+   "source": "Staff rank: QA Manager",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8085,7 +8093,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "GI rank",
+   "source": "Retired (former GI staff rank)",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8103,7 +8111,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "Admin rank",
+   "source": "Staff rank: Admin",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8122,7 +8130,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "Media rank",
+   "source": "Staff rank: Media",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8143,7 +8151,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": "EventSquad rank",
+   "source": "Staff rank: Event Squad",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8161,7 +8169,7 @@
    "category": "TITLE",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8178,7 +8186,7 @@
    "category": "TITLE",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8195,7 +8203,7 @@
    "category": "TITLE",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8212,7 +8220,7 @@
    "category": "TITLE",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8229,7 +8237,7 @@
    "category": "TITLE",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8246,7 +8254,7 @@
    "category": "TITLE",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8263,7 +8271,7 @@
    "category": "TITLE",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8280,7 +8288,7 @@
    "category": "TITLE",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8297,7 +8305,7 @@
    "category": "TITLE",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8314,7 +8322,7 @@
    "category": "TITLE",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8331,7 +8339,7 @@
    "category": "TITLE",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8348,7 +8356,7 @@
    "category": "TITLE",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8365,7 +8373,7 @@
    "category": "TITLE",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8382,7 +8390,7 @@
    "category": "TITLE",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8399,7 +8407,7 @@
    "category": "TITLE",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8416,7 +8424,7 @@
    "category": "TITLE",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8433,7 +8441,7 @@
    "category": "TITLE",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8450,7 +8458,7 @@
    "category": "TITLE",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8467,7 +8475,7 @@
    "category": "TITLE",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8484,7 +8492,7 @@
    "category": "TITLE",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8501,7 +8509,7 @@
    "category": "TITLE",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8518,7 +8526,7 @@
    "category": "TITLE",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8535,7 +8543,7 @@
    "category": "TITLE",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8558,7 +8566,7 @@
    "category": "TITLE",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8582,7 +8590,7 @@
    "category": "TITLE",
    "rarity": "RARE",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8605,7 +8613,7 @@
    "category": "TITLE",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8632,7 +8640,7 @@
    "category": "TITLE",
    "rarity": "TRACKS",
    "consumable": false,
-   "source": null,
+   "source": "Title track: earn 100,000 gems in games",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8681,7 +8689,7 @@
    "category": "TITLE",
    "rarity": "TRACKS",
    "consumable": false,
-   "source": null,
+   "source": "Win a weekly community tournament (with your community)",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8698,7 +8706,7 @@
    "category": "TITLE",
    "rarity": "TRACKS",
    "consumable": false,
-   "source": null,
+   "source": "Top contributor of a community tournament winner",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8715,7 +8723,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Win a Mineplex event (staff-awarded)",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8734,7 +8742,7 @@
    "category": "TITLE",
    "rarity": "TRACKS",
    "consumable": false,
-   "source": null,
+   "source": "Title track: reach Mineplex level 100",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8783,7 +8791,7 @@
    "category": "TITLE",
    "rarity": "TRACKS",
    "consumable": false,
-   "source": null,
+   "source": "Title track: win 25 different games",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8820,7 +8828,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Title track: complete 12 other title tracks",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8863,7 +8871,7 @@
    "category": "TITLE",
    "rarity": "TRACKS",
    "consumable": false,
-   "source": null,
+   "source": "Title track: 2,000 points opening lobby chests",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8912,7 +8920,7 @@
    "category": "TITLE",
    "rarity": "TRACKS",
    "consumable": false,
-   "source": null,
+   "source": "Title track: 10,000 kills in PvP games",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8961,7 +8969,7 @@
    "category": "TITLE",
    "rarity": "TRACKS",
    "consumable": false,
-   "source": null,
+   "source": "Title track: 1,000 wins in non-PvP games",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -8998,7 +9006,7 @@
    "category": "TITLE",
    "rarity": "TRACKS",
    "consumable": false,
-   "source": null,
+   "source": "Title track: 20 games in a row without dying",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9035,7 +9043,7 @@
    "category": "TITLE",
    "rarity": "TRACKS",
    "consumable": false,
-   "source": null,
+   "source": "Title track: 10,000 points from lucky chest drops",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9084,7 +9092,7 @@
    "category": "TITLE",
    "rarity": "TRACKS",
    "consumable": false,
-   "source": null,
+   "source": "Title track: 10,000 points from bad chest drops",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9133,7 +9141,7 @@
    "category": "TITLE",
    "rarity": "TRACKS",
    "consumable": false,
-   "source": null,
+   "source": "Title track: 50,000 points partying (fireworks, parties)",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9170,7 +9178,7 @@
    "category": "TITLE",
    "rarity": "TRACKS",
    "consumable": false,
-   "source": null,
+   "source": "Title track: 10,000 points in holiday events",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9219,7 +9227,7 @@
    "category": "TITLE",
    "rarity": "TRACKS",
    "consumable": false,
-   "source": null,
+   "source": "Title track: eat 50,000 watermelon",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9256,7 +9264,7 @@
    "category": "TITLE",
    "rarity": "TRACKS",
    "consumable": false,
-   "source": null,
+   "source": "Title track: unlock 60 kits",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9293,7 +9301,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Undead level 1",
    "defaultUnlocked": false
   },
   {
@@ -9302,7 +9310,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Undead level 6",
    "defaultUnlocked": false
   },
   {
@@ -9311,7 +9319,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Undead level 11",
    "defaultUnlocked": false
   },
   {
@@ -9320,7 +9328,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Undead level 16",
    "defaultUnlocked": false
   },
   {
@@ -9329,7 +9337,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Undead level 21",
    "defaultUnlocked": false
   },
   {
@@ -9338,7 +9346,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Undead level 26",
    "defaultUnlocked": false
   },
   {
@@ -9347,7 +9355,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Undead level 31",
    "defaultUnlocked": false
   },
   {
@@ -9356,7 +9364,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Undead level 36",
    "defaultUnlocked": false
   },
   {
@@ -9365,7 +9373,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Undead level 41",
    "defaultUnlocked": false
   },
   {
@@ -9374,7 +9382,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Undead level 46",
    "defaultUnlocked": false
   },
   {
@@ -9383,7 +9391,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Undead level 51",
    "defaultUnlocked": false
   },
   {
@@ -9392,7 +9400,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Undead level 56",
    "defaultUnlocked": false
   },
   {
@@ -9401,7 +9409,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Defender level 1",
    "defaultUnlocked": false
   },
   {
@@ -9410,7 +9418,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Defender level 6",
    "defaultUnlocked": false
   },
   {
@@ -9419,7 +9427,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Defender level 11",
    "defaultUnlocked": false
   },
   {
@@ -9428,7 +9436,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Defender level 16",
    "defaultUnlocked": false
   },
   {
@@ -9437,7 +9445,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Defender level 21",
    "defaultUnlocked": false
   },
   {
@@ -9446,7 +9454,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Defender level 26",
    "defaultUnlocked": false
   },
   {
@@ -9455,7 +9463,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Defender level 31",
    "defaultUnlocked": false
   },
   {
@@ -9464,7 +9472,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Defender level 36",
    "defaultUnlocked": false
   },
   {
@@ -9473,7 +9481,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Defender level 41",
    "defaultUnlocked": false
   },
   {
@@ -9482,7 +9490,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Defender level 46",
    "defaultUnlocked": false
   },
   {
@@ -9491,7 +9499,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Defender level 51",
    "defaultUnlocked": false
   },
   {
@@ -9500,7 +9508,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Castle Siege: reach Defender level 56",
    "defaultUnlocked": false
   },
   {
@@ -9509,7 +9517,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Castle Siege milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9527,7 +9535,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Block Hunt milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9546,7 +9554,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every The Bridges milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9565,7 +9573,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Cake Wars milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9584,7 +9592,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Champions milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9603,7 +9611,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Death Run milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9622,7 +9630,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every MineStrike milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9641,7 +9649,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Nano Games milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9660,7 +9668,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every One Block milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9679,7 +9687,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Skywars milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9698,7 +9706,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Speed Builders milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9717,7 +9725,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Super Smash Mobs milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9736,7 +9744,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Survival Games milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9755,7 +9763,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Turf Wars milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9774,7 +9782,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Bacon Brawl milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9793,7 +9801,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Bomb Lobbers milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9812,7 +9820,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Death Tag milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9831,7 +9839,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Dragons milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9850,7 +9858,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Dragon Escape milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9868,7 +9876,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Evolution milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9887,7 +9895,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Gladiators milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9906,7 +9914,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Micro Battles milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9925,7 +9933,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every One in the Quiver milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9944,7 +9952,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Runner milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9963,7 +9971,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Sheep Quest milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -9982,7 +9990,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Snake milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -10001,7 +10009,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Sneaky Assassins milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -10020,7 +10028,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Paintball milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -10039,7 +10047,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Spleef milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -10058,7 +10066,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Halloween Havoc milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -10077,7 +10085,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Advent Calendar: complete all 25 days",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -10094,7 +10102,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Restaurant Rush milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -10113,7 +10121,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Lobby treasure hunt: find every spot",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -10130,7 +10138,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Lobby milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -10149,7 +10157,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Trouble in Mineplex milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -10168,7 +10176,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Clans milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -10187,7 +10195,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Complete every Christmas Chaos milestone",
    "defaultUnlocked": false,
    "visual": {
     "title": {
@@ -10206,7 +10214,7 @@
    "category": "PET",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:pig_spawn_egg",
@@ -10219,7 +10227,7 @@
    "category": "PET",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:sheep_spawn_egg",
@@ -10232,7 +10240,7 @@
    "category": "PET",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:cow_spawn_egg",
@@ -10245,7 +10253,7 @@
    "category": "PET",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:chicken_spawn_egg",
@@ -10258,7 +10266,7 @@
    "category": "PET",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:wolf_spawn_egg",
@@ -10271,7 +10279,7 @@
    "category": "PET",
    "rarity": "COMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:ocelot_spawn_egg",
@@ -10284,7 +10292,7 @@
    "category": "PET",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:mooshroom_spawn_egg",
@@ -10310,7 +10318,7 @@
    "category": "PET",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:skeleton_spawn_egg",
@@ -10323,7 +10331,7 @@
    "category": "PET",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:rabbit_spawn_egg",
@@ -10339,7 +10347,7 @@
    "category": "PET",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:enderman_spawn_egg",
@@ -10356,7 +10364,7 @@
    "category": "PET",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Festive event",
+   "source": "Festive Chests (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:emerald",
@@ -10366,7 +10374,8 @@
      "them to anyone nearby."
     ],
     "entity": "minecraft:villager",
-    "variant": "villager type snow, villager profession none, custom model elf_helper"
+    "variant": "villager type snow, villager profession none, custom model elf_helper",
+    "model": "elf_helper"
    }
   },
   {
@@ -10375,7 +10384,7 @@
    "category": "PET",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Festive event",
+   "source": "Festive Chests (Crystal Shop)",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:lime_shulker_box",
@@ -10385,7 +10394,8 @@
      "confetti when you stand still."
     ],
     "entity": "minecraft:zombie",
-    "variant": "custom model present_pal"
+    "variant": "custom model present_pal",
+    "model": "present_pal"
    }
   },
   {
@@ -10394,7 +10404,7 @@
    "category": "PET",
    "rarity": "UNCOMMON",
    "consumable": false,
-   "source": null,
+   "source": "Treasure chests",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:bat_spawn_egg",
@@ -10410,7 +10420,7 @@
    "category": "PET",
    "rarity": "LEGENDARY",
    "consumable": false,
-   "source": "Hype Train",
+   "source": "Hype Train carts",
    "defaultUnlocked": false,
    "visual": {
     "icon": "minecraft:chest_minecart",
@@ -10443,12 +10453,63 @@
    }
   },
   {
+   "id": "companion_carl",
+   "name": "Carl The Creeper",
+   "category": "GADGET_COMPANION",
+   "rarity": "LEGENDARY",
+   "consumable": false,
+   "source": "Plex Pass season 1",
+   "defaultUnlocked": false,
+   "visual": {
+    "icon": "minecraft:player_head",
+    "description": [
+     "Mineplex's own mascot, drifting",
+     "at your side without the bang."
+    ],
+    "skull": "http://textures.minecraft.net/texture/95e7e072eae8e799d973c40883a79be4dd2d6f5d7dddb3ac19514e85cdeba76a"
+   }
+  },
+  {
+   "id": "companion_sam",
+   "name": "Sam The Slime",
+   "category": "GADGET_COMPANION",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": "Plex Pass season 1",
+   "defaultUnlocked": false,
+   "visual": {
+    "icon": "minecraft:player_head",
+    "description": [
+     "A cheerful blob that bobs along",
+     "beside you, never quite still."
+    ],
+    "skull": "http://textures.minecraft.net/texture/6061f98aaff1e406e06f6f13ffe06005873f3d1eaddb1b59e19dda0ed9ffb270"
+   }
+  },
+  {
+   "id": "companion_gwen",
+   "name": "Gwen The Guardian",
+   "category": "GADGET_COMPANION",
+   "rarity": "RARE",
+   "consumable": false,
+   "source": "Plex Pass season 1",
+   "defaultUnlocked": false,
+   "visual": {
+    "icon": "minecraft:player_head",
+    "description": [
+     "An ever-watchful guardian, circling",
+     "you with one unblinking eye."
+    ],
+    "skull": "http://textures.minecraft.net/texture/1c797482a14bfcb877257cb2cff1b6e6a8b8413336ffb4c29a6139278b436b"
+   }
+  },
+  {
    "id": "title_clans_clansman",
    "name": "Clansman",
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Clans Mastery level 5 (claim in /mastery)",
    "defaultUnlocked": false
   },
   {
@@ -10457,7 +10518,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Clans Mastery level 20 (claim in /mastery)",
    "defaultUnlocked": false
   },
   {
@@ -10466,7 +10527,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Clans Mastery level 40 (claim in /mastery)",
    "defaultUnlocked": false
   },
   {
@@ -10475,7 +10536,7 @@
    "category": "TITLE",
    "rarity": "SPECIAL",
    "consumable": false,
-   "source": null,
+   "source": "Clans Mastery level 50 (claim in /mastery)",
    "defaultUnlocked": false
   }
  ]

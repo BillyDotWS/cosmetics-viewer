@@ -625,7 +625,8 @@
    "your chains and leave them coal."
   ],
   "entity": "minecraft:wither_skeleton",
-  "variant": "custom model krampus"
+  "variant": "custom model krampus",
+  "model": "krampus"
  },
  "morph_marley": {
   "icon": "minecraft:iron_chain",
@@ -638,7 +639,8 @@
    "Christmas Chaos in Challenger Mode."
   ],
   "entity": "minecraft:stray",
-  "variant": "custom model marley"
+  "variant": "custom model marley",
+  "model": "marley"
  },
  "morph_grinch": {
   "icon": "minecraft:player_head",
@@ -649,7 +651,8 @@
   ],
   "skull": "http://textures.minecraft.net/texture/88ede927d439ef39b31ac1dc2a8394fe79ace843270cbe1286dc7517f31a96",
   "entity": "minecraft:zombie",
-  "variant": "custom model grinch"
+  "variant": "custom model grinch",
+  "model": "grinch"
  },
  "morph_firelord_ozai": {
   "icon": "minecraft:player_head",
@@ -4780,7 +4783,8 @@
    "Press jump to take to the sky!"
   ],
   "entity": "minecraft:horse",
-  "variant": "horse color brown, horse style none, custom model reindeer_rudolph"
+  "variant": "horse color brown, horse style none, custom model reindeer_rudolph",
+  "model": "reindeer_rudolph"
  },
  "mount_chicken": {
   "icon": "minecraft:feather",
@@ -6405,7 +6409,8 @@
    "them to anyone nearby."
   ],
   "entity": "minecraft:villager",
-  "variant": "villager type snow, villager profession none, custom model elf_helper"
+  "variant": "villager type snow, villager profession none, custom model elf_helper",
+  "model": "elf_helper"
  },
  "pet_present_pal": {
   "icon": "minecraft:lime_shulker_box",
@@ -6415,7 +6420,8 @@
    "confetti when you stand still."
   ],
   "entity": "minecraft:zombie",
-  "variant": "custom model present_pal"
+  "variant": "custom model present_pal",
+  "model": "present_pal"
  },
  "pet_bat": {
   "icon": "minecraft:bat_spawn_egg",
@@ -6443,5 +6449,29 @@
   "skull": "http://textures.minecraft.net/texture/aef009d86fcc420361a68cbb8bfa85a7422bfe9e2f306247be1e1b5d20fc52b1",
   "entity": "minecraft:zombie",
   "variant": "invisible body"
+ },
+ "companion_carl": {
+  "icon": "minecraft:player_head",
+  "description": [
+   "Mineplex's own mascot, drifting",
+   "at your side without the bang."
+  ],
+  "skull": "http://textures.minecraft.net/texture/95e7e072eae8e799d973c40883a79be4dd2d6f5d7dddb3ac19514e85cdeba76a"
+ },
+ "companion_sam": {
+  "icon": "minecraft:player_head",
+  "description": [
+   "A cheerful blob that bobs along",
+   "beside you, never quite still."
+  ],
+  "skull": "http://textures.minecraft.net/texture/6061f98aaff1e406e06f6f13ffe06005873f3d1eaddb1b59e19dda0ed9ffb270"
+ },
+ "companion_gwen": {
+  "icon": "minecraft:player_head",
+  "description": [
+   "An ever-watchful guardian, circling",
+   "you with one unblinking eye."
+  ],
+  "skull": "http://textures.minecraft.net/texture/1c797482a14bfcb877257cb2cff1b6e6a8b8413336ffb4c29a6139278b436b"
  }
 }

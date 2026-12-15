@@ -53,7 +53,7 @@ export function VaultPage({ catalog }: { catalog: Catalog }) {
   if (error) {
     return (
       <main className="sheet notice">
-        <h1>{error === "missing" ? `No player called ${name}` : "This vault didn't load"}</h1>
+        <h1>{error === "missing" ? <>No player called <span className="username">{name}</span></> : "This vault didn't load"}</h1>
         <p>
           {error === "missing"
             ? "Check the spelling. Names are matched exactly, and players who changed their name show up under the new one."
@@ -179,7 +179,7 @@ export function VaultPage({ catalog }: { catalog: Catalog }) {
               <span>Only what {isMe ? "I own" : `${player.name} owns`}</span>
             </label>
           </Filters>
-          <Album catalog={catalog} items={items} owned={owned} ownedOnly={ownedOnly} />
+          <Album catalog={catalog} items={items} owned={owned} ownedOnly={ownedOnly} flat={filters.query.trim() !== ""} />
         </>
       ) : (
         <Chests name={player.name} byId={byId} />

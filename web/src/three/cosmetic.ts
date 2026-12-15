@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import type { Cosmetic, Visual } from "../catalog";
 import { assetIndex, blockFaces, blockMesh, entityModel, itemMesh, loadImage, material, pixelTexture, skullMesh, skinUrl } from "./assets";
+import { customModel } from "./bbmodel";
 import { buildGeo, type GeoModel } from "./geo";
 import { particleEffect, pixelArtEffect, type Effect, type Shape } from "./particles";
 
@@ -13,6 +14,10 @@ export interface Built {
   fromBehind?: boolean;
   /** For particle cosmetics: the wearer, which album thumbnails dim so the effect reads. */
   wearer?: THREE.Object3D;
+  /** The box the camera frames, for scenes whose pieces move (win effects). */
+  bounds?: THREE.Box3;
+  /** Seconds into the loop the album still shows. */
+  stillTime?: number;
 }
 
 export const CHAT_COLORS: Record<string, string> = {
@@ -324,6 +329,13 @@ export async function buildCosmetic(item: Cosmetic): Promise<Built> {
         if (visual.skin) return still(await mannequin(visual.skin));
         const variant = visual.variant?.toLowerCase() ?? "";
         if (visual.skull && variant.includes("invisible")) return still(await skullMesh(visual.skull));
+        if (visual.model) {
+          try {
+            return still(fit(await customModel(visual.model), 2));
+          } catch (err) {
+            console.warn(`custom model for ${item.id} failed`, err);
+          }
+        }
         if (variant.includes("custom model")) {
           // Mineplex draws these with its own resource pack; show the head it wears instead.
           if (visual.skull) {

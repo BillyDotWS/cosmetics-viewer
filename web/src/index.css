@@ -318,44 +318,22 @@ input::placeholder {
 }
 
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 48px;
-  align-items: end;
   margin-bottom: 32px;
+}
+
+/* One lookup at a time: the retry form on a missing player replaces the header's. */
+body:has(.player-search.retry) .masthead .player-search {
+  display: none;
+}
+
+/* Player names are typed exactly, so they are set where l, I and 1 differ. */
+.username {
+  font-family: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  font-weight: 800;
 }
 
 .intro {
   max-width: 62ch;
-}
-
-.showpiece {
-  display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 16px;
-  align-items: center;
-  padding: 16px 0 0;
-  text-decoration: none;
-  background: var(--paper);
-}
-
-.showpiece:hover .space-name {
-  text-decoration: underline;
-}
-
-.showpiece-text {
-  display: grid;
-  gap: 2px;
-}
-
-.showpiece-label {
-  font-size: var(--step--1);
-  color: var(--ink-soft);
-}
-
-.showpiece .space-name {
-  font-size: var(--step-1);
-  font-weight: 800;
 }
 
 .jump {
@@ -566,7 +544,8 @@ a.plain:hover {
   background: var(--slot);
   box-shadow:
     inset 2px 2px 0 var(--slot-dark),
-    inset -2px -2px 0 var(--slot-light);
+    inset -2px -2px 0 #c6c6c6,
+    0 0 0 1px rgb(0 0 0 / 0.12);
   margin-bottom: 6px;
   overflow: hidden;
 }
@@ -592,6 +571,15 @@ a.plain:hover {
 /* A slot the player hasn't filled: lighter, the cosmetic shown faint and grey. */
 .space.blank .mount {
   background: #a9a9a9;
+}
+
+/* Worn effects sit on a dark slot so pale and white particles show. */
+.mount:has(.still.effect) {
+  background: #303233;
+  box-shadow:
+    inset 2px 2px 0 #151616,
+    inset -2px -2px 0 #4d5052,
+    0 0 0 1px rgb(0 0 0 / 0.12);
 }
 
 /* Chat titles read best on the dark chat backdrop, as in game. */
@@ -923,12 +911,12 @@ a.plain:hover {
 td a {
   display: block;
   padding: 2px 0;
-  text-decoration: none;
+  text-decoration-color: var(--outline);
   text-underline-offset: 3px;
 }
 
 td a:hover {
-  text-decoration: underline;
+  text-decoration-color: currentColor;
 }
 
 /* One heading per day, so each row only needs the time. */
@@ -1049,8 +1037,7 @@ th:last-child {
 
 .vault-id h1 {
   font-size: var(--step-4);
-  font-family: var(--display);
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: 0;
   line-height: 1.05;
   overflow-wrap: anywhere;
@@ -1454,14 +1441,9 @@ th:last-child {
   }
 
   .hero {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    margin-bottom: 8px;
+    margin-bottom: 16px;
   }
 
-  .showpiece {
-    grid-template-columns: 88px 1fr;
-  }
 
   .jump {
     margin-inline: -16px;

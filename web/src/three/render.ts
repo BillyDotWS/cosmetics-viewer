@@ -63,13 +63,15 @@ async function renderStill(item: Cosmetic): Promise<string> {
   scene.add(built.object);
   const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
   scene.userData.camera = camera;
-  if (built.animated) for (let i = 0; i < 50; i++) built.update(1 + i / 30, 1 / 30);
+  if (built.stillTime !== undefined) {
+    for (let t = 0; t < built.stillTime; t += 1 / 30) built.update(t, 1 / 30);
+  } else if (built.animated) for (let i = 0; i < 50; i++) built.update(1 + i / 30, 1 / 30);
   const target = new THREE.Vector3();
   // Effects are framed on the wearer plus a margin, so every particle tile shows the player at
   // the same size; the particles' own bounds swing widely between effects and frames.
-  const subject = built.wearer ? new THREE.Box3().setFromObject(built.wearer).expandByVector(new THREE.Vector3(0.25, 0.15, 0.25)) : built.object;
+  const subject = built.bounds ?? (built.wearer ? new THREE.Box3().setFromObject(built.wearer).expandByVector(new THREE.Vector3(0.25, 0.15, 0.25)) : built.object);
   frame(camera, subject, target, 1, built.fromBehind);
-  built.update(2.6, 0);
+  if (built.stillTime === undefined) built.update(2.6, 0);
   if (built.wearer) emphasiseEffect(built);
   const r = getRenderer();
   r.setClearColor(0x000000, 0);
@@ -92,7 +94,7 @@ function emphasiseEffect(built: Built) {
     if (!mesh.isMesh) return;
     const mats = (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).map((m) => {
       const c = (m as THREE.MeshStandardMaterial).clone();
-      c.color?.multiplyScalar(0.42);
+      c.color?.multiplyScalar(0.6);
       return c;
     });
     mesh.material = Array.isArray(mesh.material) ? mats : mats[0];

@@ -137,13 +137,30 @@ export async function blockMesh(faces: string[], size = 1): Promise<THREE.Object
 }
 
 const geoCache = new Map<string, Promise<GeoModel>>();
+// Bedrock textures that are only a dye mask, tinted by the game at runtime, drawn instead from
+// Java's textures, whose layout the Bedrock geometry shares (each layer at its v offset).
+const JAVA_LAYERS: Record<string, Array<[path: string, v: number]>> = {
+  sheep: [["entity/sheep/sheep", 0], ["entity/sheep/sheep_wool", 32]],
+};
+
+async function layered(layers: Array<[string, number]>): Promise<HTMLCanvasElement> {
+  const images = await Promise.all(layers.map(([path]) => loadImage(`${MC}/java/${path}.png`)));
+  const c = document.createElement("canvas");
+  c.width = images[0].width;
+  c.height = Math.max(...images.map((img, i) => layers[i][1] + img.height));
+  const ctx = c.getContext("2d")!;
+  images.forEach((img, i) => ctx.drawImage(img, 0, layers[i][1]));
+  return c;
+}
+
 export async function entityModel(name: string, textureUrl?: string): Promise<THREE.Group> {
   let model = geoCache.get(name);
   if (!model) {
     model = fetch(`${MC}/entities/${name}.json`).then((r) => r.json());
     geoCache.set(name, model);
   }
-  const [geo, img] = await Promise.all([model, loadImage(textureUrl ?? `${MC}/entities/${name}.png`)]);
+  const layers = !textureUrl ? JAVA_LAYERS[name] : undefined;
+  const [geo, img] = await Promise.all([model, layers ? layered(layers) : loadImage(textureUrl ?? `${MC}/entities/${name}.png`)]);
   const mob = buildGeo(geo, material(pixelTexture(img)));
   // Bedrock models face -Z; turn them to face the camera, which looks from +Z.
   mob.rotation.y = Math.PI;
